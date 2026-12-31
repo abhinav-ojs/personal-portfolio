@@ -470,3 +470,138 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
     background:#24191d;
   }
 }
+
+
+/* Personal portrait — primary brand asset */
+.hero-art-wrap { min-width:0; }
+.hero-portrait-scene {
+  min-height:clamp(500px,62vw,690px);
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  isolation:isolate;
+}
+.hero-portrait-scene::before {
+  content:"";
+  position:absolute;
+  z-index:-3;
+  width:88%;
+  aspect-ratio:1;
+  bottom:8%;
+  left:6%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(121,61,69,.32),rgba(64,36,44,.16) 48%,transparent 72%);
+  filter:blur(34px);
+}
+.portrait-glow {
+  position:absolute;
+  z-index:-2;
+  width:68%;
+  aspect-ratio:1;
+  bottom:13%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(181,138,85,.17),rgba(121,61,69,.1) 44%,transparent 70%);
+  filter:blur(24px);
+}
+.portrait-orbit {
+  position:absolute;
+  z-index:-1;
+  left:50%;
+  bottom:22%;
+  width:94%;
+  height:44%;
+  border:1px solid rgba(217,196,162,.24);
+  border-radius:50%;
+  transform:translateX(-50%) rotate(-24deg);
+  pointer-events:none;
+}
+.portrait-orbit-two {
+  width:82%;
+  height:66%;
+  bottom:14%;
+  transform:translateX(-50%) rotate(56deg);
+  border-color:rgba(121,61,69,.55);
+}
+.portrait-image-shell {
+  position:relative;
+  width:min(100%,570px);
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  padding:0 4% 0;
+  overflow:visible;
+  filter:drop-shadow(0 28px 44px rgba(0,0,0,.25));
+}
+.hero-portrait {
+  display:block;
+  width:100%;
+  max-height:680px;
+  height:auto;
+  object-fit:contain;
+  object-position:center bottom;
+  -webkit-user-drag:none;
+  user-select:none;
+}
+.portrait-caption {
+  position:absolute;
+  left:0;
+  bottom:12%;
+  z-index:2;
+  display:grid;
+  gap:6px;
+  padding:15px 18px;
+  border:1px solid rgba(217,196,162,.19);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(35,25,29,.9),rgba(25,19,21,.78));
+  box-shadow:inset 0 1px rgba(255,255,255,.07),0 14px 35px rgba(0,0,0,.18);
+  backdrop-filter:blur(14px);
+}
+.portrait-caption span,.portrait-caption small {
+  color:var(--brass);
+  font:8px var(--mono);
+  letter-spacing:.12em;
+}
+.portrait-caption b {
+  color:var(--porcelain);
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:-.025em;
+}
+.portrait-caption small { color:var(--rose-grey);font-size:7px; }
+.portrait-coordinate {
+  position:absolute;
+  right:0;
+  top:17%;
+  color:rgba(217,196,162,.64);
+  font:8px/1.9 var(--mono);
+  letter-spacing:.13em;
+  text-align:right;
+}
+@media (max-width:1000px) {
+  .hero-portrait-scene { min-height:500px; }
+  .portrait-caption { left:1%;bottom:10%; }
+}
+@media (max-width:760px) {
+  .hero-portrait-scene {
+    min-height:0;
+    height:min(112vw,560px);
+    max-height:560px;
+    margin:0 -12px;
+  }
+  .portrait-image-shell { width:min(100%,500px);height:100%;padding:0; }
+  .hero-portrait { max-height:100%;width:100%;height:100%;object-fit:contain; }
+  .portrait-orbit { width:94%;bottom:17%; }
+  .portrait-orbit-two { bottom:12%; }
+  .portrait-caption { left:0;bottom:5%;padding:11px 13px; }
+  .portrait-caption b { font-size:12px; }
+  .portrait-caption span { font-size:7px; }
+  .portrait-coordinate { right:1%;top:9%;font-size:7px; }
+}
+@media (max-width:390px) {
+  .hero-portrait-scene { height:108vw; }
+  .portrait-caption { bottom:4%; }
+}
+@media (prefers-reduced-transparency:reduce) {
+  .portrait-caption { backdrop-filter:none;background:#24191d; }
+}
