@@ -315,9 +315,10 @@ export default function App() {
               <details className="project-case-notes">
                 <summary>Project context &amp; decisions <ArrowUpRight size={14} /></summary>
                 <div className="case-note-grid">
-                  <div><span>CONTEXT</span><p>{project.caseNotes.context}</p></div>
-                  <div><span>APPROACH</span><p>{project.caseNotes.approach}</p></div>
-                  <div><span>SCOPE &amp; LIMITS</span><p>{project.caseNotes.boundary}</p></div>
+                  <div><span>PROBLEM / CONTEXT</span><p>{project.caseNotes.context}</p></div>
+                  <div><span>MY APPROACH</span><p>{project.caseNotes.approach}</p></div>
+                  <div><span>TOOLS &amp; CONTRIBUTION</span><p>{project.stack.join(" · ")}. {project.contribution}</p></div>
+                  <div><span>STATUS &amp; LIMITATIONS</span><p>{project.caseNotes.boundary}</p></div>
                 </div>
               </details>
               <div className="project-stack">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
