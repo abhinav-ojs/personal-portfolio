@@ -1,0 +1,305 @@
+import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import {
+  ArrowDown, ArrowUpRight, GithubLogo, LinkedinLogo, Sparkle,
+  Brain, Code, FlowArrow, Compass, Atom, BracketsCurly,
+  GraduationCap, TerminalWindow, CircleNotch, Menu, X,
+  ArrowRight, SealCheck, Layers, GlobeHemisphereWest, PaperPlaneTilt
+} from "@phosphor-icons/react";
+
+const projects = [
+  {
+    number: "01",
+    title: "Applied AI Engineering Academy",
+    category: "AI & product",
+    status: "In development",
+    description: "A structured learning platform for applied AI engineering, designed around progressive lessons, practical exercises and a growing technical glossary.",
+    contribution: "Product structure, learning architecture, website direction, content systems and iterative AI-assisted development.",
+    stack: ["React / web", "Content architecture", "AI-assisted development"],
+    href: "https://abhinav-ojs.github.io/applied-ai-academy/",
+    linkLabel: "Explore academy",
+    featured: true,
+    visual: "academy"
+  },
+  {
+    number: "02",
+    title: "Applied Python AI Portfolio",
+    category: "Engineering",
+    status: "Learning portfolio",
+    description: "A chronological home for practical Python and AI engineering work developed through a structured learning journey.",
+    contribution: "Building and documenting projects with an emphasis on understanding implementation choices and being able to explain the work.",
+    stack: ["Python", "Git & GitHub", "Applied AI"],
+    href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio",
+    linkLabel: "View repository",
+    featured: true,
+    visual: "code"
+  },
+  {
+    number: "03",
+    title: "Email-to-Excel Workflow",
+    category: "Automation",
+    status: "Implemented",
+    description: "An operational workflow connecting incoming email information with structured records in Excel Online.",
+    contribution: "Workflow implementation using Power Automate, with attention to reliable transfer of information between tools.",
+    stack: ["Power Automate", "Email", "Excel Online"],
+    href: null,
+    linkLabel: null,
+    featured: false,
+    visual: "flow"
+  },
+  {
+    number: "04",
+    title: "AI Triage Application",
+    category: "AI & product",
+    status: "Prototype",
+    description: "An exploratory AI-assisted triage application built to investigate how a Python API can support a structured decision workflow.",
+    contribution: "Prototype development and exploration of application logic and API structure.",
+    stack: ["Python", "FastAPI", "AI application"],
+    href: null,
+    linkLabel: null,
+    featured: false,
+    visual: "triage"
+  },
+  {
+    number: "05",
+    title: "Quantum Computing Research",
+    category: "Research",
+    status: "Research experience",
+    description: "Research and experimentation involving quantum circuits, quantum computing workflows and ground-state energy estimation.",
+    contribution: "Work with Qiskit and IBM Quantum, building on an academic foundation in applied physics.",
+    stack: ["Qiskit", "IBM Quantum", "Quantum circuits"],
+    href: null,
+    linkLabel: null,
+    featured: false,
+    visual: "quantum"
+  },
+  {
+    number: "06",
+    title: "AI & STEM Evaluation",
+    category: "AI operations",
+    status: "Professional experience",
+    description: "Experience across STEM-focused AI training, evaluation and quality workflows in an AI/LLM practice.",
+    contribution: "Analyst responsibilities and additional operational SME experience. Employer-specific confidential material is not reproduced here.",
+    stack: ["LLM evaluation", "SFT", "STEM quality"],
+    href: null,
+    linkLabel: null,
+    featured: false,
+    visual: "evaluation"
+  }
+];
+
+const capabilities = [
+  { icon: Brain, index: "01", title: "Applied AI", text: "Working with AI systems through training, evaluation, experimentation and practical application." },
+  { icon: Code, index: "02", title: "Solution engineering", text: "Developing Python applications, integrating APIs and translating requirements into working software." },
+  { icon: FlowArrow, index: "03", title: "Workflow design", text: "Connecting tools and structuring processes to make repetitive or fragmented work more manageable." },
+  { icon: Sparkle, index: "04", title: "AI-augmented creation", text: "Using AI as a collaborative layer for research, planning, development, design and quality review." }
+];
+
+const experience = [
+  { period: "AI / LLM practice", role: "Analyst — STEM", organisation: "Innodata", note: "AI training, evaluation and STEM-focused operational work." },
+  { period: "Publishing", role: "Book Development Editor", organisation: "Arihant", note: "Educational content development and editorial work." },
+  { period: "Education", role: "Subject Matter Expert", organisation: "Trivium Education Services", note: "Subject expertise and academic content support." },
+  { period: "Since 2018", role: "Physics educator", organisation: "Teaching & learning", note: "Teaching Physics and making complex concepts accessible." }
+];
+
+const skillGroups = [
+  { title: "Development", items: ["Python", "FastAPI", "REST APIs", "Git", "GitHub", "VS Code"] },
+  { title: "AI & machine learning", items: ["LLM evaluation", "SFT", "RAG", "Embeddings", "Keras", "AI data operations"] },
+  { title: "Automation", items: ["Power Automate", "n8n", "Excel Online", "Workflow design"] },
+  { title: "Research", items: ["Applied Physics", "Qiskit", "IBM Quantum", "Quantum circuits"] }
+];
+
+const filters = ["All work", "AI & product", "Engineering", "Automation", "Research", "AI operations"];
+
+function Reveal({ children, delay = 0, className = "" }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 28, filter: "blur(7px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.16 }}
+      transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function OrbitalMark() {
+  return (
+    <div className="orbital-stage" aria-label="Abstract orbital sculpture representing connected systems">
+      <div className="orbital-halo halo-one" />
+      <div className="orbital-halo halo-two" />
+      <div className="orbital-ring ring-one" />
+      <div className="orbital-ring ring-two" />
+      <div className="orbital-ring ring-three" />
+      <div className="orbital-core">
+        <div className="core-shine" />
+        <span>A</span>
+      </div>
+      <div className="orbital-node node-one" />
+      <div className="orbital-node node-two" />
+      <div className="orbital-node node-three" />
+      <div className="orbit-caption caption-top">THINK / BUILD / REFINE</div>
+      <div className="orbit-caption caption-bottom">A SYSTEMS-LED MINDSET</div>
+      <div className="orbit-coordinate">26° 50′ N<br />80° 56′ E</div>
+    </div>
+  );
+}
+
+function ProjectVisual({ type }) {
+  return (
+    <div className={`project-visual visual-${type}`} aria-hidden="true">
+      <div className="visual-grain" />
+      {type === "academy" && <><div className="academy-window"><div className="window-top"><i /><i /><i /></div><div className="window-body"><span className="window-kicker">APPLIED AI / FIELD NOTES</span><b>Build your<br />understanding.</b><div className="window-lines"><i /><i /><i /></div></div></div><div className="visual-orbit" /></>}
+      {type === "code" && <><div className="code-panel"><span>01&nbsp; import <em>thinking</em></span><span>02&nbsp; design(system)</span><span>03&nbsp; build(solution)</span><span>04&nbsp; verify(output)</span><span>05&nbsp; iterate()</span></div><div className="code-glass" /></>}
+      {type === "flow" && <div className="flow-nodes"><i /><b /><i /><b /><i /></div>}
+      {type === "triage" && <div className="triage-shape"><div /><div /><div /></div>}
+      {type === "quantum" && <div className="quantum-atom"><i /><i /><i /><b /></div>}
+      {type === "evaluation" && <div className="eval-rings"><i /><i /><i /><b>QA</b></div>}
+      <span className="visual-index">FIELD NOTE / {type.toUpperCase()}</span>
+    </div>
+  );
+}
+
+function GlassButton({ href, children, secondary = false, target = "_self" }) {
+  return <a className={`glass-button ${secondary ? "button-secondary" : ""}`} href={href} target={target} rel={target === "_blank" ? "noreferrer" : undefined}>
+    <span>{children}</span><span className="button-icon"><ArrowUpRight size={17} weight="bold" /></span>
+  </a>;
+}
+
+export default function App() {
+  const [activeFilter, setActiveFilter] = useState("All work");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const visibleProjects = activeFilter === "All work" ? projects : projects.filter(p => p.category === activeFilter);
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <main>
+      <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
+      <div className="grain-layer" />
+
+      <header className="site-header">
+        <a className="wordmark" href="#home" onClick={closeMenu} aria-label="Abhinav Anand Singh, home">
+          <span className="wordmark-symbol">A<span>.</span></span>
+          <span className="wordmark-name">ABHINAV<br /><small>ANAND SINGH</small></span>
+        </a>
+        <nav className={`desktop-nav ${menuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
+          {[["About","about"],["Work","work"],["AI practice","ai-practice"],["Experience","experience"]].map(([label,id]) => <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
+          <a className="nav-contact" href="#contact" onClick={closeMenu}>Let's connect <ArrowUpRight size={14} /></a>
+        </nav>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen}>
+          {menuOpen ? <X size={23} /> : <Menu size={23} />}
+        </button>
+      </header>
+
+      <section className="hero section-shell" id="home">
+        <div className="hero-copy">
+          <Reveal>
+            <div className="eyebrow"><span className="status-dot" /> APPLIED AI / SOLUTION ENGINEERING <span className="eyebrow-rule" /></div>
+            <p className="hero-pretitle">A curious mind. A systems-led approach.</p>
+            <h1>Making complex<br />ideas <span className="headline-accent">work.</span></h1>
+            <p className="hero-description">I'm Abhinav — an Applied AI &amp; Solutions Engineer with a foundation in Physics and experience across AI operations, technical problem-solving and application development.</p>
+            <div className="hero-actions">
+              <GlassButton href="#work">Explore selected work</GlassButton>
+              <a className="text-link" href="#about">Get to know me <ArrowDown size={15} /></a>
+            </div>
+          </Reveal>
+          <div className="hero-footnote"><span>01 / 04</span><span>AI · ENGINEERING · WORKFLOWS · CREATION</span></div>
+        </div>
+        <Reveal delay={0.18} className="hero-art-wrap"><OrbitalMark /></Reveal>
+        <div className="hero-side-note">INDEPENDENTLY CURIOUS<br />INTENTIONALLY PRACTICAL</div>
+        <div className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></div>
+      </section>
+
+      <section className="intro-band section-shell" id="about">
+        <Reveal>
+          <div className="section-eyebrow">01 — THE PERSON BEHIND THE WORK</div>
+          <div className="intro-grid">
+            <h2>Different disciplines.<br /><span>One way of thinking.</span></h2>
+            <div className="intro-copy">
+              <p className="large-copy">I like understanding how things work — and finding ways to make them work better.</p>
+              <p>My path connects Applied Physics, education, publishing and AI operations. That mix has shaped how I approach new challenges: break a problem down, understand its structure, explore the right tools, and build something useful.</p>
+              <p>Today, I'm developing deeper engineering capability across Python, APIs and applied AI while bringing the same analytical mindset to every project.</p>
+              <a className="underlined-link" href="#experience">Explore my journey <ArrowUpRight size={15} /></a>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      <section className="capability-section section-shell">
+        <Reveal><div className="section-heading-row"><div><div className="section-eyebrow">02 — WHAT I BRING</div><h2>Four connected<br /><span>capabilities.</span></h2></div><p className="section-aside">Not a collection of buzzwords.<br />A practical way to approach work.</p></div></Reveal>
+        <div className="capability-grid">
+          {capabilities.map((item, index) => {
+            const Icon = item.icon;
+            return <Reveal key={item.index} delay={index * 0.08} className={`capability capability-${index + 1}`}>
+              <div className="capability-top"><span>{item.index}</span><Icon size={25} weight="light" /></div>
+              <h3>{item.title}</h3><p>{item.text}</p><span className="capability-line" />
+            </Reveal>;
+          })}
+        </div>
+      </section>
+
+      <section className="work-section section-shell" id="work">
+        <Reveal><div className="section-heading-row work-heading"><div><div className="section-eyebrow">03 — SELECTED WORK & EXPERIENCE</div><h2>Proof lives in<br /><span>the process.</span></h2></div><p className="section-aside">A selection of projects, prototypes<br />and professional work.</p></div></Reveal>
+        <div className="filter-row" role="group" aria-label="Filter projects">
+          {filters.map(filter => <button key={filter} className={activeFilter === filter ? "filter active" : "filter"} onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter}>{filter}</button>)}
+        </div>
+        <div className="project-grid">
+          {visibleProjects.map((project, index) => <Reveal key={project.number} delay={(index % 2) * 0.09} className={project.featured ? "project-card project-featured" : "project-card"}>
+            <div className="project-media"><ProjectVisual type={project.visual} /><span className="project-number">{project.number}</span></div>
+            <div className="project-info">
+              <div className="project-meta"><span>{project.category}</span><span className="project-status">{project.status}</span></div>
+              <h3>{project.title}</h3><p>{project.description}</p>
+              <div className="project-contribution"><span>MY CONTRIBUTION</span>{project.contribution}</div>
+              <div className="project-stack">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
+              {project.href && <a className="project-link" href={project.href} target="_blank" rel="noreferrer">{project.linkLabel} <ArrowUpRight size={16} /></a>}
+            </div>
+          </Reveal>)}
+        </div>
+      </section>
+
+      <section className="ai-section section-shell" id="ai-practice">
+        <Reveal><div className="ai-heading"><div><div className="section-eyebrow">04 — AI AS A CREATIVE & ENGINEERING PARTNER</div><h2>Beyond prompts.<br /><span>Building with AI.</span></h2></div><p>I use AI tools to extend how I research, plan, build and review — while staying accountable for decisions and outcomes.</p></div></Reveal>
+        <div className="ai-feature">
+          <div className="ai-feature-visual"><div className="ai-sphere"><div className="sphere-inner">AI<span>×</span>YOU</div><i /><i /><i /></div><div className="sphere-label label-a">DIRECT</div><div className="sphere-label label-b">EVALUATE</div><div className="sphere-label label-c">ITERATE</div></div>
+          <div className="ai-feature-copy">
+            <span className="feature-index">FLAGSHIP EXAMPLE / 01</span>
+            <h3>Applied AI<br />Engineering Academy</h3>
+            <p>A growing learning platform shaped through AI-assisted planning, content architecture, website development, design critique and iterative quality review.</p>
+            <p className="muted-copy">The work is collaborative: AI accelerates exploration and implementation, while I guide direction, review outputs and make the final decisions.</p>
+            <GlassButton href="https://abhinav-ojs.github.io/applied-ai-academy/" target="_blank">Visit the academy</GlassButton>
+          </div>
+        </div>
+        <div className="workflow-strip">
+          {["Frame the problem","Explore with AI","Make decisions","Build & review","Refine the result"].map((step,i) => <div className="workflow-step" key={step}><span>0{i+1}</span><b>{step}</b>{i < 4 && <ArrowRight size={15} />}</div>)}
+        </div>
+      </section>
+
+      <section className="experience-section section-shell" id="experience">
+        <Reveal><div className="section-heading-row"><div><div className="section-eyebrow">05 — EXPERIENCE & FOUNDATIONS</div><h2>A path shaped<br /><span>by curiosity.</span></h2></div><p className="section-aside">A cross-disciplinary foundation,<br />still evolving through practice.</p></div></Reveal>
+        <div className="experience-layout">
+          <div className="timeline">
+            {experience.map((item,i) => <Reveal key={item.organisation} delay={i*.06}><div className="timeline-item"><div className="timeline-marker">{String(i+1).padStart(2,"0")}</div><div className="timeline-content"><span className="timeline-period">{item.period}</span><h3>{item.role}</h3><b>{item.organisation}</b><p>{item.note}</p></div></div></Reveal>)}
+          </div>
+          <div className="expertise-panel">
+            <div className="expertise-top"><span>TECHNICAL TOOLKIT</span><BracketsCurly size={22} weight="light" /></div>
+            {skillGroups.map(group => <div className="skill-group" key={group.title}><h4>{group.title}</h4><div className="skill-tags">{group.items.map(skill => <span key={skill}>{skill}</span>)}</div></div>)}
+            <div className="education-note"><GraduationCap size={23} weight="light" /><div><b>MSc · Applied Physics</b><span>Academic foundation in scientific and mathematical reasoning.</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="principles-section section-shell">
+        <Reveal><div className="principles-inner"><div className="section-eyebrow">A NOTE ON HOW I WORK</div><h2>Useful over impressive.<br /><span>Clarity over complexity.</span></h2><p>I value solutions that can be understood, tested and improved. I am open about what is proven, what is experimental and what I am still learning. That is how I want my work to be judged.</p><div className="principle-signature"><span className="signature-mark">A.</span><span>Abhinav Anand Singh<br /><small>APPLIED AI &amp; SOLUTIONS ENGINEER</small></span></div></div></Reveal>
+      </section>
+
+      <footer className="contact-section section-shell" id="contact">
+        <Reveal><div className="section-eyebrow">06 — START A CONVERSATION</div><div className="contact-layout"><div><h2>Have something<br />worth <span>solving?</span></h2><p>I'm open to conversations about applied AI, engineering opportunities, thoughtful collaborations and practical technology projects.</p></div><div className="contact-actions"><GlassButton href="https://www.linkedin.com/" target="_blank">Connect on LinkedIn</GlassButton><GlassButton href="https://github.com/abhinav-ojs" target="_blank" secondary>Explore GitHub</GlassButton><span className="contact-note">For professional opportunities and collaborations.</span></div></div></Reveal>
+        <div className="footer-bottom"><a className="footer-wordmark" href="#home">ABHINAV<span>.</span></a><span>BUILT WITH CURIOSITY · REFINED WITH INTENTION</span><a href="#home">BACK TO TOP ↑</a><span>© {new Date().getFullYear()} ABHINAV ANAND SINGH</span></div>
+      </footer>
+    </main>
+  );
+}
