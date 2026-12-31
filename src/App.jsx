@@ -185,11 +185,11 @@ export default function App() {
           <span className="wordmark-symbol">A<span>.</span></span>
           <span className="wordmark-name">ABHINAV<br /><small>ANAND SINGH</small></span>
         </a>
-        <nav className={`desktop-nav ${menuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
+        <nav id="primary-navigation" className={`desktop-nav ${menuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
           {[["About","about"],["Work","work"],["AI practice","ai-practice"],["Experience","experience"]].map(([label,id]) => <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
           <a className="nav-contact" href="#contact" onClick={closeMenu}>Let's connect <ArrowUpRight size={14} /></a>
         </nav>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen}>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-controls="primary-navigation" aria-expanded={menuOpen}>
           {menuOpen ? <X size={23} /> : <List size={23} />}
         </button>
       </header>
