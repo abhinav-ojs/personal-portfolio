@@ -18,6 +18,10 @@ const projects = [
     linkLabel: "Explore academy",
     featured: true,
     visual: "academy",
+    evidenceLinks: [
+      { label: "Live learning platform", href: "https://abhinav-ojs.github.io/applied-ai-academy/" },
+      { label: "Source repository", href: "https://github.com/abhinav-ojs/applied-ai-academy" }
+    ],
     caseNotes: {
       context: "The goal is to create a structured path for learning applied AI engineering, rather than a collection of disconnected tutorials.",
       approach: "I organise the curriculum into progressive phases and lessons, with theory, practical application, exercises and knowledge checks. I also maintain the site and its learning glossary as the material grows.",
@@ -36,6 +40,11 @@ const projects = [
     linkLabel: "View repository",
     featured: true,
     visual: "code",
+    evidenceLinks: [
+      { label: "Candidate management system", href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio/tree/main/candidate-management-system" },
+      { label: "CSV data processor", href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio/tree/main/CSV-Data-Processor" },
+      { label: "External API data collector", href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio/tree/main/External-API-Data-Collector" }
+    ],
     caseNotes: {
       context: "I wanted a transparent record of practical engineering work that grows alongside a structured learning journey.",
       approach: "Projects are added chronologically, with an emphasis on understanding the code, documenting decisions and learning Git and GitHub through actual use.",
@@ -293,6 +302,7 @@ export default function App() {
               </details>
               <div className="project-stack">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
               {project.href && <a className="project-link" href={project.href} target="_blank" rel="noreferrer">{project.linkLabel} <ArrowUpRight size={16} /></a>}
+              {project.evidenceLinks && <div className="project-evidence"><span>PROJECT EVIDENCE</span><div>{project.evidenceLinks.map(item => <a key={item.href} href={item.href} target="_blank" rel="noreferrer">{item.label}<ArrowUpRight size={13} /></a>)}</div></div>}
             </div>
           </Reveal>)}
         </div>
