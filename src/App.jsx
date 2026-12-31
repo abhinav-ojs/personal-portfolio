@@ -389,7 +389,7 @@ export default function App() {
       </section>
 
       <section className="experience-section section-shell" id="experience">
-        <Reveal><div className="section-heading-row"><div><div className="section-eyebrow">05 — EXPERIENCE & FOUNDATIONS</div><h2>A path shaped<br /><span>by curiosity.</span></h2></div><p className="section-aside">A cross-disciplinary foundation,<br />still evolving through practice.</p></div></Reveal>
+        <Reveal><div className="section-heading-row"><div><div className="section-eyebrow">05 — EXPERIENCE & FOUNDATIONS</div><h2>A path shaped<br /><span>by curiosity.</span></h2></div><div className="experience-heading-actions"><p className="section-aside">A cross-disciplinary foundation,<br />still evolving through practice.</p><a className="resume-download" href={`${import.meta.env.BASE_URL}assets/Abhinav-Anand-Singh-Resume.pdf`} download="Abhinav-Anand-Singh-Resume.pdf">Download resume <ArrowUpRight size={16} weight="bold" /></a></div></div></Reveal>
         <div className="experience-layout">
           <div className="timeline">
             {experience.map((item,i) => <Reveal key={item.organisation} delay={i*.06}><div className="timeline-item"><div className="timeline-marker">{String(i+1).padStart(2,"0")}</div><div className="timeline-content"><span className="timeline-period">{item.period}</span><h3>{item.role}</h3><b>{item.organisation}</b><p>{item.note}</p></div></div></Reveal>)}
