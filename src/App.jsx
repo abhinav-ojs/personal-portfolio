@@ -11,9 +11,9 @@ const projects = [
     title: "Applied AI Engineering Academy",
     category: "AI & product",
     status: "In development",
-    description: "A structured learning platform for applied AI engineering, designed around progressive lessons, practical exercises and a growing technical glossary.",
-    contribution: "Product structure, learning architecture, website direction, content systems and iterative AI-assisted development.",
-    stack: ["React / web", "Content architecture", "AI-assisted development"],
+    description: "A browser-based learning platform organising a 90-day Applied AI Engineering roadmap into six phases, progressive lessons, exercises and a maintained glossary.",
+    contribution: "Defined the learning structure and phase progression; developed lesson and glossary content; shaped the interface and navigation; and iterated on the site through implementation and review.",
+    stack: ["HTML / CSS / JavaScript", "Curriculum architecture", "GitHub Pages"],
     href: "https://abhinav-ojs.github.io/applied-ai-academy/",
     linkLabel: "Explore academy",
     featured: true,
@@ -24,8 +24,8 @@ const projects = [
     ],
     caseNotes: {
       context: "The goal is to create a structured path for learning applied AI engineering, rather than a collection of disconnected tutorials.",
-      approach: "I organise the curriculum into progressive phases and lessons, with theory, practical application, exercises and knowledge checks. I also maintain the site and its learning glossary as the material grows.",
-      boundary: "This is an actively developing learning platform. It demonstrates product thinking, content architecture and iterative web development; it is not presented as a production AI product."
+      approach: "The roadmap is divided into six phases covering foundations, backend engineering, LLM applications and RAG, evaluation and reliability, deployment and automation, and portfolio preparation. The static site separates curriculum data from presentation, with browser-local progress tracking.",
+      boundary: "This is an actively developing educational website, not an AI product. Learning progress is stored in browser localStorage and is not synchronised across devices. The curriculum and site continue to evolve."
     }
   },
   {
@@ -33,9 +33,9 @@ const projects = [
     title: "Applied Python AI Portfolio",
     category: "Engineering",
     status: "Learning portfolio",
-    description: "A chronological home for practical Python and AI engineering work developed through a structured learning journey.",
-    contribution: "Building and documenting projects with an emphasis on understanding implementation choices and being able to explain the work.",
-    stack: ["Python", "Git & GitHub", "Applied AI"],
+    description: "A chronological collection of Python learning projects covering record management, CSV data validation and reporting, and external REST API data collection.",
+    contribution: "Implemented the projects and documented their features, execution steps, structure and limitations as part of a progressive learning journey.",
+    stack: ["Python 3.10+", "JSON / CSV", "Requests / REST"],
     href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio",
     linkLabel: "View repository",
     featured: true,
@@ -47,8 +47,8 @@ const projects = [
     ],
     caseNotes: {
       context: "I wanted a transparent record of practical engineering work that grows alongside a structured learning journey.",
-      approach: "Projects are added chronologically, with an emphasis on understanding the code, documenting decisions and learning Git and GitHub through actual use.",
-      boundary: "This is a learning portfolio. Individual projects should be judged by their documented scope and implementation, not by an implied level of professional software engineering experience."
+      approach: "The collection progresses from modular command-line record management with JSON persistence, to a menu-driven CSV validation and reporting workflow, then to HTTP GET requests, response handling, field extraction and JSON output. Each project has a README describing its structure and current limits.",
+      boundary: "These are learning-stage command-line applications. They use local files rather than databases, and do not claim production scale, authentication, automated test coverage or deployment. The API collector currently uses a predefined JSONPlaceholder endpoint and user ID."
     }
   },
   {
@@ -56,8 +56,8 @@ const projects = [
     title: "Email-to-Excel Workflow",
     category: "Automation",
     status: "Implemented",
-    description: "An operational workflow connecting incoming email information with structured records in Excel Online.",
-    contribution: "Workflow implementation using Power Automate, with attention to reliable transfer of information between tools.",
+    description: "An implemented Power Automate workflow that transfers information from incoming email into structured Excel Online records.",
+    contribution: "Connected the email trigger and structured Excel destination using Power Automate. The workflow was built to reduce manual copying between the two tools.",
     stack: ["Power Automate", "Email", "Excel Online"],
     href: null,
     linkLabel: null,
@@ -65,8 +65,8 @@ const projects = [
     visual: "flow",
     caseNotes: {
       context: "Operational information arriving through email needed to be transferred into a structured Excel Online record.",
-      approach: "I implemented an email-to-table workflow using Power Automate and Excel Online to connect the incoming information with a structured destination.",
-      boundary: "The portfolio describes the workflow and tools used; it does not claim unmeasured time savings, error-rate improvements or business impact."
+      approach: "The workflow uses incoming email as its source and Excel Online as the structured destination. It connects the trigger and record-writing steps so the information can be captured in a table rather than manually re-entered.",
+      boundary: "This was an operational automation. A public demonstration, flow export and measured before/after results are not currently available, so no quantitative efficiency or accuracy claims are made."
     }
   },
   {
