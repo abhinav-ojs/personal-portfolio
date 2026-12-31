@@ -18,6 +18,7 @@ const projects = [
     linkLabel: "Explore academy",
     featured: true,
     visual: "academy",
+    caseStudySteps: ["Six-phase roadmap", "Lesson structure", "Exercises & checks", "Glossary & progress"],
     evidenceLinks: [
       { label: "Live learning platform", href: "https://abhinav-ojs.github.io/applied-ai-academy/" },
       { label: "Source repository", href: "https://github.com/abhinav-ojs/applied-ai-academy" }
@@ -40,6 +41,7 @@ const projects = [
     linkLabel: "View repository",
     featured: true,
     visual: "code",
+    caseStudySteps: ["Candidate records → JSON", "CSV load → validation", "Valid / invalid records → reports", "REST API → extraction → JSON"],
     evidenceLinks: [
       { label: "Candidate management system", href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio/tree/main/candidate-management-system" },
       { label: "CSV data processor", href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio/tree/main/CSV-Data-Processor" },
@@ -63,6 +65,7 @@ const projects = [
     linkLabel: null,
     featured: false,
     visual: "flow",
+    caseStudySteps: ["Incoming email", "Power Automate trigger", "Extract relevant information", "Excel Online table"],
     caseNotes: {
       context: "Operational information arriving through email needed to be transferred into a structured Excel Online record.",
       approach: "The workflow uses incoming email as its source and Excel Online as the structured destination. It connects the trigger and record-writing steps so the information can be captured in a table rather than manually re-entered.",
@@ -320,6 +323,11 @@ export default function App() {
                   <div><span>TOOLS &amp; CONTRIBUTION</span><p>{project.stack.join(" · ")}. {project.contribution}</p></div>
                   <div><span>STATUS &amp; LIMITATIONS</span><p>{project.caseNotes.boundary}</p></div>
                 </div>
+                {project.caseStudySteps && <div className="case-study-flow" aria-label="Simplified project workflow">
+                  <span className="case-flow-label">SOLUTION FLOW · SIMPLIFIED</span>
+                  <ol>{project.caseStudySteps.map((step, stepIndex) => <li key={step}><span>{String(stepIndex + 1).padStart(2,"0")}</span><b>{step}</b></li>)}</ol>
+                  <p>Conceptual summary of the described implementation, not a live system diagram.</p>
+                </div>}
               </details>
               <div className="project-stack">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
               {project.href && <a className="project-link" href={project.href} target="_blank" rel="noreferrer">{project.linkLabel} <ArrowUpRight size={16} /></a>}
