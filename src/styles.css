@@ -916,3 +916,35 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
   .timeline-item-concurrent { margin-left:0; }
   .timeline-item-concurrent .timeline-content { padding-left:12px; }
 }
+
+
+/* Recruiter UX audit: keyboard access, visible focus and motion preferences. */
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--champagne);
+  border-radius: 8px;
+  background: var(--porcelain);
+  color: var(--obsidian);
+  font-size: 13px;
+  font-weight: 700;
+  transform: translateY(-160%);
+  transition: transform .2s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+:where(a, button, summary, iframe):focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 4px;
+}
+#main-content:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
