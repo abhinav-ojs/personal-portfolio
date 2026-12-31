@@ -1076,3 +1076,91 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
   .portrait-caption b { font-size: 14px; }
   .portrait-caption small { font-size: 9px; }
 }
+
+
+/* Final typography and hierarchy pass */
+body {
+  font-family: var(--sans, "Inter", "Segoe UI", sans-serif);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, textarea, select { font: inherit; }
+.section-eyebrow,
+.snapshot-heading > span,
+.visual-index,
+.hero-footnote,
+.hero-side-note,
+.feature-index,
+.case-flow-label,
+.project-evidence > span,
+.project-contribution > span,
+.academy-preview-heading > span,
+.recruiter-shortcuts > span,
+.contact-route > span,
+.milestones-label {
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: .11em;
+}
+.snapshot-heading p { font-size: clamp(18px, 2vw, 23px); }
+.snapshot-items b { font-size: 16px; }
+.snapshot-items span { font-size: 14px; line-height: 1.7; }
+.direction-focus > p { font-size: 15px; }
+.direction-tags span { font-size: 12px; }
+.recruiter-shortcuts { gap: 12px 24px; padding: 18px 22px; }
+.recruiter-shortcuts a { font-size: 14px; min-height: 34px; }
+.project-meta { font-size: 12px; }
+.project-info > p,
+.project-contribution,
+.case-note-grid p { font-size: 15px; line-height: 1.75; }
+.project-stack span { font-size: 13px; padding: 8px 12px; }
+.project-evidence a { font-size: 13px; line-height: 1.6; }
+.project-evidence > div { gap: 12px 18px; }
+.case-study-flow li b { font-size: 13px; }
+.case-study-flow > p { font-size: 12px; }
+.academy-preview-heading { font-size: 12px; }
+.academy-preview-heading a { font-size: 14px; }
+.academy-preview-note { font-size: 13px; }
+.capability p { font-size: 15px; line-height: 1.75; }
+.skill-tags span { font-size: 13px; }
+.skill-group h4 { font-size: 15px; }
+.timeline-item { grid-template-columns:minmax(0,1fr); gap:0; }
+.timeline-marker { display:none; }
+.timeline-content { padding-left:0; }
+.timeline-period { font-size: 13px; }
+.timeline-content > b { font-size: 14px; }
+.timeline-content p { font-size: 15px; line-height: 1.8; }
+.contact-route b { font-size: 16px; }
+.contact-route p { font-size: 14px; line-height: 1.75; }
+.contact-note { font-size: 13px; }
+.workflow-step b { font-size: 14px; }
+.footer-bottom { font-size: 12px; }
+.portrait-caption { display:none; }
+.hero-description { max-width: 38ch; font-size: clamp(16px,1.25vw,18px); line-height:1.85; }
+.hero-pretitle { font-size: clamp(16px,1.25vw,18px); }
+.desktop-nav a { font-size: 14px; }
+.project-number { display:none; }
+.visual-index { display:none; }
+@media (max-width:760px) {
+  body { font-size: 15px; }
+  .section-eyebrow,
+  .project-meta,
+  .project-evidence > span,
+  .project-contribution > span,
+  .case-flow-label,
+  .recruiter-shortcuts > span { font-size: 11px; }
+  .snapshot-items b { font-size: 15px; }
+  .snapshot-items span { font-size: 13px; }
+  .recruiter-shortcuts a { font-size: 13px; }
+  .project-info > p,
+  .project-contribution,
+  .case-note-grid p,
+  .timeline-content p { font-size: 14px; }
+  .project-stack span,
+  .project-evidence a,
+  .skill-tags span { font-size: 12px; }
+  .contact-route b { font-size: 15px; }
+  .contact-route p { font-size: 13px; }
+}
