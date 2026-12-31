@@ -17,7 +17,12 @@ const projects = [
     href: "https://abhinav-ojs.github.io/applied-ai-academy/",
     linkLabel: "Explore academy",
     featured: true,
-    visual: "academy"
+    visual: "academy",
+    caseNotes: {
+      context: "The goal is to create a structured path for learning applied AI engineering, rather than a collection of disconnected tutorials.",
+      approach: "I organise the curriculum into progressive phases and lessons, with theory, practical application, exercises and knowledge checks. I also maintain the site and its learning glossary as the material grows.",
+      boundary: "This is an actively developing learning platform. It demonstrates product thinking, content architecture and iterative web development; it is not presented as a production AI product."
+    }
   },
   {
     number: "02",
@@ -30,7 +35,12 @@ const projects = [
     href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio",
     linkLabel: "View repository",
     featured: true,
-    visual: "code"
+    visual: "code",
+    caseNotes: {
+      context: "I wanted a transparent record of practical engineering work that grows alongside a structured learning journey.",
+      approach: "Projects are added chronologically, with an emphasis on understanding the code, documenting decisions and learning Git and GitHub through actual use.",
+      boundary: "This is a learning portfolio. Individual projects should be judged by their documented scope and implementation, not by an implied level of professional software engineering experience."
+    }
   },
   {
     number: "03",
@@ -43,7 +53,12 @@ const projects = [
     href: null,
     linkLabel: null,
     featured: false,
-    visual: "flow"
+    visual: "flow",
+    caseNotes: {
+      context: "Operational information arriving through email needed to be transferred into a structured Excel Online record.",
+      approach: "I implemented an email-to-table workflow using Power Automate and Excel Online to connect the incoming information with a structured destination.",
+      boundary: "The portfolio describes the workflow and tools used; it does not claim unmeasured time savings, error-rate improvements or business impact."
+    }
   },
   {
     number: "04",
@@ -56,7 +71,12 @@ const projects = [
     href: null,
     linkLabel: null,
     featured: false,
-    visual: "triage"
+    visual: "triage",
+    caseNotes: {
+      context: "The exploration focused on how an AI-assisted triage workflow could be represented as an application rather than a one-off interaction.",
+      approach: "I used Python and FastAPI to prototype an API-backed application and explore how application logic could support a structured decision workflow.",
+      boundary: "This is an exploratory prototype, not a validated clinical or production decision-support system."
+    }
   },
   {
     number: "05",
@@ -69,7 +89,12 @@ const projects = [
     href: null,
     linkLabel: null,
     featured: false,
-    visual: "quantum"
+    visual: "quantum",
+    caseNotes: {
+      context: "My applied physics background led to research and experimentation with quantum computing workflows.",
+      approach: "The work involved Qiskit and IBM Quantum, including quantum circuits, circuit optimisation and ground-state energy estimation.",
+      boundary: "This is research and experimentation experience. No specific performance improvement or published result is claimed here."
+    }
   },
   {
     number: "06",
@@ -82,7 +107,12 @@ const projects = [
     href: null,
     linkLabel: null,
     featured: false,
-    visual: "evaluation"
+    visual: "evaluation",
+    caseNotes: {
+      context: "My professional work has included STEM-focused AI training, evaluation and quality workflows in an AI/LLM practice.",
+      approach: "The experience spans analyst responsibilities and additional operational SME work, including supervised fine-tuning workflows and response evaluation.",
+      boundary: "Employer-specific datasets, prompts and confidential material are intentionally excluded. The description reflects the nature of the work without reproducing proprietary details."
+    }
   }
 ];
 
@@ -253,6 +283,14 @@ export default function App() {
               <div className="project-meta"><span>{project.category}</span><span className="project-status">{project.status}</span></div>
               <h3>{project.title}</h3><p>{project.description}</p>
               <div className="project-contribution"><span>MY CONTRIBUTION</span>{project.contribution}</div>
+              <details className="project-case-notes">
+                <summary>Explore case notes <ArrowUpRight size={14} /></summary>
+                <div className="case-note-grid">
+                  <div><span>CONTEXT</span><p>{project.caseNotes.context}</p></div>
+                  <div><span>APPROACH</span><p>{project.caseNotes.approach}</p></div>
+                  <div><span>SCOPE &amp; LIMITS</span><p>{project.caseNotes.boundary}</p></div>
+                </div>
+              </details>
               <div className="project-stack">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
               {project.href && <a className="project-link" href={project.href} target="_blank" rel="noreferrer">{project.linkLabel} <ArrowUpRight size={16} /></a>}
             </div>
