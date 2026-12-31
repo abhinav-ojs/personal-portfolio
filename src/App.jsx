@@ -1,10 +1,8 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
-  ArrowDown, ArrowUpRight, GithubLogo, LinkedinLogo, Sparkle,
-  Brain, Code, FlowArrow, Compass, Atom, BracketsCurly,
-  GraduationCap, TerminalWindow, CircleNotch, Menu, X,
-  ArrowRight, SealCheck, Layers, GlobeHemisphereWest, PaperPlaneTilt
+  ArrowDown, ArrowUpRight, Sparkle, Brain, Code, FlowArrow,
+  BracketsCurly, GraduationCap, ArrowRight, List, X
 } from "@phosphor-icons/react";
 
 const projects = [
