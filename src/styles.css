@@ -674,3 +674,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
 @media (max-width:420px) {
   .snapshot-items { grid-template-columns:1fr; }
 }
+
+
+.portrait-fallback {
+  display:none;
+  min-height:420px;
+  width:100%;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:12px;
+  color:var(--champagne);
+  background:radial-gradient(circle,rgba(121,61,69,.28),transparent 68%);
+}
+.portrait-fallback span {
+  font-size:clamp(100px,16vw,190px);
+  line-height:1;
+  font-weight:650;
+  letter-spacing:-.08em;
+}
+.portrait-fallback small {
+  color:var(--rose-grey);
+  font:8px var(--mono);
+  letter-spacing:.14em;
+}
+.portrait-image-shell.portrait-missing .hero-portrait { display:none; }
+.portrait-image-shell.portrait-missing .portrait-fallback { display:flex; }
+@media (max-width:760px) {
+  .portrait-fallback { min-height:100%; }
+}
