@@ -314,6 +314,19 @@ export default function App() {
             <div className="project-info">
               <div className="project-meta"><span>{project.category}</span><span className="project-status">{project.status}</span></div>
               <h3>{project.title}</h3><p>{project.description}</p>
+              {project.visual === "academy" && <div className="academy-live-preview">
+                <div className="academy-preview-heading"><span>LIVE PROJECT / INTERACTIVE PREVIEW</span><a href="https://abhinav-ojs.github.io/applied-ai-academy/" target="_blank" rel="noreferrer">Open full site <ArrowUpRight size={13} /></a></div>
+                <div className="academy-preview-frame">
+                  <iframe
+                    src="https://abhinav-ojs.github.io/applied-ai-academy/"
+                    title="Live Applied AI Engineering Academy"
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allow="clipboard-read; clipboard-write"
+                  />
+                </div>
+                <p className="academy-preview-note">This is the live Academy website, embedded directly from its GitHub Pages deployment. Its learning progress remains local to the browser.</p>
+              </div>}
               <div className="project-contribution"><span>MY CONTRIBUTION</span>{project.contribution}</div>
               <details className="project-case-notes">
                 <summary>Project context &amp; decisions <ArrowUpRight size={14} /></summary>
