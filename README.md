@@ -33,6 +33,7 @@ https://abhinav-ojs.github.io/personal-portfolio/
 Project status labels distinguish work in development, implemented workflows, prototypes, research and professional experience. Update claims only when supporting evidence is available. The site intentionally avoids invented metrics, testimonials and client outcomes.
 
 ## Personal assets to add
+- The hero portrait is expected at `public/assets/abhinav-portrait.webp` (transparent WebP, optimised for web). Add the supplied portrait at this exact path before deployment.
 - A real professional portrait when available.
 - A downloadable, current resume.
 - Verified project screenshots and walkthroughs.
