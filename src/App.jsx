@@ -133,10 +133,10 @@ const capabilities = [
 ];
 
 const experience = [
-  { period: "AI / LLM practice", role: "Analyst — STEM", organisation: "Innodata", note: "AI training and evaluation for STEM content, alongside operational SME responsibilities. Exposure includes SFT workflows, response evaluation and quality review." },
-  { period: "Publishing", role: "Book Development Editor", organisation: "Arihant", note: "Educational content development and editorial work." },
-  { period: "Education", role: "Subject Matter Expert", organisation: "Trivium Education Services", note: "Subject expertise and academic content support." },
-  { period: "Since 2018", role: "Physics educator", organisation: "Teaching & learning", note: "Teaching Physics and making complex concepts accessible." }
+  { period: "AI / LLM practice", role: "Analyst — STEM", organisation: "Innodata", note: "Worked on STEM-focused AI training and evaluation. The work included supervised fine-tuning workflows, response evaluation and quality review. I also carried operational SME responsibilities; these are described separately from my recorded Analyst title." },
+  { period: "Publishing", role: "Book Development Editor", organisation: "Arihant", note: "Worked on educational content development and editorial quality, bringing subject knowledge and structured review to learning material." },
+  { period: "Education services", role: "Subject Matter Expert", organisation: "Trivium Education Services", note: "Contributed subject expertise and academic content support, translating technical concepts into clear learning material." },
+  { period: "Since 2018", role: "Physics educator", organisation: "Teaching & learning", note: "Teaching Physics and helping learners build conceptual understanding through structured explanations and problem-solving." }
 ];
 
 const skillGroups = [
