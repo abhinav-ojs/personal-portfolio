@@ -989,3 +989,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
   .recruiter-shortcuts > span { flex-basis: 100%; }
   .recruiter-shortcuts a { font-size: 10px; }
 }
+
+
+/* Responsive refinement: prevent dense cards and embedded previews on narrow screens. */
+@media (max-width: 760px) {
+  .site-header { z-index: 40; }
+  .desktop-nav { max-height: min(72vh, 520px); overflow-y: auto; overscroll-behavior: contain; }
+  .menu-toggle { flex: 0 0 42px; }
+  .academy-preview-frame { height: 56vh; min-height: 360px; max-height: 520px; }
+  .project-media { height: clamp(180px, 54vw, 230px); }
+  .project-info { padding: 21px 18px 24px; }
+  .project-meta { align-items: flex-start; flex-wrap: wrap; font-size: 8px; }
+  .project-info > p { font-size: 12px; line-height: 1.75; }
+  .project-contribution { font-size: 12px; line-height: 1.75; }
+  .project-stack span { font-size: 10px; }
+  .project-link, .project-evidence a { min-height: 36px; font-size: 11px; }
+  .timeline-content p { overflow-wrap: anywhere; }
+  .contact-actions { min-width: 0; }
+}
+@media (max-width: 420px) {
+  .section-shell { width: calc(100% - 32px); }
+  .academy-preview-frame { height: 50vh; min-height: 320px; }
+  .project-case-notes summary { font-size: 12px; }
+  .case-note-grid { grid-template-columns: 1fr; }
+  .workflow-strip { grid-template-columns: 1fr; }
+  .workflow-step:last-child { grid-column: auto; }
+  .footer-bottom { grid-template-columns: 1fr; }
+  .footer-bottom > *:nth-child(even) { text-align: left; }
+}
