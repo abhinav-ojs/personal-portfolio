@@ -203,7 +203,6 @@ function ProjectVisual({ type }) {
       {type === "triage" && <div className="triage-shape"><div /><div /><div /></div>}
       {type === "quantum" && <div className="quantum-atom"><i /><i /><i /><b /></div>}
       {type === "evaluation" && <div className="eval-rings"><i /><i /><i /><b>QA</b></div>}
-      <span className="visual-index">FIELD NOTE / {type.toUpperCase()}</span>
     </div>
   );
 }
@@ -271,16 +270,13 @@ export default function App() {
               <GlassButton href="#contact" secondary>Discuss a project</GlassButton>
             </div>
           </Reveal>
-          <div className="hero-footnote"><span>01 / 04</span><span>AI · ENGINEERING · WORKFLOWS · CREATION</span></div>
-          <div className="hero-audience-note"><span>FOR TEAMS</span> Applied AI, systems thinking and practical engineering <i /> <span>FOR COLLABORATORS</span> Thoughtful prototypes and workflow solutions</div>
         </div>
-        <Reveal delay={0.18} className="hero-art-wrap"><div className="hero-portrait-scene"><div className="portrait-orbit portrait-orbit-one" /><div className="portrait-orbit portrait-orbit-two" /><div className="portrait-glow" /><div className="portrait-image-shell"><div className="portrait-fallback" aria-hidden="true"><span>A.</span><small>PORTRAIT UNAVAILABLE</small></div><img className="hero-portrait" src={`${import.meta.env.BASE_URL}assets/portrait.webp`} alt="Portrait of Abhinav Anand Singh" fetchPriority="high" onError={event => event.currentTarget.closest(".portrait-image-shell")?.classList.add("portrait-missing")} /></div><div className="portrait-caption"><b>Abhinav Anand Singh</b><small>APPLIED AI &amp; SOLUTIONS ENGINEER</small></div></div></Reveal>
-        <div className="hero-side-note">INDEPENDENTLY CURIOUS<br />INTENTIONALLY PRACTICAL</div>
+        <Reveal delay={0.18} className="hero-art-wrap"><div className="hero-portrait-scene"><div className="portrait-orbit portrait-orbit-one" /><div className="portrait-orbit portrait-orbit-two" /><div className="portrait-glow" /><div className="portrait-image-shell"><div className="portrait-fallback" aria-hidden="true"><span>A.</span><small>PORTRAIT UNAVAILABLE</small></div><img className="hero-portrait" src={`${import.meta.env.BASE_URL}assets/portrait.webp`} alt="Portrait of Abhinav Anand Singh" fetchPriority="high" onError={event => event.currentTarget.closest(".portrait-image-shell")?.classList.add("portrait-missing")} /></div></div></Reveal>
         <div className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></div>
       </section>
 
       <section className="professional-snapshot section-shell" aria-label="Professional snapshot">
-        <div className="snapshot-heading"><span>AT A GLANCE</span><p>A cross-disciplinary foundation, applied to practical technology work.</p></div>
+        <div className="snapshot-heading"><p>A cross-disciplinary foundation, applied to practical technology work.</p></div>
         <div className="snapshot-items">
           <div><b>Applied AI &amp; LLMs</b><span>Training · Evaluation · Quality workflows</span></div>
           <div><b>Application engineering</b><span>Python · FastAPI · REST APIs</span></div>
@@ -307,7 +303,7 @@ export default function App() {
 
       <section className="intro-band section-shell" id="about">
         <Reveal>
-          <div className="section-eyebrow">01 — THE PERSON BEHIND THE WORK</div>
+          <div className="section-eyebrow">THE PERSON BEHIND THE WORK</div>
           <div className="intro-grid">
             <h2>Different disciplines.<br /><span>One way of thinking.</span></h2>
             <div className="intro-copy">
@@ -321,12 +317,12 @@ export default function App() {
       </section>
 
       <section className="capability-section section-shell" id="capabilities">
-        <Reveal><div className="section-heading-row"><div><div className="section-eyebrow">02 — WHAT I BRING</div><h2>Four connected<br /><span>capabilities.</span></h2></div><p className="section-aside">Not a collection of buzzwords.<br />A practical way to approach work.</p></div></Reveal>
+        <Reveal><div className="section-heading-row"><div><div className="section-eyebrow">WHAT I BRING</div><h2>Four connected<br /><span>capabilities.</span></h2></div><p className="section-aside">Not a collection of buzzwords.<br />A practical way to approach work.</p></div></Reveal>
         <div className="capability-grid">
           {capabilities.map((item, index) => {
             const Icon = item.icon;
             return <Reveal key={item.index} delay={index * 0.08} className={`capability capability-${index + 1}`}>
-              <div className="capability-top"><span>{item.index}</span><Icon size={25} weight="light" /></div>
+              <div className="capability-top"><Icon size={25} weight="light" /></div>
               <h3>{item.title}</h3><p>{item.text}</p><span className="capability-line" />
             </Reveal>;
           })}
@@ -334,7 +330,7 @@ export default function App() {
       </section>
 
       <section className="work-section section-shell" id="work">
-        <Reveal><div className="section-heading-row work-heading"><div><div className="section-eyebrow">03 — SELECTED WORK & EXPERIENCE</div><h2>Proof lives in<br /><span>the process.</span></h2></div><p className="section-aside">A selection of projects, prototypes<br />and professional work.</p></div></Reveal>
+        <Reveal><div className="section-heading-row work-heading"><div><div className="section-eyebrow">SELECTED WORK &amp; EXPERIENCE</div><h2>Proof lives in<br /><span>the process.</span></h2></div><p className="section-aside">A selection of projects, prototypes<br />and professional work.</p></div></Reveal>
         <p className="work-intro">Explore featured builds alongside professional work, research and experiments. Each entry is labelled by its actual status and scope.</p>
         <nav className="recruiter-shortcuts" aria-label="Recruiter quick links">
           <span>QUICK ACCESS</span>
@@ -344,7 +340,7 @@ export default function App() {
         </nav>
         <div className="project-grid">
           {projects.map((project, index) => <Reveal key={project.number} id={`project-${project.number}`} delay={(index % 2) * 0.09} className={project.featured ? "project-card project-featured" : "project-card"}>
-            <div className="project-media"><ProjectVisual type={project.visual} /><span className="project-number">{project.number}</span></div>
+            <div className="project-media"><ProjectVisual type={project.visual} /></div>
             <div className="project-info">
               <div className="project-meta"><span>{project.category}</span><span className="project-status">{project.status}</span></div>
               <h3>{project.title}</h3><p>{project.description}</p>
@@ -372,7 +368,7 @@ export default function App() {
                 </div>
                 {project.caseStudySteps && <div className="case-study-flow" aria-label="Simplified project workflow">
                   <span className="case-flow-label">{project.visual === "code" ? "PROJECT SEQUENCE · THREE LEARNING BUILDS" : "SOLUTION FLOW · SIMPLIFIED"}</span>
-                  <ol>{project.caseStudySteps.map((step, stepIndex) => <li key={step}><span>{String(stepIndex + 1).padStart(2,"0")}</span><b>{step}</b></li>)}</ol>
+                  <ol>{project.caseStudySteps.map((step, stepIndex) => <li key={step}><b>{step}</b></li>)}</ol>
                   <p>Conceptual summary of the described implementation, not a live system diagram.</p>
                 </div>}
               </details>
@@ -385,11 +381,11 @@ export default function App() {
       </section>
 
       <section className="ai-section section-shell" id="ai-practice">
-        <Reveal><div className="ai-heading"><div><div className="section-eyebrow">04 — AI AS A CREATIVE & ENGINEERING PARTNER</div><h2>Beyond prompts.<br /><span>Building with AI.</span></h2></div><p>I use AI tools to extend how I research, plan, build and review — while staying accountable for decisions and outcomes.</p></div></Reveal>
+        <Reveal><div className="ai-heading"><div><div className="section-eyebrow">AI AS A CREATIVE &amp; ENGINEERING PARTNER</div><h2>Beyond prompts.<br /><span>Building with AI.</span></h2></div><p>I use AI tools to extend how I research, plan, build and review — while staying accountable for decisions and outcomes.</p></div></Reveal>
         <div className="ai-feature">
           <div className="ai-feature-visual"><div className="ai-sphere"><div className="sphere-inner">AI<span>×</span>YOU</div><i /><i /><i /></div><div className="sphere-label label-a">DIRECT</div><div className="sphere-label label-b">EVALUATE</div><div className="sphere-label label-c">ITERATE</div></div>
           <div className="ai-feature-copy">
-            <span className="feature-index">FLAGSHIP EXAMPLE / 01</span>
+            
             <h3>Applied AI<br />Engineering Academy</h3>
             <p>A growing learning platform shaped through AI-assisted planning, content architecture, website development, design critique and iterative quality review.</p>
             <p className="muted-copy">The work is collaborative: AI accelerates exploration and implementation, while I guide direction, review outputs and make the final decisions.</p>
@@ -397,15 +393,15 @@ export default function App() {
           </div>
         </div>
         <div className="workflow-strip">
-          {["Frame the problem","Explore with AI","Make decisions","Build & review","Refine the result"].map((step,i) => <div className="workflow-step" key={step}><span>0{i+1}</span><b>{step}</b>{i < 4 && <ArrowRight size={15} />}</div>)}
+          {["Frame the problem","Explore with AI","Make decisions","Build & review","Refine the result"].map((step,i) => <div className="workflow-step" key={step}><b>{step}</b>{i < 4 && <ArrowRight size={15} />}</div>)}
         </div>
       </section>
 
       <section className="experience-section section-shell" id="experience">
-        <Reveal><div className="section-heading-row"><div><div className="section-eyebrow">05 — EXPERIENCE & FOUNDATIONS</div><h2>A path shaped<br /><span>by curiosity.</span></h2></div><div className="experience-heading-actions"><p className="section-aside">A cross-disciplinary foundation,<br />still evolving through practice.</p><a className="resume-download" href={`${import.meta.env.BASE_URL}assets/Abhinav-Anand-Singh-Resume.pdf`} download="Abhinav-Anand-Singh-Resume.pdf">Download resume <ArrowUpRight size={16} weight="bold" /></a></div></div></Reveal>
+        <Reveal><div className="section-heading-row"><div><div className="section-eyebrow">EXPERIENCE &amp; FOUNDATIONS</div><h2>A path shaped<br /><span>by curiosity.</span></h2></div><div className="experience-heading-actions"><p className="section-aside">A cross-disciplinary foundation,<br />still evolving through practice.</p><a className="resume-download" href={`${import.meta.env.BASE_URL}assets/Abhinav-Anand-Singh-Resume.pdf`} download="Abhinav-Anand-Singh-Resume.pdf">Download resume <ArrowUpRight size={16} weight="bold" /></a></div></div></Reveal>
         <div className="experience-layout">
           <div className="timeline">
-            {experience.map((item,i) => <Reveal key={`${item.organisation}-${item.role}-${item.period}`} delay={i*.06}><div className={`timeline-item${item.organisation.includes("Concurrent responsibility") ? " timeline-item-concurrent" : ""}`}><div className="timeline-marker">{String(i+1).padStart(2,"0")}</div><div className="timeline-content"><div className="timeline-meta"><span className="timeline-period">{item.period}</span>{item.organisation.includes("Concurrent responsibility") && <span className="timeline-context">Concurrent leadership responsibility</span>}</div><h3>{item.role}</h3><b>{item.organisation.replace(" · Concurrent responsibility","")}</b><p>{item.note}</p></div></div></Reveal>)}
+            {experience.map((item,i) => <Reveal key={`${item.organisation}-${item.role}-${item.period}`} delay={i*.06}><div className={`timeline-item${item.organisation.includes("Concurrent responsibility") ? " timeline-item-concurrent" : ""}`}><div className="timeline-content"><div className="timeline-meta"><span className="timeline-period">{item.period}</span>{item.organisation.includes("Concurrent responsibility") && <span className="timeline-context">Concurrent leadership responsibility</span>}</div><h3>{item.role}</h3><b>{item.organisation.replace(" · Concurrent responsibility","")}</b><p>{item.note}</p></div></div></Reveal>)}
           </div>
           <div className="expertise-panel">
             <div className="expertise-top"><span>TECHNICAL TOOLKIT</span><BracketsCurly size={22} weight="light" /></div>
@@ -431,7 +427,7 @@ export default function App() {
       </main>
 
       <footer className="contact-section section-shell" id="contact">
-        <Reveal><div className="section-eyebrow">06 — START A CONVERSATION</div><div className="contact-layout"><div><h2>Have something<br />worth <span>solving?</span></h2><p>I'm open to conversations about applied AI, engineering opportunities, thoughtful collaborations and practical technology projects.</p></div><div className="contact-actions"><div className="contact-route"><span>01 / CAREER</span><b>Employment &amp; professional opportunities</b><p>Open to conversations about Applied AI, solutions engineering and technical roles.</p></div><div className="contact-route"><span>02 / COLLABORATION</span><b>Projects &amp; practical problem-solving</b><p>For early discussions around AI applications, workflow automation and technical prototypes.</p></div><div className="contact-link-row">
+        <Reveal><div className="section-eyebrow">START A CONVERSATION</div><div className="contact-layout"><div><h2>Have something<br />worth <span>solving?</span></h2><p>I'm open to conversations about applied AI, engineering opportunities, thoughtful collaborations and practical technology projects.</p></div><div className="contact-actions"><div className="contact-route"><b>Employment &amp; professional opportunities</b><p>Open to conversations about Applied AI, solutions engineering and technical roles.</p></div><div className="contact-route"><b>Projects &amp; practical problem-solving</b><p>For early discussions around AI applications, workflow automation and technical prototypes.</p></div><div className="contact-link-row">
               <GlassButton href="https://www.linkedin.com/in/abhinav-singh-4a997a224/" target="_blank">Connect on LinkedIn</GlassButton>
               <GlassButton href="https://github.com/abhinav-ojs" target="_blank" secondary>View projects on GitHub</GlassButton>
             </div>
