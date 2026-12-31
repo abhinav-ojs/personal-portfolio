@@ -263,7 +263,6 @@ export default function App() {
       <section className="hero section-shell" id="home">
         <div className="hero-copy">
           <Reveal>
-            <div className="eyebrow"><span className="status-dot" /> APPLIED AI / SOLUTION ENGINEERING <span className="eyebrow-rule" /></div>
             <p className="hero-pretitle">A curious mind. A systems-led approach.</p>
             <h1>Making complex<br />ideas <span className="headline-accent">work.</span></h1>
             <p className="hero-description">I'm Abhinav — an Applied AI &amp; Solutions Engineer with a foundation in Physics and experience across AI operations, technical problem-solving and application development.</p>
@@ -275,7 +274,7 @@ export default function App() {
           <div className="hero-footnote"><span>01 / 04</span><span>AI · ENGINEERING · WORKFLOWS · CREATION</span></div>
           <div className="hero-audience-note"><span>FOR TEAMS</span> Applied AI, systems thinking and practical engineering <i /> <span>FOR COLLABORATORS</span> Thoughtful prototypes and workflow solutions</div>
         </div>
-        <Reveal delay={0.18} className="hero-art-wrap"><div className="hero-portrait-scene"><div className="portrait-orbit portrait-orbit-one" /><div className="portrait-orbit portrait-orbit-two" /><div className="portrait-glow" /><div className="portrait-image-shell"><div className="portrait-fallback" aria-hidden="true"><span>A.</span><small>PORTRAIT UNAVAILABLE</small></div><img className="hero-portrait" src={`${import.meta.env.BASE_URL}assets/portrait.webp`} alt="Portrait of Abhinav Anand Singh" fetchPriority="high" onError={event => event.currentTarget.closest(".portrait-image-shell")?.classList.add("portrait-missing")} /></div><div className="portrait-caption"><span>THE PERSON BEHIND THE SYSTEMS</span><b>Abhinav Anand Singh</b><small>APPLIED AI &amp; SOLUTIONS ENGINEER</small></div><div className="portrait-coordinate">THINK CLEARLY<br />BUILD USEFULLY</div></div></Reveal>
+        <Reveal delay={0.18} className="hero-art-wrap"><div className="hero-portrait-scene"><div className="portrait-orbit portrait-orbit-one" /><div className="portrait-orbit portrait-orbit-two" /><div className="portrait-glow" /><div className="portrait-image-shell"><div className="portrait-fallback" aria-hidden="true"><span>A.</span><small>PORTRAIT UNAVAILABLE</small></div><img className="hero-portrait" src={`${import.meta.env.BASE_URL}assets/portrait.webp`} alt="Portrait of Abhinav Anand Singh" fetchPriority="high" onError={event => event.currentTarget.closest(".portrait-image-shell")?.classList.add("portrait-missing")} /></div><div className="portrait-caption"><b>Abhinav Anand Singh</b><small>APPLIED AI &amp; SOLUTIONS ENGINEER</small></div></div></Reveal>
         <div className="hero-side-note">INDEPENDENTLY CURIOUS<br />INTENTIONALLY PRACTICAL</div>
         <div className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></div>
       </section>
