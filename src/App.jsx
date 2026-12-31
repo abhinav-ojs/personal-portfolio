@@ -241,12 +241,6 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
-      <main id="main-content" tabIndex="-1">
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
-      <div className="grain-layer" />
-      <div className="spatial-progress" aria-hidden="true"><span style={{ transform: `scaleY(${Math.max(0.08, (["home","about","capabilities","work","ai-practice","experience","contact"].indexOf(activeSection) + 1) / 7)})` }} /></div>
-
       <header className="site-header">
         <a className="wordmark" href="#home" onClick={closeMenu} aria-label="Abhinav Anand Singh, home">
           <span className="wordmark-symbol">A<span>.</span></span>
@@ -260,6 +254,11 @@ export default function App() {
           {menuOpen ? <X size={23} /> : <List size={23} />}
         </button>
       </header>
+      <main id="main-content" tabIndex="-1">
+      <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
+      <div className="grain-layer" />
+      <div className="spatial-progress" aria-hidden="true"><span style={{ transform: `scaleY(${Math.max(0.08, (["home","about","capabilities","work","ai-practice","experience","contact"].indexOf(activeSection) + 1) / 7)})` }} /></div>
 
       <section className="hero section-shell" id="home">
         <div className="hero-copy">
@@ -437,8 +436,8 @@ export default function App() {
             </div>
             <span className="contact-note">Connect for professional opportunities, applied AI discussions and project collaborations.</span></div></div></Reveal>
         <div className="footer-bottom"><a className="footer-wordmark" href="#home">ABHINAV<span>.</span></a><span>BUILT WITH CURIOSITY · REFINED WITH INTENTION</span><a href="#home">BACK TO TOP ↑</a><span>© {new Date().getFullYear()} ABHINAV ANAND SINGH</span></div>
-      </footer>
       </main>
+      </footer>
     </>
   );
 }
