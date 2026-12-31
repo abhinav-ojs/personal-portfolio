@@ -45,7 +45,11 @@ const projects = [
     evidenceLinks: [
       { label: "Candidate management system", href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio/tree/main/candidate-management-system" },
       { label: "CSV data processor", href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio/tree/main/CSV-Data-Processor" },
-      { label: "External API data collector", href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio/tree/main/External-API-Data-Collector" }
+      { label: "External API data collector", href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio/tree/main/External-API-Data-Collector" },
+      { label: "Candidate operations · source", href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio/blob/main/candidate-management-system/candidate/operations.py" },
+      { label: "CSV validation · source", href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio/blob/main/CSV-Data-Processor/validator.py" },
+      { label: "CSV reporting · source", href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio/blob/main/CSV-Data-Processor/reporter.py" },
+      { label: "API client · source", href: "https://github.com/abhinav-ojs/applied-python-ai-portfolio/blob/main/External-API-Data-Collector/api_client.py" }
     ],
     caseNotes: {
       context: "I wanted a transparent record of practical engineering work that grows alongside a structured learning journey.",
@@ -337,7 +341,7 @@ export default function App() {
                   <div><span>STATUS &amp; LIMITATIONS</span><p>{project.caseNotes.boundary}</p></div>
                 </div>
                 {project.caseStudySteps && <div className="case-study-flow" aria-label="Simplified project workflow">
-                  <span className="case-flow-label">SOLUTION FLOW · SIMPLIFIED</span>
+                  <span className="case-flow-label">{project.visual === "code" ? "PROJECT SEQUENCE · THREE LEARNING BUILDS" : "SOLUTION FLOW · SIMPLIFIED"}</span>
                   <ol>{project.caseStudySteps.map((step, stepIndex) => <li key={step}><span>{String(stepIndex + 1).padStart(2,"0")}</span><b>{step}</b></li>)}</ol>
                   <p>Conceptual summary of the described implementation, not a live system diagram.</p>
                 </div>}
