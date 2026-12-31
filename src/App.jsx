@@ -429,6 +429,8 @@ export default function App() {
         <Reveal><div className="principles-inner"><div className="section-eyebrow">A NOTE ON HOW I WORK</div><h2>Useful over impressive.<br /><span>Clarity over complexity.</span></h2><p>I value solutions that can be understood, tested and improved. I am open about what is proven, what is experimental and what I am still learning. That is how I want my work to be judged.</p><div className="principle-signature"><span className="signature-mark">A.</span><span>Abhinav Anand Singh<br /><small>APPLIED AI &amp; SOLUTIONS ENGINEER</small></span></div></div></Reveal>
       </section>
 
+      </main>
+
       <footer className="contact-section section-shell" id="contact">
         <Reveal><div className="section-eyebrow">06 — START A CONVERSATION</div><div className="contact-layout"><div><h2>Have something<br />worth <span>solving?</span></h2><p>I'm open to conversations about applied AI, engineering opportunities, thoughtful collaborations and practical technology projects.</p></div><div className="contact-actions"><div className="contact-route"><span>01 / CAREER</span><b>Employment &amp; professional opportunities</b><p>Open to conversations about Applied AI, solutions engineering and technical roles.</p></div><div className="contact-route"><span>02 / COLLABORATION</span><b>Projects &amp; practical problem-solving</b><p>For early discussions around AI applications, workflow automation and technical prototypes.</p></div><div className="contact-link-row">
               <GlassButton href="https://www.linkedin.com/in/abhinav-singh-4a997a224/" target="_blank">Connect on LinkedIn</GlassButton>
@@ -436,7 +438,6 @@ export default function App() {
             </div>
             <span className="contact-note">Connect for professional opportunities, applied AI discussions and project collaborations.</span></div></div></Reveal>
         <div className="footer-bottom"><a className="footer-wordmark" href="#home">ABHINAV<span>.</span></a><span>BUILT WITH CURIOSITY · REFINED WITH INTENTION</span><a href="#home">BACK TO TOP ↑</a><span>© {new Date().getFullYear()} ABHINAV ANAND SINGH</span></div>
-      </main>
       </footer>
     </>
   );
