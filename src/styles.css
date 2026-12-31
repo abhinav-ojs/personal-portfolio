@@ -212,3 +212,11 @@ h2 { margin: 0; font-size: clamp(44px,6vw,76px); line-height: 1.02; letter-spaci
   .case-note-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .case-note-grid > div:last-child { grid-column: 1 / -1; }
 }
+
+.academic-milestones { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(240,231,220,.09); }
+.milestones-label { color: var(--brass); font: 8px var(--mono); letter-spacing: .14em; }
+.milestone-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px 14px; margin-top: 13px; }
+.milestone-list > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; color: var(--porcelain); font-size: 10px; line-height: 1.5; }
+.milestone-list b { font-weight: 600; }
+.milestone-list span { color: var(--rose-grey); font: 9px var(--mono); }
+@media (max-width: 390px) { .milestone-list { grid-template-columns: 1fr; } }
