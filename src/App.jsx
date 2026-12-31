@@ -297,7 +297,7 @@ export default function App() {
       </section>
 
       <footer className="contact-section section-shell" id="contact">
-        <Reveal><div className="section-eyebrow">06 — START A CONVERSATION</div><div className="contact-layout"><div><h2>Have something<br />worth <span>solving?</span></h2><p>I'm open to conversations about applied AI, engineering opportunities, thoughtful collaborations and practical technology projects.</p></div><div className="contact-actions"><GlassButton href="https://www.linkedin.com/" target="_blank">Connect on LinkedIn</GlassButton><GlassButton href="https://github.com/abhinav-ojs" target="_blank" secondary>Explore GitHub</GlassButton><span className="contact-note">For professional opportunities and collaborations.</span></div></div></Reveal>
+        <Reveal><div className="section-eyebrow">06 — START A CONVERSATION</div><div className="contact-layout"><div><h2>Have something<br />worth <span>solving?</span></h2><p>I'm open to conversations about applied AI, engineering opportunities, thoughtful collaborations and practical technology projects.</p></div><div className="contact-actions"><span className="contact-note">LinkedIn profile link can be added once the exact public URL is confirmed.</span><GlassButton href="https://github.com/abhinav-ojs" target="_blank" secondary>Explore GitHub</GlassButton><span className="contact-note">For professional opportunities and collaborations.</span></div></div></Reveal>
         <div className="footer-bottom"><a className="footer-wordmark" href="#home">ABHINAV<span>.</span></a><span>BUILT WITH CURIOSITY · REFINED WITH INTENTION</span><a href="#home">BACK TO TOP ↑</a><span>© {new Date().getFullYear()} ABHINAV ANAND SINGH</span></div>
       </footer>
     </main>
