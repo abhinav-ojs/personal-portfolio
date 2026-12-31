@@ -948,3 +948,44 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Recruiter quick access: surface the strongest evidence and CV route early. */
+.recruiter-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin: 25px 0 30px;
+  padding: 16px 19px;
+  border: 1px solid rgba(217,196,162,.16);
+  border-radius: 14px;
+  background: linear-gradient(100deg,rgba(121,61,69,.13),rgba(43,32,35,.28));
+}
+.recruiter-shortcuts > span {
+  margin-right: 3px;
+  color: var(--brass);
+  font: 8px var(--mono);
+  letter-spacing: .14em;
+}
+.recruiter-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(240,231,220,.82);
+  font-size: 10px;
+  line-height: 1.5;
+  border-bottom: 1px solid rgba(217,196,162,.24);
+  padding: 3px 0 5px;
+  transition: color .25s ease,border-color .25s ease;
+}
+.recruiter-shortcuts a:hover {
+  color: var(--champagne);
+  border-color: var(--champagne);
+}
+.project-card[id] { scroll-margin-top: 115px; }
+@media (max-width: 600px) {
+  .recruiter-shortcuts { align-items: flex-start; gap: 11px 17px; padding: 15px; }
+  .recruiter-shortcuts > span { flex-basis: 100%; }
+  .recruiter-shortcuts a { font-size: 10px; }
+}
