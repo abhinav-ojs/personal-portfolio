@@ -210,14 +210,28 @@ export default function App() {
   useEffect(() => { document.getElementById("boot-fallback")?.remove(); }, []);
   const [activeFilter, setActiveFilter] = useState("All work");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const visibleProjects = activeFilter === "All work" ? projects : projects.filter(p => p.category === activeFilter);
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    const sections = ["home", "about", "capabilities", "work", "ai-practice", "experience", "contact"]
+      .map(id => document.getElementById(id)).filter(Boolean);
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: "-28% 0px -52% 0px", threshold: [0, .15, .35, .6] });
+    sections.forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <main>
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <div className="grain-layer" />
+      <div className="spatial-progress" aria-hidden="true"><span style={{ transform: `scaleY(${Math.max(0.08, (["home","about","capabilities","work","ai-practice","experience","contact"].indexOf(activeSection) + 1) / 7)})` }} /></div>
 
       <header className="site-header">
         <a className="wordmark" href="#home" onClick={closeMenu} aria-label="Abhinav Anand Singh, home">
@@ -225,7 +239,7 @@ export default function App() {
           <span className="wordmark-name">ABHINAV<br /><small>ANAND SINGH</small></span>
         </a>
         <nav id="primary-navigation" className={`desktop-nav ${menuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
-          {[["About","about"],["Work","work"],["AI practice","ai-practice"],["Experience","experience"]].map(([label,id]) => <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
+          {[["About","about"],["Capabilities","capabilities"],["Work","work"],["AI practice","ai-practice"],["Experience","experience"]].map(([label,id]) => <a key={id} className={activeSection === id ? "is-active" : ""} href={`#${id}`} onClick={closeMenu} aria-current={activeSection === id ? "location" : undefined}>{label}</a>)}
           <a className="nav-contact" href="#contact" onClick={closeMenu}>Let's connect <ArrowUpRight size={14} /></a>
         </nav>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-controls="primary-navigation" aria-expanded={menuOpen}>
@@ -241,11 +255,12 @@ export default function App() {
             <h1>Making complex<br />ideas <span className="headline-accent">work.</span></h1>
             <p className="hero-description">I'm Abhinav — an Applied AI &amp; Solutions Engineer with a foundation in Physics and experience across AI operations, technical problem-solving and application development.</p>
             <div className="hero-actions">
-              <GlassButton href="#work">Explore selected work</GlassButton>
-              <a className="text-link" href="#about">Get to know me <ArrowDown size={15} /></a>
+              <GlassButton href="#work">Explore my work</GlassButton>
+              <GlassButton href="#contact" secondary>Discuss a project</GlassButton>
             </div>
           </Reveal>
           <div className="hero-footnote"><span>01 / 04</span><span>AI · ENGINEERING · WORKFLOWS · CREATION</span></div>
+          <div className="hero-audience-note"><span>FOR TEAMS</span> Applied AI, systems thinking and practical engineering <i /> <span>FOR COLLABORATORS</span> Thoughtful prototypes and workflow solutions</div>
         </div>
         <Reveal delay={0.18} className="hero-art-wrap"><OrbitalMark /></Reveal>
         <div className="hero-side-note">INDEPENDENTLY CURIOUS<br />INTENTIONALLY PRACTICAL</div>
@@ -267,7 +282,7 @@ export default function App() {
         </Reveal>
       </section>
 
-      <section className="capability-section section-shell">
+      <section className="capability-section section-shell" id="capabilities">
         <Reveal><div className="section-heading-row"><div><div className="section-eyebrow">02 — WHAT I BRING</div><h2>Four connected<br /><span>capabilities.</span></h2></div><p className="section-aside">Not a collection of buzzwords.<br />A practical way to approach work.</p></div></Reveal>
         <div className="capability-grid">
           {capabilities.map((item, index) => {
@@ -353,7 +368,7 @@ export default function App() {
       </section>
 
       <footer className="contact-section section-shell" id="contact">
-        <Reveal><div className="section-eyebrow">06 — START A CONVERSATION</div><div className="contact-layout"><div><h2>Have something<br />worth <span>solving?</span></h2><p>I'm open to conversations about applied AI, engineering opportunities, thoughtful collaborations and practical technology projects.</p></div><div className="contact-actions"><span className="contact-note">LinkedIn profile link can be added once the exact public URL is confirmed.</span><GlassButton href="https://github.com/abhinav-ojs" target="_blank" secondary>Explore GitHub</GlassButton><span className="contact-note">For professional opportunities and collaborations.</span></div></div></Reveal>
+        <Reveal><div className="section-eyebrow">06 — START A CONVERSATION</div><div className="contact-layout"><div><h2>Have something<br />worth <span>solving?</span></h2><p>I'm open to conversations about applied AI, engineering opportunities, thoughtful collaborations and practical technology projects.</p></div><div className="contact-actions"><div className="contact-route"><span>01 / CAREER</span><b>Employment &amp; professional opportunities</b><p>Open to conversations about Applied AI, solutions engineering and technical roles.</p></div><div className="contact-route"><span>02 / COLLABORATION</span><b>Projects &amp; practical problem-solving</b><p>For early discussions around AI applications, workflow automation and technical prototypes.</p></div><GlassButton href="https://github.com/abhinav-ojs" target="_blank" secondary>Explore GitHub</GlassButton><span className="contact-note">A direct contact link can be added when a preferred public address is confirmed.</span></div></div></Reveal>
         <div className="footer-bottom"><a className="footer-wordmark" href="#home">ABHINAV<span>.</span></a><span>BUILT WITH CURIOSITY · REFINED WITH INTENTION</span><a href="#home">BACK TO TOP ↑</a><span>© {new Date().getFullYear()} ABHINAV ANAND SINGH</span></div>
       </footer>
     </main>
