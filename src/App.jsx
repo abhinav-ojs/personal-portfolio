@@ -262,7 +262,7 @@ export default function App() {
           <div className="hero-footnote"><span>01 / 04</span><span>AI · ENGINEERING · WORKFLOWS · CREATION</span></div>
           <div className="hero-audience-note"><span>FOR TEAMS</span> Applied AI, systems thinking and practical engineering <i /> <span>FOR COLLABORATORS</span> Thoughtful prototypes and workflow solutions</div>
         </div>
-        <Reveal delay={0.18} className="hero-art-wrap"><OrbitalMark /></Reveal>
+        <Reveal delay={0.18} className="hero-art-wrap"><div className="hero-portrait-scene"><div className="portrait-orbit portrait-orbit-one" /><div className="portrait-orbit portrait-orbit-two" /><div className="portrait-glow" /><div className="portrait-image-shell"><img className="hero-portrait" src={`${import.meta.env.BASE_URL}assets/abhinav-portrait.webp`} alt="Portrait of Abhinav Anand Singh" fetchPriority="high" /></div><div className="portrait-caption"><span>THE PERSON BEHIND THE SYSTEMS</span><b>Abhinav Anand Singh</b><small>APPLIED AI &amp; SOLUTIONS ENGINEER</small></div><div className="portrait-coordinate">THINK CLEARLY<br />BUILD USEFULLY</div></div></Reveal>
         <div className="hero-side-note">INDEPENDENTLY CURIOUS<br />INTENTIONALLY PRACTICAL</div>
         <div className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></div>
       </section>
