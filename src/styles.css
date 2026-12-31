@@ -1017,3 +1017,62 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
   .footer-bottom { grid-template-columns: 1fr; }
   .footer-bottom > *:nth-child(even) { text-align: left; }
 }
+
+
+/* Readability pass: remove decorative micro-labels and strengthen useful text. */
+.hero-pretitle {
+  margin-top: 38px;
+  font-size: 16px;
+}
+.hero-description {
+  font-size: 16px;
+  line-height: 1.85;
+}
+.desktop-nav { font-size: 12px; }
+.glass-button { font-size: 12px; }
+.hero-audience-note { font-size: 12px; line-height: 1.65; }
+.hero-audience-note span { font-size: 9px; }
+.portrait-caption { gap: 7px; padding: 16px 19px; }
+.portrait-caption b { font-size: 15px; }
+.portrait-caption small { font-size: 9px; line-height: 1.5; }
+.intro-copy p:not(.large-copy),
+.section-aside,
+.ai-heading > p,
+.ai-feature-copy p,
+.timeline-content p,
+.contact-layout > div:first-child > p {
+  font-size: 14px;
+}
+.capability p,
+.project-info > p,
+.project-contribution,
+.education-note span {
+  font-size: 13px;
+}
+.capability h3 { font-size: 18px; }
+.project-meta { font-size: 10px; }
+.project-contribution span,
+.section-eyebrow,
+.feature-index { font-size: 11px; }
+.project-stack span,.skill-tags span { font-size: 11px; }
+.project-link,.underlined-link,.text-link { font-size: 12px; }
+.timeline-period { font-size: 11px; }
+.timeline-content > b { font-size: 13px; }
+.skill-group h4 { font-size: 13px; }
+.education-note b { font-size: 13px; }
+.contact-route span { font-size: 9px; }
+.contact-route b { font-size: 14px; }
+.contact-route p { font-size: 13px; }
+@media (max-width:760px) {
+  .hero-pretitle { font-size: 15px; margin-top: 32px; }
+  .hero-description { font-size: 15px; line-height: 1.8; }
+  .hero-audience-note { font-size: 11px; }
+  .desktop-nav { font-size: 14px; }
+  .capability p,.project-info > p,.project-contribution,
+  .timeline-content p,.ai-feature-copy p { font-size: 13px; }
+  .section-aside,.intro-copy p:not(.large-copy),
+  .ai-heading > p,.contact-layout > div:first-child > p { font-size: 13px; }
+  .portrait-caption { padding: 12px 14px; }
+  .portrait-caption b { font-size: 14px; }
+  .portrait-caption small { font-size: 9px; }
+}
