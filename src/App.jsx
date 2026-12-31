@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowDown, ArrowUpRight, Sparkle, Brain, Code, FlowArrow,
@@ -168,6 +168,7 @@ function GlassButton({ href, children, secondary = false, target = "_self" }) {
 }
 
 export default function App() {
+  useEffect(() => { document.getElementById("boot-fallback")?.remove(); }, []);
   const [activeFilter, setActiveFilter] = useState("All work");
   const [menuOpen, setMenuOpen] = useState(false);
   const visibleProjects = activeFilter === "All work" ? projects : projects.filter(p => p.category === activeFilter);
