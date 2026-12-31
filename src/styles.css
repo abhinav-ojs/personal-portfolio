@@ -883,3 +883,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
   .contact-link-row { align-items: stretch; flex-direction: column; }
   .contact-link-row .glass-button { width: 100%; justify-content: space-between; }
 }
+
+
+.experience-heading-actions { display:flex;flex-direction:column;align-items:flex-start;gap:18px; }
+.resume-download { display:inline-flex;align-items:center;gap:13px;min-height:46px;padding:0 17px;border:1px solid rgba(217,196,162,.38);border-radius:999px;background:rgba(181,138,85,.09);color:var(--champagne);font-size:10px;font-weight:700;letter-spacing:.025em;transition:transform .35s var(--ease),background .35s var(--ease),border-color .35s var(--ease); }
+.resume-download svg { color:var(--brass); }
+.resume-download:hover { transform:translateY(-2px);border-color:rgba(217,196,162,.72);background:rgba(181,138,85,.16); }
+.resume-download:focus-visible { outline:2px solid var(--champagne);outline-offset:4px; }
+@media (max-width:760px) {
+  .experience-heading-actions { gap:16px; }
+  .resume-download { min-height:44px; }
+}
