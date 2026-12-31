@@ -870,3 +870,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
   .direction-heading h2 { font-size: 34px; }
   .direction-focus > p { font-size: 11px; }
 }
+
+
+/* Verified professional contact routes */
+.contact-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 760px) {
+  .contact-link-row { align-items: stretch; flex-direction: column; }
+  .contact-link-row .glass-button { width: 100%; justify-content: space-between; }
+}
