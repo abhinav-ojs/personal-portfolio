@@ -124,7 +124,7 @@ const capabilities = [
 ];
 
 const experience = [
-  { period: "AI / LLM practice", role: "Analyst — STEM", organisation: "Innodata", note: "AI training, evaluation and STEM-focused operational work." },
+  { period: "AI / LLM practice", role: "Analyst — STEM", organisation: "Innodata", note: "AI training and evaluation for STEM content, alongside operational SME responsibilities. Exposure includes SFT workflows, response evaluation and quality review." },
   { period: "Publishing", role: "Book Development Editor", organisation: "Arihant", note: "Educational content development and editorial work." },
   { period: "Education", role: "Subject Matter Expert", organisation: "Trivium Education Services", note: "Subject expertise and academic content support." },
   { period: "Since 2018", role: "Physics educator", organisation: "Teaching & learning", note: "Teaching Physics and making complex concepts accessible." }
@@ -325,6 +325,15 @@ export default function App() {
             <div className="expertise-top"><span>TECHNICAL TOOLKIT</span><BracketsCurly size={22} weight="light" /></div>
             {skillGroups.map(group => <div className="skill-group" key={group.title}><h4>{group.title}</h4><div className="skill-tags">{group.items.map(skill => <span key={skill}>{skill}</span>)}</div></div>)}
             <div className="education-note"><GraduationCap size={23} weight="light" /><div><b>MSc · Applied Physics</b><span>Academic foundation in scientific and mathematical reasoning.</span></div></div>
+            <div className="academic-milestones">
+              <span className="milestones-label">ACADEMIC MILESTONES</span>
+              <div className="milestone-list">
+                <div><b>CSIR NET-JRF</b><span>2021</span></div>
+                <div><b>GATE</b><span>2020</span></div>
+                <div><b>IIT JAM</b></div>
+                <div><b>National Mathematics Olympiad</b></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
