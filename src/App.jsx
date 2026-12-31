@@ -155,11 +155,12 @@ const skillGroups = [
 ];
 
 
-function Reveal({ children, delay = 0, className = "" }) {
+function Reveal({ children, delay = 0, className = "", id }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
+      id={id}
       initial={reduce ? false : { opacity: 0, y: 28, filter: "blur(7px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.16 }}
@@ -331,8 +332,14 @@ export default function App() {
       <section className="work-section section-shell" id="work">
         <Reveal><div className="section-heading-row work-heading"><div><div className="section-eyebrow">03 — SELECTED WORK & EXPERIENCE</div><h2>Proof lives in<br /><span>the process.</span></h2></div><p className="section-aside">A selection of projects, prototypes<br />and professional work.</p></div></Reveal>
         <p className="work-intro">Explore featured builds alongside professional work, research and experiments. Each entry is labelled by its actual status and scope.</p>
+        <nav className="recruiter-shortcuts" aria-label="Recruiter quick links">
+          <span>QUICK ACCESS</span>
+          <a href="#project-01">Featured builds <ArrowUpRight size={13} /></a>
+          <a href="#experience">Professional experience <ArrowUpRight size={13} /></a>
+          <a href={`${import.meta.env.BASE_URL}assets/Abhinav-Anand-Singh-Resume.pdf`} download="Abhinav-Anand-Singh-Resume.pdf">Download resume <ArrowUpRight size={13} /></a>
+        </nav>
         <div className="project-grid">
-          {projects.map((project, index) => <Reveal key={project.number} delay={(index % 2) * 0.09} className={project.featured ? "project-card project-featured" : "project-card"}>
+          {projects.map((project, index) => <Reveal key={project.number} id={`project-${project.number}`} delay={(index % 2) * 0.09} className={project.featured ? "project-card project-featured" : "project-card"}>
             <div className="project-media"><ProjectVisual type={project.visual} /><span className="project-number">{project.number}</span></div>
             <div className="project-info">
               <div className="project-meta"><span>{project.category}</span><span className="project-status">{project.status}</span></div>
