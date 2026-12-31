@@ -232,7 +232,9 @@ export default function App() {
   }, []);
 
   return (
-    <main>
+    <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <main id="main-content" tabIndex="-1">
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <div className="grain-layer" />
@@ -423,6 +425,7 @@ export default function App() {
             <span className="contact-note">Connect for professional opportunities, applied AI discussions and project collaborations.</span></div></div></Reveal>
         <div className="footer-bottom"><a className="footer-wordmark" href="#home">ABHINAV<span>.</span></a><span>BUILT WITH CURIOSITY · REFINED WITH INTENTION</span><a href="#home">BACK TO TOP ↑</a><span>© {new Date().getFullYear()} ABHINAV ANAND SINGH</span></div>
       </footer>
-    </main>
+      </main>
+    </>
   );
 }
