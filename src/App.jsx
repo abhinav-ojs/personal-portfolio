@@ -281,6 +281,22 @@ export default function App() {
         </div>
       </section>
 
+      <section className="direction-band section-shell" aria-label="Current professional direction">
+        <div className="direction-heading">
+          <span className="section-eyebrow">CURRENT DIRECTION</span>
+          <h2>Applied AI <span>&amp;</span><br />solutions engineering.</h2>
+        </div>
+        <div className="direction-focus">
+          <p>Bringing analytical thinking and practical engineering together to design, integrate and improve useful AI-enabled systems.</p>
+          <div className="direction-tags" aria-label="Areas of focus">
+            <span>AI integration &amp; implementation</span>
+            <span>LLM evaluation &amp; reliability</span>
+            <span>Python &amp; API-backed applications</span>
+            <span>Workflow automation</span>
+          </div>
+        </div>
+      </section>
+
       <section className="intro-band section-shell" id="about">
         <Reveal>
           <div className="section-eyebrow">01 — THE PERSON BEHIND THE WORK</div>
