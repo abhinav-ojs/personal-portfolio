@@ -208,10 +208,8 @@ function GlassButton({ href, children, secondary = false, target = "_self" }) {
 
 export default function App() {
   useEffect(() => { document.getElementById("boot-fallback")?.remove(); }, []);
-  const [activeFilter, setActiveFilter] = useState("All work");
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const visibleProjects = activeFilter === "All work" ? projects : projects.filter(p => p.category === activeFilter);
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
@@ -267,6 +265,16 @@ export default function App() {
         <div className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></div>
       </section>
 
+      <section className="professional-snapshot section-shell" aria-label="Professional snapshot">
+        <div className="snapshot-heading"><span>AT A GLANCE</span><p>A cross-disciplinary foundation, applied to practical technology work.</p></div>
+        <div className="snapshot-items">
+          <div><b>Applied AI &amp; LLMs</b><span>Training · Evaluation · Quality workflows</span></div>
+          <div><b>Application engineering</b><span>Python · FastAPI · REST APIs</span></div>
+          <div><b>Workflow automation</b><span>Power Automate · n8n · Excel Online</span></div>
+          <div><b>Scientific foundation</b><span>MSc Applied Physics · Quantum computing</span></div>
+        </div>
+      </section>
+
       <section className="intro-band section-shell" id="about">
         <Reveal>
           <div className="section-eyebrow">01 — THE PERSON BEHIND THE WORK</div>
@@ -297,18 +305,16 @@ export default function App() {
 
       <section className="work-section section-shell" id="work">
         <Reveal><div className="section-heading-row work-heading"><div><div className="section-eyebrow">03 — SELECTED WORK & EXPERIENCE</div><h2>Proof lives in<br /><span>the process.</span></h2></div><p className="section-aside">A selection of projects, prototypes<br />and professional work.</p></div></Reveal>
-        <div className="filter-row" role="group" aria-label="Filter projects">
-          {filters.map(filter => <button key={filter} className={activeFilter === filter ? "filter active" : "filter"} onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter}>{filter}</button>)}
-        </div>
+        <p className="work-intro">Explore featured builds alongside professional work, research and experiments. Each entry is labelled by its actual status and scope.</p>
         <div className="project-grid">
-          {visibleProjects.map((project, index) => <Reveal key={project.number} delay={(index % 2) * 0.09} className={project.featured ? "project-card project-featured" : "project-card"}>
+          {projects.map((project, index) => <Reveal key={project.number} delay={(index % 2) * 0.09} className={project.featured ? "project-card project-featured" : "project-card"}>
             <div className="project-media"><ProjectVisual type={project.visual} /><span className="project-number">{project.number}</span></div>
             <div className="project-info">
               <div className="project-meta"><span>{project.category}</span><span className="project-status">{project.status}</span></div>
               <h3>{project.title}</h3><p>{project.description}</p>
               <div className="project-contribution"><span>MY CONTRIBUTION</span>{project.contribution}</div>
               <details className="project-case-notes">
-                <summary>Explore case notes <ArrowUpRight size={14} /></summary>
+                <summary>Project context &amp; decisions <ArrowUpRight size={14} /></summary>
                 <div className="case-note-grid">
                   <div><span>CONTEXT</span><p>{project.caseNotes.context}</p></div>
                   <div><span>APPROACH</span><p>{project.caseNotes.approach}</p></div>
@@ -368,7 +374,7 @@ export default function App() {
       </section>
 
       <footer className="contact-section section-shell" id="contact">
-        <Reveal><div className="section-eyebrow">06 — START A CONVERSATION</div><div className="contact-layout"><div><h2>Have something<br />worth <span>solving?</span></h2><p>I'm open to conversations about applied AI, engineering opportunities, thoughtful collaborations and practical technology projects.</p></div><div className="contact-actions"><div className="contact-route"><span>01 / CAREER</span><b>Employment &amp; professional opportunities</b><p>Open to conversations about Applied AI, solutions engineering and technical roles.</p></div><div className="contact-route"><span>02 / COLLABORATION</span><b>Projects &amp; practical problem-solving</b><p>For early discussions around AI applications, workflow automation and technical prototypes.</p></div><GlassButton href="https://github.com/abhinav-ojs" target="_blank" secondary>Explore GitHub</GlassButton><span className="contact-note">A direct contact link can be added when a preferred public address is confirmed.</span></div></div></Reveal>
+        <Reveal><div className="section-eyebrow">06 — START A CONVERSATION</div><div className="contact-layout"><div><h2>Have something<br />worth <span>solving?</span></h2><p>I'm open to conversations about applied AI, engineering opportunities, thoughtful collaborations and practical technology projects.</p></div><div className="contact-actions"><div className="contact-route"><span>01 / CAREER</span><b>Employment &amp; professional opportunities</b><p>Open to conversations about Applied AI, solutions engineering and technical roles.</p></div><div className="contact-route"><span>02 / COLLABORATION</span><b>Projects &amp; practical problem-solving</b><p>For early discussions around AI applications, workflow automation and technical prototypes.</p></div><GlassButton href="https://github.com/abhinav-ojs" target="_blank" secondary>View projects on GitHub</GlassButton><span className="contact-note">For now, GitHub is the available public contact route. A direct email and LinkedIn link can be added once confirmed.</span></div></div></Reveal>
         <div className="footer-bottom"><a className="footer-wordmark" href="#home">ABHINAV<span>.</span></a><span>BUILT WITH CURIOSITY · REFINED WITH INTENTION</span><a href="#home">BACK TO TOP ↑</a><span>© {new Date().getFullYear()} ABHINAV ANAND SINGH</span></div>
       </footer>
     </main>
