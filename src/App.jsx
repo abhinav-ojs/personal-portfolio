@@ -189,7 +189,7 @@ export default function App() {
           <a className="nav-contact" href="#contact" onClick={closeMenu}>Let's connect <ArrowUpRight size={14} /></a>
         </nav>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen}>
-          {menuOpen ? <X size={23} /> : <Menu size={23} />}
+          {menuOpen ? <X size={23} /> : <List size={23} />}
         </button>
       </header>
 
