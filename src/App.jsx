@@ -364,10 +364,15 @@ export default function App() {
           <button type="button" onClick={() => goToStage("connect")}>Professional experience <ArrowUpRight size={13} /></button>
           <a href={`${import.meta.env.BASE_URL}assets/Abhinav-Anand-Singh-Resume.pdf`} download="Abhinav-Anand-Singh-Resume.pdf">Download resume <ArrowUpRight size={13} /></a>
         </nav>
-        <div className="project-constellation" aria-label="Choose a project to explore">
-          {projects.map(project => <button type="button" key={project.number} className={activeProject === project.number ? "is-active" : ""} onClick={() => setActiveProject(project.number)} aria-pressed={activeProject === project.number}>
+        <nav className="project-constellation" aria-label="Choose a project to explore">
+          {projects.map(project => <button type="button" key={project.number} className={activeProject === project.number ? "is-active" : ""} onClick={() => setActiveProject(project.number)} aria-pressed={activeProject === project.number} aria-label={`Explore project ${project.number}: ${project.title}`}>
             <span className="constellation-node" /><span className="constellation-name">{project.title}</span><small>{project.status}</small>
           </button>)}
+        </nav>
+        <div className="project-stepper" aria-label="Project navigation">
+          <button type="button" onClick={() => setActiveProject(projects[Math.max(0, projects.findIndex(project => project.number === activeProject) - 1)].number)} disabled={activeProject === projects[0].number}>Previous project</button>
+          <span aria-live="polite">PROJECT {projects.findIndex(project => project.number === activeProject) + 1} / {projects.length}</span>
+          <button type="button" onClick={() => setActiveProject(projects[Math.min(projects.length - 1, projects.findIndex(project => project.number === activeProject) + 1)].number)} disabled={activeProject === projects[projects.length - 1].number}>Next project</button>
         </div>
         <div className="project-grid project-grid-single">
           {projects.filter(project => project.number === activeProject).map(project => <Reveal key={project.number} id={`project-${project.number}`} className={project.featured ? "project-card project-featured" : "project-card"}>
