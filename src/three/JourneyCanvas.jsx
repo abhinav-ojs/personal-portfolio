@@ -122,7 +122,26 @@ export default function JourneyCanvas() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        setProgress(THREE.MathUtils.clamp(window.scrollY / maxScroll, 0, 1));
+        const chapterIds = ["stage-intro", "stage-about", "stage-capabilities", "stage-work", "stage-connect"];
+        const anchors = chapterIds.map((id, index) => {
+          const node = document.getElementById(id);
+          const top = node ? node.getBoundingClientRect().top + window.scrollY : (maxScroll * index) / 4;
+          return { y: THREE.MathUtils.clamp(top, 0, maxScroll), progress: index / 4 };
+        });
+        const y = THREE.MathUtils.clamp(window.scrollY, 0, maxScroll);
+        let mapped = anchors[0].progress;
+        for (let i = 0; i < anchors.length - 1; i += 1) {
+          const start = anchors[i];
+          const end = anchors[i + 1];
+          if (y >= start.y && y <= end.y) {
+            const span = Math.max(1, end.y - start.y);
+            const local = THREE.MathUtils.clamp((y - start.y) / span, 0, 1);
+            mapped = THREE.MathUtils.lerp(start.progress, end.progress, local);
+            break;
+          }
+          if (y > end.y) mapped = end.progress;
+        }
+        setProgress(mapped);
       });
     };
     measure();
