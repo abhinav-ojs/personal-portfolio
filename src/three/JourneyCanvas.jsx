@@ -157,6 +157,8 @@ function Scene({ progress, reducedMotion, isMobile, selectedProject }) {
   const desiredLook = useRef(new THREE.Vector3());
   const projectTarget = useRef(new THREE.Vector3());
   const projectCameraPosition = useRef(new THREE.Vector3());
+  const chapterTarget = useRef(new THREE.Vector3());
+  const chapterCameraPosition = useRef(new THREE.Vector3());
   const focusProgress = useRef(progress);
   const cameraReady = useRef(false);
 
@@ -178,6 +180,27 @@ function Scene({ progress, reducedMotion, isMobile, selectedProject }) {
     const p = THREE.MathUtils.clamp(focusProgress.current, 0, 1);
     route.getPointAt(p, desiredPosition.current);
     route.getPointAt(Math.min(1, p + (isMobile ? .105 : .12)), desiredLook.current);
+
+    // Each chapter installation is treated as a spatial destination. A soft
+    // focus envelope draws the camera slightly toward the installation as its
+    // matching content enters view, then releases it back to the shared route.
+    // This is deliberately a composition cue, not a hard scene transition.
+    const chapterCoordinate = p * (CHAPTERS.length - 1);
+    const chapterIndex = THREE.MathUtils.clamp(Math.round(chapterCoordinate), 0, CHAPTERS.length - 1);
+    const chapter = CHAPTERS[chapterIndex];
+    const chapterFocus = THREE.MathUtils.smoothstep(
+      1 - Math.abs(chapterCoordinate - chapterIndex) / .82,
+      0,
+      1
+    );
+    chapterTarget.current.set(chapter.x, chapter.y, chapter.z);
+    chapterCameraPosition.current.set(
+      chapter.x * (isMobile ? .18 : .28),
+      chapter.y * .18,
+      chapter.z + (isMobile ? 5.1 : 5.8)
+    );
+    desiredLook.current.lerp(chapterTarget.current, chapterFocus * (isMobile ? .16 : .22));
+    desiredPosition.current.lerp(chapterCameraPosition.current, chapterFocus * (isMobile ? .12 : .17));
 
     // In the Work chapter, frame the selected project as a destination in the
     // same environment. Blend both camera position and look target so the marker
