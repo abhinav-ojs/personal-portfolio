@@ -84,3 +84,15 @@ The React Three Fiber environment is a continuous spatial journey, not a looping
 - Added explicit previous/next project navigation and accessible project selector labels.
 - Added smooth spatial focus-ring movement between project anchors.
 - Browser keyboard/touch QA and build/CI verification remain outstanding. No interaction testing result is claimed without running the site.
+
+
+## Journey orientation and progress
+- The vertical progress rail now reflects continuous document scroll percentage, not a five-step chapter approximation.
+- The chapter label and chapter number continue to identify the current semantic section; a separate percentage communicates overall journey progress.
+- The progress rail exposes an accessible progressbar role and a numeric 0–100 value. Only chapter-name changes are announced, avoiding a screen-reader announcement on every scroll update.
+- Progress is recalculated on scroll, resize and document content-size changes, with updates coalesced through animation frames.
+- The rail and status remain secondary to the page content and adapt to smaller screens.
+
+## Milestone 17 verification
+- Implemented continuous scroll-based progress and chapter-aware orientation.
+- Browser visual review and assistive-technology testing remain outstanding; no visual or accessibility test result is claimed.
