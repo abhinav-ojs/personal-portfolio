@@ -55,6 +55,8 @@ const PROJECT_POSITIONS = [
 
 function ProjectConstellation({ selectedIndex, reducedMotion }) {
   const nodes = useRef([]);
+  const focusRing = useRef();
+  const focusCore = useRef();
   useFrame((_, delta) => {
     nodes.current.forEach((node, index) => {
       if (!node) return;
@@ -63,9 +65,17 @@ function ProjectConstellation({ selectedIndex, reducedMotion }) {
       const next = THREE.MathUtils.damp(node.scale.x, target, 5, delta);
       node.scale.setScalar(next);
       if (!reducedMotion) node.rotation.y += delta * (selected ? .22 : .07);
-      const material = node.material;
-      material.opacity = THREE.MathUtils.damp(material.opacity, selected ? .9 : .28, 5, delta);
+      node.material.opacity = THREE.MathUtils.damp(node.material.opacity, selected ? .9 : .28, 5, delta);
     });
+    const selectedPosition = PROJECT_POSITIONS[THREE.MathUtils.clamp(selectedIndex, 0, PROJECT_POSITIONS.length - 1)];
+    if (focusRing.current) {
+      focusRing.current.position.set(selectedPosition[0], selectedPosition[1], selectedPosition[2] + .015);
+      const pulse = reducedMotion ? 1 : 1 + Math.sin(performance.now() * .0018) * .045;
+      focusRing.current.scale.setScalar(pulse);
+    }
+    if (focusCore.current) {
+      focusCore.current.position.set(selectedPosition[0], selectedPosition[1], selectedPosition[2] + .02);
+    }
   });
   return (
     <group>
@@ -80,6 +90,14 @@ function ProjectConstellation({ selectedIndex, reducedMotion }) {
           />
         </mesh>
       ))}
+      <mesh ref={focusRing}>
+        <torusGeometry args={[.34, .012, 6, 48]} />
+        <meshBasicMaterial color="#D9C4A2" transparent opacity={.7} />
+      </mesh>
+      <mesh ref={focusCore}>
+        <sphereGeometry args={[.035, 12, 12]} />
+        <meshBasicMaterial color="#F0E7DC" />
+      </mesh>
     </group>
   );
 }
