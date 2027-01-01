@@ -227,6 +227,15 @@ export default function App() {
   const stageOrder = ["intro", "about", "capabilities", "work", "connect"];
   const stageLabels = { intro: "Introduction", about: "About", capabilities: "Capabilities", work: "Selected work", connect: "Experience & contact" };
   const goToStage = id => { setMenuOpen(false); setActiveStage(id); document.getElementById(`stage-${id}`)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
+  useEffect(() => {
+    const nodes = stageOrder.map(id => document.getElementById('stage-' + id)).filter(Boolean);
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+      if (visible) setActiveStage(visible.target.id.replace('stage-',''));
+    }, { rootMargin: '-24% 0px -48% 0px', threshold: [0.05,0.2,0.45] });
+    nodes.forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
   const closeMenu = () => setMenuOpen(false);
   useEffect(() => {
     if (!menuOpen) return;
