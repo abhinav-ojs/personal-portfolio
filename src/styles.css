@@ -2056,3 +2056,37 @@ html { scroll-behavior: smooth; }
 @media(prefers-reduced-motion:reduce) {
   .project-stepper button { transition:none; }
 }
+
+
+/* Milestone 17 — continuous journey orientation */
+.journey-stage-status .journey-percent {
+  padding-left:11px;
+  border-left:1px solid rgba(217,196,162,.2);
+  color:rgba(240,231,220,.42);
+  font-variant-numeric:tabular-nums;
+}
+.spatial-progress {
+  border-radius:999px;
+  overflow:hidden;
+}
+.spatial-progress span {
+  will-change:transform;
+  border-radius:999px;
+}
+@media(max-width:760px) {
+  .spatial-progress {
+    right:8px;
+    height:clamp(76px,13vh,118px);
+  }
+  .journey-stage-status {
+    right:17px;
+    bottom:18px;
+    gap:8px;
+    font-size:9px;
+    letter-spacing:.045em;
+  }
+  .journey-stage-status .journey-percent { padding-left:8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .spatial-progress span { transition:none; }
+}
