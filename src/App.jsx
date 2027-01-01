@@ -207,10 +207,11 @@ function ProjectVisual({ type }) {
   );
 }
 
-function GlassButton({ href, children, secondary = false, target = "_self" }) {
-  return <a className={`glass-button ${secondary ? "button-secondary" : ""}`} href={href} target={target} rel={target === "_blank" ? "noreferrer" : undefined}>
-    <span>{children}</span><span className="button-icon"><ArrowUpRight size={17} weight="bold" /></span>
-  </a>;
+function GlassButton({ href, children, secondary = false, target = "_self", onClick }) {
+  const content = <><span>{children}</span><span className="button-icon"><ArrowUpRight size={17} weight="bold" /></span></>;
+  return onClick
+    ? <button type="button" className={`glass-button ${secondary ? "button-secondary" : ""}`} onClick={onClick}>{content}</button>
+    : <a className={`glass-button ${secondary ? "button-secondary" : ""}`} href={href} target={target} rel={target === "_blank" ? "noreferrer" : undefined}>{content}</a>;
 }
 
 export default function App() {
@@ -261,8 +262,8 @@ export default function App() {
             <h1>Making complex<br />ideas <span className="headline-accent">work.</span></h1>
             <p className="hero-description">I'm Abhinav — an Applied AI &amp; Solutions Engineer with a foundation in Physics and experience across AI operations, technical problem-solving and application development.</p>
             <div className="hero-actions">
-              <GlassButton href="#work">Explore my work</GlassButton>
-              <GlassButton href="#contact" secondary>Discuss a project</GlassButton>
+              <GlassButton onClick={() => goToStage("work")}>Explore my work</GlassButton>
+              <GlassButton onClick={() => goToStage("connect")} secondary>Discuss a project</GlassButton>
             </div>
           </Reveal>
         </div>
@@ -307,7 +308,7 @@ export default function App() {
               <p className="large-copy">I like understanding how things work — and finding ways to make them work better.</p>
               <p>My path connects Applied Physics, education, publishing and AI operations. That mix has shaped how I approach new challenges: break a problem down, understand its structure, explore the right tools, and build something useful.</p>
               <p>Today, I'm developing deeper engineering capability across Python, APIs and applied AI while bringing the same analytical mindset to every project.</p>
-              <a className="underlined-link" href="#experience">Explore my journey <ArrowUpRight size={15} /></a>
+              <button type="button" className="underlined-link" onClick={() => goToStage("connect")}>Explore my journey <ArrowUpRight size={15} /></button>
             </div>
           </div>
         </Reveal>
@@ -336,7 +337,7 @@ export default function App() {
         <nav className="recruiter-shortcuts" aria-label="Recruiter quick links">
           <span>QUICK ACCESS</span>
           <a href="#project-01">Featured builds <ArrowUpRight size={13} /></a>
-          <a href="#experience">Professional experience <ArrowUpRight size={13} /></a>
+          <button type="button" onClick={() => goToStage("connect")}>Professional experience <ArrowUpRight size={13} /></button>
           <a href={`${import.meta.env.BASE_URL}assets/Abhinav-Anand-Singh-Resume.pdf`} download="Abhinav-Anand-Singh-Resume.pdf">Download resume <ArrowUpRight size={13} /></a>
         </nav>
         <div className="project-grid">
@@ -433,7 +434,7 @@ export default function App() {
               <GlassButton href="https://github.com/abhinav-ojs" target="_blank" secondary>View projects on GitHub</GlassButton>
             </div>
             <span className="contact-note">Connect for professional opportunities, applied AI discussions and project collaborations.</span></div></div></Reveal>
-        <div className="footer-bottom"><a className="footer-wordmark" href="#home">ABHINAV<span>.</span></a><span>BUILT WITH CURIOSITY · REFINED WITH INTENTION</span><a href="#home">BACK TO TOP ↑</a><span>© {new Date().getFullYear()} ABHINAV ANAND SINGH</span></div>
+        <div className="footer-bottom"><button type="button" className="footer-wordmark" onClick={() => goToStage("intro")}>ABHINAV<span>.</span></button><span>BUILT WITH CURIOSITY · REFINED WITH INTENTION</span><button type="button" onClick={() => goToStage("intro")}>BACK TO INTRO ↑</button><span>© {new Date().getFullYear()} ABHINAV ANAND SINGH</span></div>
       </footer>
       </div>
       <div className="journey-controls" aria-label="Journey controls">
