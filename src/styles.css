@@ -1361,3 +1361,38 @@ html { scroll-behavior: smooth; }
   .journey-controls button,
   .journey-dots button span { transition: none; }
 }
+
+
+/* Responsive depth cues and slow ambient life */
+.hero-art-wrap { perspective: 1100px; }
+.hero-portrait-scene {
+  transform: translate3d(calc(var(--pointer-x, 0) * 10px),calc(var(--pointer-y, 0) * 8px),0) rotateY(calc(var(--pointer-x, 0) * -2.2deg)) rotateX(calc(var(--pointer-y, 0) * 1.8deg));
+  transition: transform .8s cubic-bezier(.2,.75,.2,1);
+  transform-style: preserve-3d;
+}
+.portrait-orbit-one { transform: translate3d(calc(var(--pointer-x, 0) * -14px),calc(var(--pointer-y, 0) * -10px),0); }
+.portrait-orbit-two { transform: translate3d(calc(var(--pointer-x, 0) * 12px),calc(var(--pointer-y, 0) * 8px),0); }
+.ambient-one { animation: ambient-drift-one 24s ease-in-out infinite alternate; }
+.ambient-two { animation: ambient-drift-two 30s ease-in-out infinite alternate; }
+@keyframes ambient-drift-one {
+  from { transform: translate3d(0,0,0) scale(1); opacity:.18; }
+  to { transform: translate3d(-3vw,2vh,0) scale(1.08); opacity:.27; }
+}
+@keyframes ambient-drift-two {
+  from { transform: translate3d(0,0,0) scale(.96); }
+  to { transform: translate3d(4vw,-2vh,0) scale(1.06); }
+}
+.project-card {
+  transform-style: preserve-3d;
+  transition: transform .65s cubic-bezier(.2,.75,.2,1), border-color .65s cubic-bezier(.2,.75,.2,1), background .65s cubic-bezier(.2,.75,.2,1);
+}
+.project-card:hover { transform: translateY(-5px); border-color: rgba(217,196,162,.34); }
+@media (pointer: coarse) {
+  .hero-portrait-scene,.portrait-orbit-one,.portrait-orbit-two { transform:none; }
+  .project-card:hover { transform:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-one,.ambient-two { animation:none; }
+  .hero-portrait-scene,.portrait-orbit-one,.portrait-orbit-two { transform:none; transition:none; }
+  .project-card { transition:none; }
+}
