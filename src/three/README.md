@@ -16,7 +16,8 @@ The React Three Fiber environment is a continuous spatial journey, not a looping
 
 ## Work chapter interaction
 - The six existing project choices map to six spatial markers in the Work installation.
-- Selecting a project updates the corresponding marker's emphasis; the semantic project case study remains the primary readable content and interaction surface.
+- Selecting a project updates the corresponding marker's emphasis and gently shifts the camera's look target toward that marker while the Work chapter is in focus. Leaving the Work chapter returns framing to the continuous main route.
+- Camera framing is deliberately partial (more restrained on mobile) so it does not become a hard cut or displace the semantic project case study.
 - Markers are decorative and do not introduce hover-only or pointer-dependent information.
 
 ## Resilience and motion
