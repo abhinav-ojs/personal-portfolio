@@ -1396,3 +1396,27 @@ html { scroll-behavior: smooth; }
   .hero-portrait-scene,.portrait-orbit-one,.portrait-orbit-two { transform:none; transition:none; }
   .project-card { transition:none; }
 }
+
+
+/* Journey navigation refinements */
+.journey-panel { padding-top: 112px; }
+.journey-panel .hero { padding-top: 12px; }
+@media (max-width: 760px) {
+  .desktop-nav button {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 15px 5px;
+    border-bottom: 1px solid rgba(240,231,220,.08);
+    border-radius: 0;
+  }
+  .desktop-nav button.nav-contact {
+    justify-content: space-between;
+    width: auto;
+    margin-top: 8px;
+    padding: 13px 15px;
+    border: 1px solid rgba(217,196,162,.25);
+    border-radius: 999px;
+  }
+  .journey-panel { padding-top: 88px; }
+}
