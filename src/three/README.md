@@ -48,3 +48,15 @@ The React Three Fiber environment is a continuous spatial journey, not a looping
 ## Milestone 13 verification
 - Source-level alignment between chapter focus and the five document anchors is implemented.
 - Browser rendering and camera-to-installation alignment still require visual QA at desktop and mobile sizes. This milestone does not claim that semantic HTML is rendered as 3D geometry; the HTML remains accessible content, while the spatial installation now responds to the same chapter progression.
+
+
+## Content-to-environment composition
+- The camera now receives a restrained chapter-specific framing bias from the nearest chapter installation as scroll approaches its matching document section.
+- The bias blends both camera position and look target toward the installation, then releases back to the continuous Catmull–Rom route. It is a soft spatial composition cue, not a scene cut or a replacement for native scrolling.
+- The selected-project approach remains layered on top of the Work chapter framing, so project selection can still guide the camera toward the matching constellation marker.
+- The composition bias is intentionally subtle on mobile and desktop to avoid pulling the 3D layer across readable HTML content.
+
+## Milestone 14 verification
+- Chapter camera framing is now linked to the same normalized scroll progress used by the five document chapters.
+- Project-specific camera framing remains active within the Work chapter.
+- Browser visual QA is still required to confirm that the installations sit in useful visual relation to the actual content at desktop and mobile breakpoints. No claim is made that HTML is physically embedded in the WebGL scene.
