@@ -13,11 +13,13 @@ const CHAPTERS = [
 function ChapterForm({ chapter, index, progress, reducedMotion, paused }) {
   const group = useRef();
   const wire = useRef();
+  const targetScale = useRef(new THREE.Vector3(1, 1, 1));
   useFrame((state, delta) => {
     if (!group.current) return;
     const focus = Math.max(0, 1 - Math.abs(progress * 4 - index) / 1.05);
     const scale = .72 + focus * .34;
-    group.current.scale.lerp(new THREE.Vector3(scale, scale, scale), Math.min(1, delta * 2));
+    targetScale.current.set(scale, scale, scale);
+    group.current.scale.lerp(targetScale.current, Math.min(1, delta * 2));
     if (!reducedMotion && !paused) group.current.rotation.y += delta * (.045 + focus * .055);
     group.current.rotation.x = Math.sin(index * 1.7) * .12 + focus * .08;
     if (wire.current) wire.current.material.opacity = .13 + focus * .2;
@@ -53,10 +55,14 @@ function CurrentRibbon({ reducedMotion, paused }) {
 function Scene({ progress, reducedMotion, paused, isMobile }) {
   const cameraTarget = useRef(new THREE.Vector3(0, 0, 8.2));
   const lookTarget = useRef(new THREE.Vector3(0, 0, .4));
+  const nextCamera = useRef(new THREE.Vector3());
+  const nextLook = useRef(new THREE.Vector3());
   useFrame(({ camera }, delta) => {
     const z = 8.2 - progress * 27;
-    cameraTarget.current.lerp(new THREE.Vector3(Math.sin(progress * Math.PI * 4) * (isMobile ? .28 : .62), Math.sin(progress * Math.PI * 5) * (isMobile ? .12 : .22), z), Math.min(1, delta * 1.65));
-    lookTarget.current.lerp(new THREE.Vector3(Math.sin(progress * Math.PI * 4) * (isMobile ? .12 : .25), 0, z - (isMobile ? 8.6 : 7.8)), Math.min(1, delta * 1.65));
+    nextCamera.current.set(Math.sin(progress * Math.PI * 4) * (isMobile ? .28 : .62), Math.sin(progress * Math.PI * 5) * (isMobile ? .12 : .22), z);
+    nextLook.current.set(Math.sin(progress * Math.PI * 4) * (isMobile ? .12 : .25), 0, z - (isMobile ? 8.6 : 7.8));
+    cameraTarget.current.lerp(nextCamera.current, Math.min(1, delta * 1.65));
+    lookTarget.current.lerp(nextLook.current, Math.min(1, delta * 1.65));
     camera.position.copy(cameraTarget.current);
     camera.lookAt(lookTarget.current);
   });
@@ -76,22 +82,33 @@ class SceneErrorBoundary extends Component {
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-export default function JourneyCanvas() {
-  const progress = usePageProgress();
+export default function JourneyCanvas({ stageIndex = 0 }) {
+  const progress = Math.min(1, Math.max(0, Number(stageIndex) / 4 || 0));
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia?.("(max-width: 767px)").matches ?? false);
   const [paused, setPaused] = useState(false);
   const [failed, setFailed] = useState(false);
+
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReducedMotion(media.matches);
     media.addEventListener?.("change", update);
     return () => media.removeEventListener?.("change", update);
   }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(media.matches);
+    media.addEventListener?.("change", update);
+    return () => media.removeEventListener?.("change", update);
+  }, []);
+
   useEffect(() => {
     const update = () => setPaused(document.hidden);
     document.addEventListener("visibilitychange", update);
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
+
   if (failed) return null;
   return <div className="journey-canvas" aria-hidden="true">
     <SceneErrorBoundary onFailure={() => setFailed(true)}>
