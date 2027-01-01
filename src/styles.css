@@ -1420,3 +1420,235 @@ html { scroll-behavior: smooth; }
   }
   .journey-panel { padding-top: 88px; }
 }
+
+
+/* Immersive exploration layer: portals, responsive depth and reveal interactions */
+.journey-panel.is-active {
+  transform-origin: 50% 42%;
+  animation: spatial-arrival .95s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes spatial-arrival {
+  0% { opacity:0; transform:perspective(1400px) translate3d(0,42px,-110px) rotateX(3deg) scale(.965); filter:blur(12px) saturate(.7); }
+  55% { opacity:1; filter:blur(1px) saturate(1.12); }
+  100% { opacity:1; transform:perspective(1400px) translate3d(0,0,0) rotateX(0) scale(1); filter:blur(0) saturate(1); }
+}
+.journey-panel.is-active::before {
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:-20%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 72% 30%,rgba(121,61,69,.16),transparent 38%),
+    radial-gradient(ellipse at 22% 75%,rgba(181,138,85,.08),transparent 34%);
+  animation: atmosphere-breathe 13s ease-in-out infinite alternate;
+}
+@keyframes atmosphere-breathe {
+  from { opacity:.45; transform:scale(.96) translate3d(-1%,1%,0); }
+  to { opacity:1; transform:scale(1.06) translate3d(1%,-1%,0); }
+}
+.journey-portals { padding:10px 0 34px; }
+.portal-intro { display:flex; align-items:center; gap:22px; margin:0 0 14px; }
+.portal-intro > span { color:var(--brass); font:11px var(--mono); letter-spacing:.14em; white-space:nowrap; }
+.portal-intro p { margin:0; color:rgba(240,231,220,.62); font-size:13px; }
+.portal-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; perspective:1200px; }
+.portal-card {
+  position:relative;
+  min-height:128px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-end;
+  gap:5px;
+  padding:17px 18px;
+  border:1px solid rgba(217,196,162,.2);
+  border-radius:19px;
+  color:var(--porcelain);
+  text-align:left;
+  background:
+    radial-gradient(circle at 80% 5%,rgba(217,196,162,.12),transparent 38%),
+    linear-gradient(145deg,rgba(121,61,69,.25),rgba(43,32,35,.58));
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 16px 36px rgba(0,0,0,.13);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  cursor:pointer;
+  transform-style:preserve-3d;
+  transition:transform .7s cubic-bezier(.16,1,.3,1),border-color .5s ease,background .5s ease,box-shadow .5s ease;
+}
+.portal-card::before {
+  content:"";
+  position:absolute;
+  inset:-50%;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.12) 49%,transparent 56%);
+  transform:translateX(-65%) rotate(12deg);
+  transition:transform .9s cubic-bezier(.16,1,.3,1);
+  pointer-events:none;
+}
+.portal-card:hover {
+  transform:translateY(-8px) rotateX(4deg) rotateY(-3deg) translateZ(14px);
+  border-color:rgba(217,196,162,.58);
+  background:linear-gradient(145deg,rgba(121,61,69,.38),rgba(43,32,35,.72));
+  box-shadow:inset 0 1px rgba(255,255,255,.13),0 24px 50px rgba(0,0,0,.25),0 0 30px rgba(121,61,69,.12);
+}
+.portal-card:hover::before { transform:translateX(65%) rotate(12deg); }
+.portal-card > b { position:relative; z-index:1; font-size:17px; letter-spacing:-.025em; }
+.portal-card > small { position:relative; z-index:1; color:rgba(240,231,220,.62); font-size:12px; }
+.portal-card > svg { position:absolute; right:17px; bottom:18px; color:var(--champagne); opacity:.7; transition:transform .5s ease,opacity .5s ease; }
+.portal-card:hover > svg { transform:translate(3px,-3px); opacity:1; }
+.portal-orbit {
+  position:absolute;
+  top:14px;
+  right:16px;
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border:1px solid rgba(217,196,162,.3);
+  border-radius:50%;
+  color:var(--champagne);
+  background:rgba(217,196,162,.06);
+  box-shadow:0 0 22px rgba(181,138,85,.1);
+  transition:transform .7s cubic-bezier(.16,1,.3,1),background .5s ease;
+}
+.portal-card:hover .portal-orbit { transform:rotate(24deg) scale(1.12); background:rgba(217,196,162,.14); }
+.portal-about { animation:portal-float 7s ease-in-out infinite; }
+.portal-capabilities { animation:portal-float 8s ease-in-out -1.4s infinite; }
+.portal-work { animation:portal-float 7.5s ease-in-out -2.7s infinite; }
+.portal-connect { animation:portal-float 8.5s ease-in-out -3.8s infinite; }
+@keyframes portal-float { 0%,100%{translate:0 0} 50%{translate:0 -5px} }
+.capability { padding:0; overflow:hidden; }
+.capability-trigger {
+  display:block;
+  width:100%;
+  min-height:100%;
+  padding:24px;
+  border:0;
+  color:inherit;
+  background:transparent;
+  text-align:left;
+  cursor:pointer;
+}
+.capability-trigger:focus-visible { outline:2px solid var(--champagne); outline-offset:-5px; border-radius:inherit; }
+.capability-top { display:flex; align-items:center; justify-content:space-between; }
+.capability-top > span { display:inline-flex; align-items:center; gap:5px; color:var(--champagne); font:10px var(--mono); letter-spacing:.1em; opacity:.72; }
+.capability-trigger h3 { margin-top:28px; }
+.capability-detail {
+  margin-top:17px;
+  padding:15px 0 2px;
+  border-top:1px solid rgba(217,196,162,.2);
+  color:var(--champagne);
+  font-size:14px;
+  line-height:1.75;
+  animation:detail-unfold .55s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes detail-unfold {
+  from { opacity:0; transform:translateY(12px); clip-path:inset(0 0 100% 0); }
+  to { opacity:1; transform:translateY(0); clip-path:inset(0 0 0 0); }
+}
+.capability.is-expanded {
+  border-color:rgba(217,196,162,.55);
+  background:linear-gradient(145deg,rgba(121,61,69,.25),rgba(43,32,35,.75));
+  box-shadow:0 18px 44px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08);
+}
+.project-constellation {
+  position:relative;
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:25px 0 18px;
+  padding:17px;
+  border:1px solid rgba(217,196,162,.15);
+  border-radius:18px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(121,61,69,.15),transparent 70%),rgba(43,32,35,.25);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+.project-constellation::before {
+  content:"EXPLORE THE CONSTELLATION";
+  flex-basis:100%;
+  margin:0 0 5px 2px;
+  color:var(--brass);
+  font:10px var(--mono);
+  letter-spacing:.13em;
+}
+.project-constellation button {
+  position:relative;
+  display:grid;
+  grid-template-columns:9px minmax(0,1fr);
+  column-gap:9px;
+  align-items:center;
+  min-width:150px;
+  max-width:calc(33.333% - 8px);
+  flex:1 1 170px;
+  padding:11px 13px;
+  border:1px solid rgba(217,196,162,.12);
+  border-radius:13px;
+  color:var(--porcelain);
+  background:rgba(25,19,21,.42);
+  text-align:left;
+  cursor:pointer;
+  transition:transform .45s cubic-bezier(.16,1,.3,1),background .45s ease,border-color .45s ease,box-shadow .45s ease;
+}
+.project-constellation button:hover { transform:translateY(-3px);border-color:rgba(217,196,162,.42); }
+.project-constellation button.is-active {
+  transform:translateY(-2px);
+  border-color:rgba(217,196,162,.62);
+  background:linear-gradient(120deg,rgba(121,61,69,.35),rgba(43,32,35,.7));
+  box-shadow:0 9px 24px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.07);
+}
+.constellation-node {
+  grid-row:1 / span 2;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:rgba(175,162,160,.5);
+  box-shadow:0 0 0 4px rgba(175,162,160,.07);
+}
+.project-constellation button.is-active .constellation-node {
+  background:var(--champagne);
+  box-shadow:0 0 0 5px rgba(217,196,162,.1),0 0 18px rgba(217,196,162,.55);
+}
+.constellation-name { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:650; }
+.project-constellation small { grid-column:2;color:rgba(240,231,220,.5);font-size:10px; }
+.project-grid-single { grid-template-columns:minmax(0,1fr); }
+.project-grid-single .project-card { display:grid;grid-template-columns:minmax(240px,.78fr) minmax(0,1.22fr);align-items:stretch; }
+.project-grid-single .project-media { height:auto;min-height:100%; }
+.project-grid-single .project-info { padding:clamp(22px,3vw,42px); }
+.project-grid-single .academy-live-preview { margin-top:24px; }
+.project-explore-hint {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:12px 2px 0;
+  color:rgba(240,231,220,.48);
+  font:10px var(--mono);
+  letter-spacing:.08em;
+}
+.project-explore-hint span:last-child { color:var(--champagne); }
+@media (max-width:900px) {
+  .portal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .project-grid-single .project-card { grid-template-columns:1fr; }
+  .project-grid-single .project-media { min-height:220px;height:clamp(220px,35vh,340px); }
+}
+@media (max-width:760px) {
+  .portal-grid { gap:9px; }
+  .portal-card { min-height:112px;padding:14px;border-radius:15px; }
+  .portal-card > b { font-size:15px; }
+  .portal-card > small { max-width:85%;font-size:11px; }
+  .portal-orbit { width:31px;height:31px;top:11px;right:11px; }
+  .portal-intro { align-items:flex-start;flex-direction:column;gap:5px; }
+  .project-constellation { gap:7px;padding:12px; }
+  .project-constellation button { min-width:0;max-width:none;flex-basis:calc(50% - 4px);padding:10px 8px; }
+  .constellation-name { font-size:11px; }
+  .project-constellation small { font-size:9px; }
+  .project-explore-hint { font-size:9px; }
+  .capability-trigger { padding:20px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .journey-panel.is-active,.journey-panel.is-active::before { animation:none; }
+  .portal-card,.portal-about,.portal-capabilities,.portal-work,.portal-connect { animation:none;transition:none; }
+  .capability-detail { animation:none; }
+  .project-constellation button { transition:none; }
+}
