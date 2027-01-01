@@ -264,7 +264,7 @@ export default function App() {
         </button>
       </header>
       <main id="main-content" tabIndex="-1" data-active-stage={activeStage}>
-      <JourneyCanvas stageIndex={stageOrder.indexOf(activeStage)} />
+      <JourneyCanvas selectedProject={projects.findIndex(project => project.number === activeProject)} />
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <div className="grain-layer" />
