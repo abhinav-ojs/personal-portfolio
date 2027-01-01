@@ -47,6 +47,43 @@ function ChapterForm({ chapter, index, progress, reducedMotion }) {
   );
 }
 
+
+const PROJECT_POSITIONS = [
+  [-.95, .55, -15.9], [-.35, -.55, -16.25], [.35, .62, -16.55],
+  [.95, -.48, -16.85], [1.45, .42, -17.15], [1.9, -.28, -17.45]
+];
+
+function ProjectConstellation({ selectedIndex, reducedMotion }) {
+  const nodes = useRef([]);
+  useFrame((_, delta) => {
+    nodes.current.forEach((node, index) => {
+      if (!node) return;
+      const selected = index === selectedIndex;
+      const target = selected ? .22 : .105;
+      const next = THREE.MathUtils.damp(node.scale.x, target, 5, delta);
+      node.scale.setScalar(next);
+      if (!reducedMotion) node.rotation.y += delta * (selected ? .22 : .07);
+      const material = node.material;
+      material.opacity = THREE.MathUtils.damp(material.opacity, selected ? .9 : .28, 5, delta);
+    });
+  });
+  return (
+    <group>
+      {PROJECT_POSITIONS.map((position, index) => (
+        <mesh key={index} ref={node => { nodes.current[index] = node; }} position={position}>
+          <icosahedronGeometry args={[1, 1]} />
+          <meshBasicMaterial
+            color={index === selectedIndex ? "#D9C4A2" : "#793D45"}
+            wireframe
+            transparent
+            opacity={index === selectedIndex ? .9 : .28}
+          />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 function CurrentPath() {
   const geometry = useMemo(() => {
     const curve = new THREE.CatmullRomCurve3([
@@ -70,7 +107,7 @@ function CurrentPath() {
   </mesh>;
 }
 
-function Scene({ progress, reducedMotion, isMobile }) {
+function Scene({ progress, reducedMotion, isMobile, selectedProject }) {
   const route = useMemo(() => new THREE.CatmullRomCurve3(CAMERA_ROUTE, false, "catmullrom", .35), []);
   const cameraPosition = useRef(new THREE.Vector3());
   const lookPosition = useRef(new THREE.Vector3());
@@ -99,6 +136,7 @@ function Scene({ progress, reducedMotion, isMobile }) {
     <directionalLight position={[-3, 5, 4]} intensity={.7} color="#F0E7DC" />
     <CurrentPath />
     {CHAPTERS.map((chapter, index) => <ChapterForm key={chapter.id} chapter={chapter} index={index} progress={progress} reducedMotion={reducedMotion} />)}
+    <ProjectConstellation selectedIndex={selectedProject} reducedMotion={reducedMotion} />
   </>;
 }
 
@@ -109,7 +147,7 @@ class SceneErrorBoundary extends Component {
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-export default function JourneyCanvas() {
+export default function JourneyCanvas({ selectedProject = 0 }) {
   const [progress, setProgress] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
   const [isMobile, setIsMobile] = useState(() => window.matchMedia?.("(max-width: 767px)").matches ?? false);
@@ -181,7 +219,7 @@ export default function JourneyCanvas() {
   return <div className="journey-canvas" aria-hidden="true" data-journey-progress={progress.toFixed(3)}>
     <SceneErrorBoundary onFailure={() => setFailed(true)}>
       <Canvas dpr={[1, 1.25]} camera={{ position: [0, 0, 8.2], fov: isMobile ? 51 : 46, near: .1, far: 45 }} gl={{ alpha: false, antialias: true, powerPreference: "low-power" }} fallback={null} frameloop={paused ? "never" : "always"}>
-        <Suspense fallback={null}><Scene progress={progress} reducedMotion={reducedMotion} isMobile={isMobile} /></Suspense>
+        <Suspense fallback={null}><Scene progress={progress} reducedMotion={reducedMotion} isMobile={isMobile} selectedProject={selectedProject} /></Suspense>
       </Canvas>
     </SceneErrorBoundary>
   </div>;
