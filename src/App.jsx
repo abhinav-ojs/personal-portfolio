@@ -216,7 +216,10 @@ function GlassButton({ href, children, secondary = false, target = "_self" }) {
 export default function App() {
   useEffect(() => { document.getElementById("boot-fallback")?.remove(); }, []);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeStage, setActiveStage] = useState("intro");
+  const stageOrder = ["intro", "about", "capabilities", "work", "connect"];
+  const stageLabels = { intro: "Introduction", about: "About", capabilities: "Capabilities", work: "Selected work", connect: "Experience & contact" };
+  const goToStage = id => { setActiveStage(id); setMenuOpen(false); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
   const closeMenu = () => setMenuOpen(false);
   useEffect(() => {
     if (!menuOpen) return;
@@ -225,29 +228,19 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  useEffect(() => {
-    const sections = ["home", "about", "capabilities", "work", "ai-practice", "experience", "contact"]
-      .map(id => document.getElementById(id)).filter(Boolean);
-    const observer = new IntersectionObserver(entries => {
-      const visible = entries.filter(entry => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActiveSection(visible.target.id);
-    }, { rootMargin: "-28% 0px -52% 0px", threshold: [0, .15, .35, .6] });
-    sections.forEach(section => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+
 
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="site-header">
-        <a className="wordmark" href="#home" onClick={closeMenu} aria-label="Abhinav Anand Singh, home">
+        <button type="button" className="wordmark" onClick={() => goToStage("intro")} aria-label="Abhinav Anand Singh, home">
           <span className="wordmark-symbol">A<span>.</span></span>
           <span className="wordmark-name">ABHINAV<br /><small>ANAND SINGH</small></span>
-        </a>
-        <nav id="primary-navigation" className={`desktop-nav ${menuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
-          {[["About","about"],["Capabilities","capabilities"],["Work","work"],["AI practice","ai-practice"],["Experience","experience"]].map(([label,id]) => <a key={id} className={activeSection === id ? "is-active" : ""} href={`#${id}`} onClick={closeMenu} aria-current={activeSection === id ? "location" : undefined}>{label}</a>)}
-          <a className="nav-contact" href="#contact" onClick={closeMenu}>Let's connect <ArrowUpRight size={14} /></a>
+        </button>
+        <nav id="primary-navigation" className={`desktop-nav ${menuOpen ? "nav-open" : ""}`} aria-label="Journey navigation">
+          {stageOrder.map(id => <button type="button" key={id} className={activeStage === id ? "is-active" : ""} onClick={() => goToStage(id)} aria-current={activeStage === id ? "step" : undefined}>{stageLabels[id]}</button>)}
+          <button type="button" className="nav-contact" onClick={() => goToStage("connect")}>Let's connect <ArrowUpRight size={14} /></button>
         </nav>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-controls="primary-navigation" aria-expanded={menuOpen}>
           {menuOpen ? <X size={23} /> : <List size={23} />}
@@ -257,8 +250,10 @@ export default function App() {
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <div className="grain-layer" />
-      <div className="spatial-progress" aria-hidden="true"><span style={{ transform: `scaleY(${Math.max(0.08, (["home","about","capabilities","work","ai-practice","experience","contact"].indexOf(activeSection) + 1) / 7)})` }} /></div>
+      <div className="spatial-progress" aria-hidden="true"><span style={{ transform: `scaleY(${(stageOrder.indexOf(activeStage) + 1) / stageOrder.length})` }} /></div>
+      <div className="journey-stage-status" aria-live="polite"><span>{stageLabels[activeStage]}</span><span>{String(stageOrder.indexOf(activeStage)+1).padStart(2,"0")} / 05</span></div>
 
+      <div className={`journey-panel journey-intro ${activeStage === "intro" ? "is-active" : ""}`} aria-hidden={activeStage !== "intro"}>
       <section className="hero section-shell" id="home">
         <div className="hero-copy">
           <Reveal>
@@ -272,9 +267,11 @@ export default function App() {
           </Reveal>
         </div>
         <Reveal delay={0.18} className="hero-art-wrap"><div className="hero-portrait-scene"><div className="portrait-orbit portrait-orbit-one" /><div className="portrait-orbit portrait-orbit-two" /><div className="portrait-glow" /><div className="portrait-image-shell"><div className="portrait-fallback" aria-hidden="true"><span>A.</span><small>PORTRAIT UNAVAILABLE</small></div><img className="hero-portrait" src={`${import.meta.env.BASE_URL}assets/portrait.webp`} alt="Portrait of Abhinav Anand Singh" fetchPriority="high" onError={event => event.currentTarget.closest(".portrait-image-shell")?.classList.add("portrait-missing")} /></div></div></Reveal>
-        <div className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></div>
+        <div className="scroll-cue"><button type="button" onClick={() => goToStage("about")}>Continue the journey <ArrowDown size={14} /></button></div>
       </section>
+      </div>
 
+      <div className={`journey-panel journey-about ${activeStage === "about" ? "is-active" : ""}`} aria-hidden={activeStage !== "about"}>
       <section className="professional-snapshot section-shell" aria-label="Professional snapshot">
         <div className="snapshot-heading"><p>A cross-disciplinary foundation, applied to practical technology work.</p></div>
         <div className="snapshot-items">
@@ -315,7 +312,9 @@ export default function App() {
           </div>
         </Reveal>
       </section>
+      </div>
 
+      <div className={`journey-panel journey-capabilities ${activeStage === "capabilities" ? "is-active" : ""}`} aria-hidden={activeStage !== "capabilities"}>
       <section className="capability-section section-shell" id="capabilities">
         <Reveal><div className="section-heading-row"><div><div className="section-eyebrow">WHAT I BRING</div><h2>Four connected<br /><span>capabilities.</span></h2></div><p className="section-aside">Not a collection of buzzwords.<br />A practical way to approach work.</p></div></Reveal>
         <div className="capability-grid">
@@ -328,7 +327,9 @@ export default function App() {
           })}
         </div>
       </section>
+      </div>
 
+      <div className={`journey-panel journey-work ${activeStage === "work" ? "is-active" : ""}`} aria-hidden={activeStage !== "work"}>
       <section className="work-section section-shell" id="work">
         <Reveal><div className="section-heading-row work-heading"><div><div className="section-eyebrow">SELECTED WORK &amp; EXPERIENCE</div><h2>Proof lives in<br /><span>the process.</span></h2></div><p className="section-aside">A selection of projects, prototypes<br />and professional work.</p></div></Reveal>
         <p className="work-intro">Explore featured builds alongside professional work, research and experiments. Each entry is labelled by its actual status and scope.</p>
@@ -396,7 +397,9 @@ export default function App() {
           {["Frame the problem","Explore with AI","Make decisions","Build & review","Refine the result"].map((step,i) => <div className="workflow-step" key={step}><b>{step}</b>{i < 4 && <ArrowRight size={15} />}</div>)}
         </div>
       </section>
+      </div>
 
+      <div className={`journey-panel journey-connect ${activeStage === "connect" ? "is-active" : ""}`} aria-hidden={activeStage !== "connect"}>
       <section className="experience-section section-shell" id="experience">
         <Reveal><div className="section-heading-row"><div><div className="section-eyebrow">EXPERIENCE &amp; FOUNDATIONS</div><h2>A path shaped<br /><span>by curiosity.</span></h2></div><div className="experience-heading-actions"><p className="section-aside">A cross-disciplinary foundation,<br />still evolving through practice.</p><a className="resume-download" href={`${import.meta.env.BASE_URL}assets/Abhinav-Anand-Singh-Resume.pdf`} download="Abhinav-Anand-Singh-Resume.pdf">Download resume <ArrowUpRight size={16} weight="bold" /></a></div></div></Reveal>
         <div className="experience-layout">
@@ -424,8 +427,6 @@ export default function App() {
         <Reveal><div className="principles-inner"><div className="section-eyebrow">A NOTE ON HOW I WORK</div><h2>Useful over impressive.<br /><span>Clarity over complexity.</span></h2><p>I value solutions that can be understood, tested and improved. I am open about what is proven, what is experimental and what I am still learning. That is how I want my work to be judged.</p><div className="principle-signature"><span className="signature-mark">A.</span><span>Abhinav Anand Singh<br /><small>APPLIED AI &amp; SOLUTIONS ENGINEER</small></span></div></div></Reveal>
       </section>
 
-      </main>
-
       <footer className="contact-section section-shell" id="contact">
         <Reveal><div className="section-eyebrow">START A CONVERSATION</div><div className="contact-layout"><div><h2>Have something<br />worth <span>solving?</span></h2><p>I'm open to conversations about applied AI, engineering opportunities, thoughtful collaborations and practical technology projects.</p></div><div className="contact-actions"><div className="contact-route"><b>Employment &amp; professional opportunities</b><p>Open to conversations about Applied AI, solutions engineering and technical roles.</p></div><div className="contact-route"><b>Projects &amp; practical problem-solving</b><p>For early discussions around AI applications, workflow automation and technical prototypes.</p></div><div className="contact-link-row">
               <GlassButton href="https://www.linkedin.com/in/abhinav-singh-4a997a224/" target="_blank">Connect on LinkedIn</GlassButton>
@@ -434,6 +435,12 @@ export default function App() {
             <span className="contact-note">Connect for professional opportunities, applied AI discussions and project collaborations.</span></div></div></Reveal>
         <div className="footer-bottom"><a className="footer-wordmark" href="#home">ABHINAV<span>.</span></a><span>BUILT WITH CURIOSITY · REFINED WITH INTENTION</span><a href="#home">BACK TO TOP ↑</a><span>© {new Date().getFullYear()} ABHINAV ANAND SINGH</span></div>
       </footer>
+      </div>
+      <div className="journey-controls" aria-label="Journey controls">
+        <button type="button" className="journey-back" disabled={activeStage === "intro"} onClick={() => goToStage(stageOrder[Math.max(0, stageOrder.indexOf(activeStage)-1)])}><ArrowRight size={16} /> Back</button>
+        <div className="journey-dots">{stageOrder.map(id => <button type="button" key={id} className={activeStage === id ? "is-active" : ""} onClick={() => goToStage(id)} aria-label={`Go to ${stageLabels[id]}`} aria-current={activeStage === id ? "step" : undefined}><span /></button>)}</div>
+        <button type="button" className="journey-next" disabled={activeStage === "connect"} onClick={() => goToStage(stageOrder[Math.min(stageOrder.length-1, stageOrder.indexOf(activeStage)+1)])}>Continue <ArrowRight size={16} /></button>
+      </div>
     </>
   );
 }
