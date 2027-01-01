@@ -14,6 +14,11 @@ The React Three Fiber environment is a continuous spatial journey, not a looping
 - Smaller chapter forms and a fine current line; the environment must remain subordinate to portfolio content.
 - Canvas is pointer-transparent and marked decorative; HTML remains readable and interactive.
 
+## Work chapter interaction
+- The six existing project choices map to six spatial markers in the Work installation.
+- Selecting a project updates the corresponding marker's emphasis; the semantic project case study remains the primary readable content and interaction surface.
+- Markers are decorative and do not introduce hover-only or pointer-dependent information.
+
 ## Resilience and motion
 - Respects `prefers-reduced-motion` by removing ambient object rotation and shortening camera easing.
 - Pauses the renderer while the document is hidden.
