@@ -77,49 +77,83 @@ const PROJECT_POSITIONS = [
   [.95, -.48, -16.85], [1.45, .42, -17.15], [1.9, -.28, -17.45]
 ];
 
+function ProjectNode({ position, index, selectedIndex, reducedMotion, nodes }) {
+  const group = useRef();
+  const selected = index === selectedIndex;
+  useFrame((_, delta) => {
+    if (!group.current) return;
+    const active = index === selectedIndex;
+    const target = active ? .235 : .115;
+    const next = THREE.MathUtils.damp(group.current.scale.x, target, active ? 5.5 : 4, delta);
+    group.current.scale.setScalar(next);
+    if (!reducedMotion) {
+      group.current.rotation.y += delta * (active ? .2 : .055);
+      group.current.rotation.x += delta * (active ? .07 : .018);
+    }
+    const material = group.current.userData.material;
+    if (material) material.opacity = THREE.MathUtils.damp(material.opacity, active ? .96 : .34, 5, delta);
+  });
+  return (
+    <group ref={group} position={position}>
+      <mesh scale={1.8}>
+        <sphereGeometry args={[1, 18, 12]} />
+        <meshBasicMaterial color={index % 2 ? "#B58A55" : "#793D45"} transparent opacity={.055} depthWrite={false} />
+      </mesh>
+      {index === 0 && <mesh><dodecahedronGeometry args={[1, 0]} /><meshPhysicalMaterial color="#793D45" metalness={.5} roughness={.3} /></mesh>}
+      {index === 1 && <mesh><torusKnotGeometry args={[.72, .14, 64, 8, 2, 3]} /><meshPhysicalMaterial color="#B58A55" metalness={.55} roughness={.28} /></mesh>}
+      {index === 2 && <mesh><boxGeometry args={[1.45, 1.45, 1.45]} /><meshPhysicalMaterial color="#793D45" metalness={.42} roughness={.34} /></mesh>}
+      {index === 3 && <mesh><octahedronGeometry args={[1.05, 0]} /><meshPhysicalMaterial color="#B58A55" metalness={.48} roughness={.32} /></mesh>}
+      {index === 4 && <mesh><icosahedronGeometry args={[1.05, 1]} /><meshPhysicalMaterial color="#793D45" metalness={.52} roughness={.3} wireframe /></mesh>}
+      {index === 5 && <mesh><torusGeometry args={[.72, .16, 10, 36]} /><meshPhysicalMaterial color="#B58A55" metalness={.52} roughness={.3} /></mesh>}
+      <mesh scale={1.16}>
+        <icosahedronGeometry args={[1, 1]} />
+        <meshBasicMaterial
+          ref={material => { if (group.current && material) group.current.userData.material = material; }}
+          color="#D9C4A2"
+          wireframe
+          transparent
+          opacity={selected ? .96 : .34}
+        />
+      </mesh>
+      <mesh rotation={[Math.PI / 2.6, .35, 0]} scale={1.48}>
+        <torusGeometry args={[.82, .018, 5, 42]} />
+        <meshBasicMaterial color="#D9C4A2" transparent opacity={selected ? .68 : .22} />
+      </mesh>
+    </group>
+  );
+}
+
 function ProjectConstellation({ selectedIndex, reducedMotion }) {
-  const nodes = useRef([]);
   const focusRing = useRef();
   const focusCore = useRef();
-  useFrame((_, delta) => {
-    nodes.current.forEach((node, index) => {
-      if (!node) return;
-      const selected = index === selectedIndex;
-      const target = selected ? .22 : .105;
-      const next = THREE.MathUtils.damp(node.scale.x, target, 5, delta);
-      node.scale.setScalar(next);
-      if (!reducedMotion) node.rotation.y += delta * (selected ? .22 : .07);
-      node.material.opacity = THREE.MathUtils.damp(node.material.opacity, selected ? .9 : .28, 5, delta);
-    });
+  const linkGeometry = useMemo(() => {
+    const points = PROJECT_POSITIONS.map(([x, y, z]) => new THREE.Vector3(x, y, z));
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, false, "catmullrom", .3), 100, .009, 5, false);
+  }, []);
+  useEffect(() => () => linkGeometry.dispose(), [linkGeometry]);
+  useFrame(() => {
     const selectedPosition = PROJECT_POSITIONS[THREE.MathUtils.clamp(selectedIndex, 0, PROJECT_POSITIONS.length - 1)];
     if (focusRing.current) {
       focusRing.current.position.set(selectedPosition[0], selectedPosition[1], selectedPosition[2] + .015);
       const pulse = reducedMotion ? 1 : 1 + Math.sin(performance.now() * .0018) * .045;
       focusRing.current.scale.setScalar(pulse);
     }
-    if (focusCore.current) {
-      focusCore.current.position.set(selectedPosition[0], selectedPosition[1], selectedPosition[2] + .02);
-    }
+    if (focusCore.current) focusCore.current.position.set(selectedPosition[0], selectedPosition[1], selectedPosition[2] + .02);
   });
   return (
     <group>
+      <mesh geometry={linkGeometry}>
+        <meshBasicMaterial color="#D9C4A2" transparent opacity={.22} />
+      </mesh>
       {PROJECT_POSITIONS.map((position, index) => (
-        <mesh key={index} ref={node => { nodes.current[index] = node; }} position={position}>
-          <icosahedronGeometry args={[1, 1]} />
-          <meshBasicMaterial
-            color={index === selectedIndex ? "#D9C4A2" : "#793D45"}
-            wireframe
-            transparent
-            opacity={index === selectedIndex ? .9 : .28}
-          />
-        </mesh>
+        <ProjectNode key={index} position={position} index={index} selectedIndex={selectedIndex} reducedMotion={reducedMotion} />
       ))}
       <mesh ref={focusRing}>
-        <torusGeometry args={[.34, .012, 6, 48]} />
-        <meshBasicMaterial color="#D9C4A2" transparent opacity={.7} />
+        <torusGeometry args={[.48, .018, 6, 56]} />
+        <meshBasicMaterial color="#D9C4A2" transparent opacity={.78} />
       </mesh>
       <mesh ref={focusCore}>
-        <sphereGeometry args={[.035, 12, 12]} />
+        <sphereGeometry args={[.045, 12, 12]} />
         <meshBasicMaterial color="#F0E7DC" />
       </mesh>
     </group>
