@@ -1953,3 +1953,7 @@ html { scroll-behavior: smooth; }
   .flow-link-pulse::after { animation:none; }
   .flow-link > button { transition:none; }
 }
+
+
+/* THE CURRENT — persistent 3D environment */
+@import url('./three/JourneyCanvas.css');
