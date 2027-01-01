@@ -2090,3 +2090,40 @@ html { scroll-behavior: smooth; }
 @media(prefers-reduced-motion:reduce) {
   .spatial-progress span { transition:none; }
 }
+
+
+/* Milestone 19 — responsive spatial composition */
+@media (min-width:761px) and (max-width:1100px) {
+  .journey-canvas {
+    opacity:.36;
+  }
+  .journey-canvas canvas {
+    filter:saturate(.82);
+  }
+  .journey-panel .section-shell {
+    width:min(100% - 64px,980px);
+  }
+  .project-grid-single .project-card {
+    grid-template-columns:minmax(210px,.68fr) minmax(0,1.32fr);
+  }
+  .site-header {
+    width:calc(100% - 40px);
+  }
+  .desktop-nav {
+    gap:12px;
+    font-size:10px;
+  }
+  .desktop-nav button {
+    padding:8px;
+  }
+}
+@media (max-width:900px) {
+  .journey-canvas { opacity:.34; }
+  .journey-canvas canvas { filter:saturate(.78); }
+}
+@media (max-width:760px) {
+  .journey-canvas { opacity:.28; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .journey-canvas canvas { filter:none; }
+}
