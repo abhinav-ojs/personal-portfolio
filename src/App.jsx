@@ -161,6 +161,7 @@ function Reveal({ children, delay = 0, className = "", id, ...props }) {
     <motion.div
       className={className}
       id={id}
+      {...props}
       initial={reduce ? false : { opacity: 0, y: 28, filter: "blur(7px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.16 }}
