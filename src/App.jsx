@@ -172,7 +172,7 @@ function Reveal({ children, delay = 0, className = "", id, ...props }) {
   );
 }
 
-function Doorway({ label, destination, onClick }) { return <div className="room-doorway"><div className="doorway-caption"><span>THE NEXT SPACE</span><small>{destination}</small></div><button type="button" className="doorway-portal" onClick={onClick} aria-label={label}><span className="doorway-frame"><i className="doorway-panel-left" /><i className="doorway-panel-right" /><span className="doorway-depth" /><span className="doorway-glow" /><span className="doorway-enter"><b>{label}</b><ArrowUpRight size={18} /></span></span></button><p>Move closer to continue</p></div>}
+function FlowLink({ label, onClick, step }) { return <div className="flow-link"><span className="flow-link-pulse" /><span className="flow-link-copy"><small>FOLLOW THE CURRENT · {step}</small><b>{label}</b></span><button type="button" onClick={onClick} aria-label={label}><ArrowDown size={19} /></button></div>; }
 
 function OrbitalMark() {
   return (
@@ -223,13 +223,10 @@ export default function App() {
   const [activeStage, setActiveStage] = useState("intro");
   const [expandedCapability, setExpandedCapability] = useState(null);
   const [activeProject, setActiveProject] = useState("01");
-  const [transitioning, setTransitioning] = useState(false);
-  const [pendingStage, setPendingStage] = useState(null);
+
   const stageOrder = ["intro", "about", "capabilities", "work", "connect"];
   const stageLabels = { intro: "Introduction", about: "About", capabilities: "Capabilities", work: "Selected work", connect: "Experience & contact" };
-  const goToStage = id => { if (id === activeStage || transitioning) return; setMenuOpen(false); setPendingStage(id); setTransitioning(true); };
-  useEffect(() => { if (!transitioning || !pendingStage) return; const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; const timer = window.setTimeout(() => { setActiveStage(pendingStage); setPendingStage(null); setTransitioning(false); window.scrollTo({ top: 0, behavior: "auto" }); }, reduced ? 0 : 1050); return () => window.clearTimeout(timer); }, [transitioning, pendingStage]);
-  useEffect(() => { const panel = document.querySelector(".journey-panel.is-active"); if (panel) panel.scrollTop = 0; }, [activeStage]);
+  const goToStage = id => { setMenuOpen(false); setActiveStage(id); document.getElementById(`stage-${id}`)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
   const closeMenu = () => setMenuOpen(false);
   useEffect(() => {
     if (!menuOpen) return;
@@ -263,7 +260,7 @@ export default function App() {
       <div className="spatial-progress" aria-hidden="true"><span style={{ transform: `scaleY(${(stageOrder.indexOf(activeStage) + 1) / stageOrder.length})` }} /></div>
       <div className="journey-stage-status" aria-live="polite"><span>{stageLabels[activeStage]}</span><span>{String(stageOrder.indexOf(activeStage)+1).padStart(2,"0")} / 05</span></div>
 
-      <div className={`journey-panel journey-intro ${activeStage === "intro" ? "is-active" : ""}`} aria-hidden={activeStage !== "intro"}>
+      <div className="journey-panel journey-intro" id="stage-intro">
       <section className="hero section-shell" id="home">
         <div className="hero-copy">
           <Reveal>
@@ -278,10 +275,10 @@ export default function App() {
         </div>
         <Reveal delay={0.18} className="hero-art-wrap" onPointerMove={event => { if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) { const rect = event.currentTarget.getBoundingClientRect(); const x = (event.clientX - rect.left) / rect.width - .5; const y = (event.clientY - rect.top) / rect.height - .5; event.currentTarget.style.setProperty("--pointer-x", String(x)); event.currentTarget.style.setProperty("--pointer-y", String(y)); } }} onPointerLeave={event => { event.currentTarget.style.setProperty("--pointer-x", "0"); event.currentTarget.style.setProperty("--pointer-y", "0"); }}><div className="hero-portrait-scene"><div className="portrait-orbit portrait-orbit-one" /><div className="portrait-orbit portrait-orbit-two" /><div className="portrait-glow" /><div className="portrait-image-shell"><div className="portrait-fallback" aria-hidden="true"><span>A.</span><small>PORTRAIT UNAVAILABLE</small></div><img className="hero-portrait" src={`${import.meta.env.BASE_URL}assets/portrait.webp`} alt="Portrait of Abhinav Anand Singh" fetchPriority="high" onError={event => event.currentTarget.closest(".portrait-image-shell")?.classList.add("portrait-missing")} /></div></div></Reveal>
       </section>
-      <Doorway label="Enter my story" destination="01 / THE PERSON" onClick={() => goToStage("about")} />
+      <FlowLink step="01" label="Discover the person behind the work" onClick={() => goToStage("about")} />
       </div>
 
-      <div className={`journey-panel journey-about ${activeStage === "about" ? "is-active" : ""}`} aria-hidden={activeStage !== "about"}>
+      <div className="journey-panel journey-about" id="stage-about">
       <section className="professional-snapshot section-shell" aria-label="Professional snapshot">
         <div className="snapshot-heading"><p>A cross-disciplinary foundation, applied to practical technology work.</p></div>
         <div className="snapshot-items">
@@ -322,10 +319,10 @@ export default function App() {
           </div>
         </Reveal>
       </section>
-      <Doorway label="Discover what I can do" destination="02 / CAPABILITIES" onClick={() => goToStage("capabilities")} />
+      <FlowLink step="02" label="Explore how I approach problems" onClick={() => goToStage("capabilities")} />
       </div>
 
-      <div className={`journey-panel journey-capabilities ${activeStage === "capabilities" ? "is-active" : ""}`} aria-hidden={activeStage !== "capabilities"}>
+      <div className="journey-panel journey-capabilities" id="stage-capabilities">
       <section className="capability-section section-shell" id="capabilities">
         <Reveal><div className="section-heading-row"><div><div className="section-eyebrow">WHAT I BRING</div><h2>Four connected<br /><span>capabilities.</span></h2></div><p className="section-aside">Not a collection of buzzwords.<br />A practical way to approach work.</p></div></Reveal>
         <div className="capability-grid">
@@ -343,10 +340,10 @@ export default function App() {
           })}
         </div>
       </section>
-      <Doorway label="Step into my work" destination="03 / SELECTED WORK" onClick={() => goToStage("work")} />
+      <FlowLink step="03" label="See ideas become working systems" onClick={() => goToStage("work")} />
       </div>
 
-      <div className={`journey-panel journey-work ${activeStage === "work" ? "is-active" : ""}`} aria-hidden={activeStage !== "work"}>
+      <div className="journey-panel journey-work" id="stage-work">
       <section className="work-section section-shell" id="work">
         <Reveal><div className="section-heading-row work-heading"><div><div className="section-eyebrow">SELECTED WORK &amp; EXPERIENCE</div><h2>Proof lives in<br /><span>the process.</span></h2></div><p className="section-aside">A selection of projects, prototypes<br />and professional work.</p></div></Reveal>
         <p className="work-intro">Explore featured builds alongside professional work, research and experiments. Each entry is labelled by its actual status and scope.</p>
@@ -420,10 +417,10 @@ export default function App() {
           {["Frame the problem","Explore with AI","Make decisions","Build & review","Refine the result"].map((step,i) => <div className="workflow-step" key={step}><b>{step}</b>{i < 4 && <ArrowRight size={15} />}</div>)}
         </div>
       </section>
-      <Doorway label="See how I work" destination="04 / EXPERIENCE" onClick={() => goToStage("connect")} />
+      <FlowLink step="04" label="Follow the path behind the work" onClick={() => goToStage("connect")} />
       </div>
 
-      <div className={`journey-panel journey-connect ${activeStage === "connect" ? "is-active" : ""}`} aria-hidden={activeStage !== "connect"}>
+      <div className="journey-panel journey-connect" id="stage-connect">
       <section className="experience-section section-shell" id="experience">
         <Reveal><div className="section-heading-row"><div><div className="section-eyebrow">EXPERIENCE &amp; FOUNDATIONS</div><h2>A path shaped<br /><span>by curiosity.</span></h2></div><div className="experience-heading-actions"><p className="section-aside">A cross-disciplinary foundation,<br />still evolving through practice.</p><a className="resume-download" href={`${import.meta.env.BASE_URL}assets/Abhinav-Anand-Singh-Resume.pdf`} download="Abhinav-Anand-Singh-Resume.pdf">Download resume <ArrowUpRight size={16} weight="bold" /></a></div></div></Reveal>
         <div className="experience-layout">
@@ -459,13 +456,11 @@ export default function App() {
             <span className="contact-note">Connect for professional opportunities, applied AI discussions and project collaborations.</span></div></div></Reveal>
         <div className="footer-bottom"><button type="button" className="footer-wordmark" onClick={() => goToStage("intro")}>ABHINAV<span>.</span></button><span>BUILT WITH CURIOSITY · REFINED WITH INTENTION</span><button type="button" onClick={() => goToStage("intro")}>BACK TO INTRO ↑</button><span>© {new Date().getFullYear()} ABHINAV ANAND SINGH</span></div>
       </footer>
-      <div className="room-exit"><span>YOU HAVE REACHED THE FINAL ROOM</span><button type="button" onClick={() => goToStage("intro")}>Return to entrance <ArrowUpRight size={15} /></button></div>
       </div>
-      <div className={`door-transition ${transitioning ? "is-opening" : ""}`} aria-hidden="true"><div className="transition-door"><i /><i /><span>A.</span></div><div className="transition-light" /></div>
       <div className="journey-controls" aria-label="Journey controls">
         <button type="button" className="journey-back" disabled={activeStage === "intro"} onClick={() => goToStage(stageOrder[Math.max(0, stageOrder.indexOf(activeStage)-1)])}><ArrowRight size={16} /> Back</button>
         <div className="journey-dots">{stageOrder.map(id => <button type="button" key={id} className={activeStage === id ? "is-active" : ""} onClick={() => goToStage(id)} aria-label={`Go to ${stageLabels[id]}`} aria-current={activeStage === id ? "step" : undefined}><span /></button>)}</div>
-        <button type="button" className="journey-next" disabled={activeStage === "connect"} onClick={() => goToStage(stageOrder[Math.min(stageOrder.length-1, stageOrder.indexOf(activeStage)+1)])}>Next room <ArrowRight size={16} /></button>
+        <button type="button" className="journey-next" disabled={activeStage === "connect"} onClick={() => goToStage(stageOrder[Math.min(stageOrder.length-1, stageOrder.indexOf(activeStage)+1)])}>Keep exploring <ArrowRight size={16} /></button>
       </div>
       </main>
     </>
