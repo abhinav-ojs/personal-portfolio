@@ -77,9 +77,10 @@ const PROJECT_POSITIONS = [
   [.95, -.48, -16.85], [1.45, .42, -17.15], [1.9, -.28, -17.45]
 ];
 
-function ProjectNode({ position, index, selectedIndex, reducedMotion, nodes }) {
+function ProjectNode({ position, index, selectedIndex, reducedMotion }) {
   const group = useRef();
   const wireMaterial = useRef();
+  const selected = index === selectedIndex;
   useFrame((_, delta) => {
     if (!group.current) return;
     const active = index === selectedIndex;
@@ -125,19 +126,21 @@ function ProjectNode({ position, index, selectedIndex, reducedMotion, nodes }) {
 function ProjectConstellation({ selectedIndex, reducedMotion }) {
   const focusRing = useRef();
   const focusCore = useRef();
+  const ringTarget = useRef(new THREE.Vector3(...PROJECT_POSITIONS[0]));
   const linkGeometry = useMemo(() => {
     const points = PROJECT_POSITIONS.map(([x, y, z]) => new THREE.Vector3(x, y, z));
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, false, "catmullrom", .3), 100, .009, 5, false);
   }, []);
   useEffect(() => () => linkGeometry.dispose(), [linkGeometry]);
-  useFrame(() => {
+  useFrame((_, delta) => {
     const selectedPosition = PROJECT_POSITIONS[THREE.MathUtils.clamp(selectedIndex, 0, PROJECT_POSITIONS.length - 1)];
+    ringTarget.current.set(selectedPosition[0], selectedPosition[1], selectedPosition[2] + .015);
     if (focusRing.current) {
-      focusRing.current.position.set(selectedPosition[0], selectedPosition[1], selectedPosition[2] + .015);
+      focusRing.current.position.lerp(ringTarget.current, Math.min(1, delta * (reducedMotion ? 18 : 4.5)));
       const pulse = reducedMotion ? 1 : 1 + Math.sin(performance.now() * .0018) * .045;
       focusRing.current.scale.setScalar(pulse);
     }
-    if (focusCore.current) focusCore.current.position.set(selectedPosition[0], selectedPosition[1], selectedPosition[2] + .02);
+    if (focusCore.current) focusCore.current.position.lerp(ringTarget.current, Math.min(1, delta * (reducedMotion ? 18 : 4.5)));
   });
   return (
     <group>
