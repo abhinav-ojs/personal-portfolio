@@ -263,7 +263,7 @@ export default function App() {
           {menuOpen ? <X size={23} /> : <List size={23} />}
         </button>
       </header>
-      <main id="main-content" tabIndex="-1">
+      <main id="main-content" tabIndex="-1" data-active-stage={activeStage}>
       <JourneyCanvas stageIndex={stageOrder.indexOf(activeStage)} />
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
