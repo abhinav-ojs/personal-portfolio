@@ -172,6 +172,8 @@ function Reveal({ children, delay = 0, className = "", id, ...props }) {
   );
 }
 
+function Doorway({ label, destination, onClick }) { return <div className="room-doorway"><div className="doorway-caption"><span>THE NEXT SPACE</span><small>{destination}</small></div><button type="button" className="doorway-portal" onClick={onClick} aria-label={label}><span className="doorway-frame"><i className="doorway-panel-left" /><i className="doorway-panel-right" /><span className="doorway-depth" /><span className="doorway-glow" /><span className="doorway-enter"><b>{label}</b><ArrowUpRight size={18} /></span></span></button><p>Move closer to continue</p></div>}
+
 function OrbitalMark() {
   return (
     <div className="orbital-stage" aria-label="Abstract orbital sculpture representing connected systems">
@@ -221,9 +223,12 @@ export default function App() {
   const [activeStage, setActiveStage] = useState("intro");
   const [expandedCapability, setExpandedCapability] = useState(null);
   const [activeProject, setActiveProject] = useState("01");
+  const [transitioning, setTransitioning] = useState(false);
+  const [pendingStage, setPendingStage] = useState(null);
   const stageOrder = ["intro", "about", "capabilities", "work", "connect"];
   const stageLabels = { intro: "Introduction", about: "About", capabilities: "Capabilities", work: "Selected work", connect: "Experience & contact" };
-  const goToStage = id => { setActiveStage(id); setMenuOpen(false); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  const goToStage = id => { if (id === activeStage || transitioning) return; setMenuOpen(false); setPendingStage(id); setTransitioning(true); };
+  useEffect(() => { if (!transitioning || !pendingStage) return; const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; const timer = window.setTimeout(() => { setActiveStage(pendingStage); setPendingStage(null); setTransitioning(false); window.scrollTo({ top: 0, behavior: "auto" }); }, reduced ? 0 : 1050); return () => window.clearTimeout(timer); }, [transitioning, pendingStage]);
   useEffect(() => { const panel = document.querySelector(".journey-panel.is-active"); if (panel) panel.scrollTop = 0; }, [activeStage]);
   const closeMenu = () => setMenuOpen(false);
   useEffect(() => {
@@ -274,15 +279,7 @@ export default function App() {
         <Reveal delay={0.18} className="hero-art-wrap" onPointerMove={event => { if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) { const rect = event.currentTarget.getBoundingClientRect(); const x = (event.clientX - rect.left) / rect.width - .5; const y = (event.clientY - rect.top) / rect.height - .5; event.currentTarget.style.setProperty("--pointer-x", String(x)); event.currentTarget.style.setProperty("--pointer-y", String(y)); } }} onPointerLeave={event => { event.currentTarget.style.setProperty("--pointer-x", "0"); event.currentTarget.style.setProperty("--pointer-y", "0"); }}><div className="hero-portrait-scene"><div className="portrait-orbit portrait-orbit-one" /><div className="portrait-orbit portrait-orbit-two" /><div className="portrait-glow" /><div className="portrait-image-shell"><div className="portrait-fallback" aria-hidden="true"><span>A.</span><small>PORTRAIT UNAVAILABLE</small></div><img className="hero-portrait" src={`${import.meta.env.BASE_URL}assets/portrait.webp`} alt="Portrait of Abhinav Anand Singh" fetchPriority="high" onError={event => event.currentTarget.closest(".portrait-image-shell")?.classList.add("portrait-missing")} /></div></div></Reveal>
         <div className="scroll-cue"><button type="button" onClick={() => goToStage("about")}>Continue the journey <ArrowDown size={14} /></button></div>
       </section>
-      <div className="journey-portals section-shell" aria-label="Choose where to explore">
-        <div className="portal-intro"><span>ENTER THE SPACE</span><p>Choose a direction. Each one opens a different part of my work.</p></div>
-        <div className="portal-grid">
-          <button type="button" className="portal-card portal-about" onClick={() => goToStage("about")}><span className="portal-orbit"><Sparkle size={20} /></span><b>My story</b><small>Background & direction</small><ArrowUpRight size={17} /></button>
-          <button type="button" className="portal-card portal-capabilities" onClick={() => goToStage("capabilities")}><span className="portal-orbit"><Brain size={20} /></span><b>Capabilities</b><small>How I solve problems</small><ArrowUpRight size={17} /></button>
-          <button type="button" className="portal-card portal-work" onClick={() => goToStage("work")}><span className="portal-orbit"><Code size={20} /></span><b>Selected work</b><small>Projects & evidence</small><ArrowUpRight size={17} /></button>
-          <button type="button" className="portal-card portal-connect" onClick={() => goToStage("connect")}><span className="portal-orbit"><ArrowUpRight size={20} /></span><b>Connect</b><small>Experience & contact</small><ArrowUpRight size={17} /></button>
-        </div>
-      </div>
+      <Doorway label="Enter my story" destination="01 / THE PERSON" onClick={() => goToStage("about")} />
       </div>
 
       <div className={`journey-panel journey-about ${activeStage === "about" ? "is-active" : ""}`} aria-hidden={activeStage !== "about"}>
@@ -326,6 +323,7 @@ export default function App() {
           </div>
         </Reveal>
       </section>
+      <Doorway label="Discover what I can do" destination="02 / CAPABILITIES" onClick={() => goToStage("capabilities")} />
       </div>
 
       <div className={`journey-panel journey-capabilities ${activeStage === "capabilities" ? "is-active" : ""}`} aria-hidden={activeStage !== "capabilities"}>
@@ -346,6 +344,7 @@ export default function App() {
           })}
         </div>
       </section>
+      <Doorway label="Step into my work" destination="03 / SELECTED WORK" onClick={() => goToStage("work")} />
       </div>
 
       <div className={`journey-panel journey-work ${activeStage === "work" ? "is-active" : ""}`} aria-hidden={activeStage !== "work"}>
@@ -422,6 +421,7 @@ export default function App() {
           {["Frame the problem","Explore with AI","Make decisions","Build & review","Refine the result"].map((step,i) => <div className="workflow-step" key={step}><b>{step}</b>{i < 4 && <ArrowRight size={15} />}</div>)}
         </div>
       </section>
+      <Doorway label="See how I work" destination="04 / EXPERIENCE" onClick={() => goToStage("connect")} />
       </div>
 
       <div className={`journey-panel journey-connect ${activeStage === "connect" ? "is-active" : ""}`} aria-hidden={activeStage !== "connect"}>
@@ -460,11 +460,13 @@ export default function App() {
             <span className="contact-note">Connect for professional opportunities, applied AI discussions and project collaborations.</span></div></div></Reveal>
         <div className="footer-bottom"><button type="button" className="footer-wordmark" onClick={() => goToStage("intro")}>ABHINAV<span>.</span></button><span>BUILT WITH CURIOSITY · REFINED WITH INTENTION</span><button type="button" onClick={() => goToStage("intro")}>BACK TO INTRO ↑</button><span>© {new Date().getFullYear()} ABHINAV ANAND SINGH</span></div>
       </footer>
+      <div className="room-exit"><span>YOU HAVE REACHED THE FINAL ROOM</span><button type="button" onClick={() => goToStage("intro")}>Return to entrance <ArrowUpRight size={15} /></button></div>
       </div>
+      <div className={`door-transition ${transitioning ? "is-opening" : ""}`} aria-hidden="true"><div className="transition-door"><i /><i /><span>A.</span></div><div className="transition-light" /></div>
       <div className="journey-controls" aria-label="Journey controls">
         <button type="button" className="journey-back" disabled={activeStage === "intro"} onClick={() => goToStage(stageOrder[Math.max(0, stageOrder.indexOf(activeStage)-1)])}><ArrowRight size={16} /> Back</button>
         <div className="journey-dots">{stageOrder.map(id => <button type="button" key={id} className={activeStage === id ? "is-active" : ""} onClick={() => goToStage(id)} aria-label={`Go to ${stageLabels[id]}`} aria-current={activeStage === id ? "step" : undefined}><span /></button>)}</div>
-        <button type="button" className="journey-next" disabled={activeStage === "connect"} onClick={() => goToStage(stageOrder[Math.min(stageOrder.length-1, stageOrder.indexOf(activeStage)+1)])}>Continue <ArrowRight size={16} /></button>
+        <button type="button" className="journey-next" disabled={activeStage === "connect"} onClick={() => goToStage(stageOrder[Math.min(stageOrder.length-1, stageOrder.indexOf(activeStage)+1)])}>Next room <ArrowRight size={16} /></button>
       </div>
       </main>
     </>
