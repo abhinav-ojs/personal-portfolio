@@ -21,6 +21,12 @@ The React Three Fiber environment is a continuous spatial journey, not a looping
 - Camera framing is deliberately partial (more restrained on mobile) so it does not become a hard cut or displace the semantic project case study.
 - Markers remain decorative; project selection and all case-study information stay in semantic HTML controls and do not depend on 3D pointer interaction or hover.
 
+## Journey continuity and project approach
+- The camera's smoothing buffers are initialized from the route's actual first-frame position and look-ahead target, avoiding an initial interpolation from the world origin.
+- Project selection blends both camera position and look target toward the selected marker, creating a controlled approach rather than only rotating the view toward it.
+- The project camera target is held in a reusable Three.js vector; the frame loop does not allocate a new vector on every rendered frame.
+- Scroll remains the single reversible progress source. The project approach is weighted by Work-chapter focus and fades out as the camera continues along the route.
+
 ## Resilience and motion
 - Respects `prefers-reduced-motion` by removing ambient object rotation and shortening camera easing.
 - Pauses the renderer while the document is hidden.
