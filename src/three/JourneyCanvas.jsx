@@ -24,16 +24,28 @@ const CHAPTERS = [
 function ChapterForm({ chapter, index, progress, reducedMotion }) {
   const group = useRef();
   const wire = useRef();
+  const halo = useRef();
+  const focusScale = useRef(.32);
   useFrame((_, delta) => {
     if (!group.current) return;
-    const focus = Math.max(0, 1 - Math.abs(progress * 5 - index) / 1.15);
-    const scale = .38 + focus * .18;
-    group.current.scale.lerp(new THREE.Vector3(scale, scale, scale), Math.min(1, delta * 2.2));
-    if (!reducedMotion) group.current.rotation.y += delta * .025;
-    if (wire.current) wire.current.material.opacity = .07 + focus * .09;
+    // Five chapter anchors map to the five actual document sections (0, .25, .5, .75, 1).
+    const focus = THREE.MathUtils.clamp(1 - Math.abs(progress * 4 - index) / 1.08, 0, 1);
+    const targetScale = .32 + focus * .42;
+    focusScale.current = THREE.MathUtils.damp(focusScale.current, targetScale, 3.2, delta);
+    group.current.scale.setScalar(focusScale.current);
+    if (!reducedMotion) {
+      group.current.rotation.y += delta * (.018 + focus * .045);
+      group.current.rotation.x = Math.sin(performance.now() * .00022 + index) * .035;
+    }
+    if (wire.current) wire.current.material.opacity = .08 + focus * .2;
+    if (halo.current) halo.current.material.opacity = .025 + focus * .11;
   });
   return (
     <group ref={group} position={[chapter.x, chapter.y, chapter.z]}>
+      <mesh ref={halo} scale={1.72}>
+        <sphereGeometry args={[1, 24, 16]} />
+        <meshBasicMaterial color={chapter.color} transparent opacity={.04} depthWrite={false} />
+      </mesh>
       {chapter.shape === "source" && <mesh><dodecahedronGeometry args={[1, 0]} /><meshPhysicalMaterial color={chapter.color} metalness={.45} roughness={.34} clearcoat={.55} /></mesh>}
       {chapter.shape === "mind" && <mesh><torusKnotGeometry args={[.72, .12, 100, 8, 2, 5]} /><meshPhysicalMaterial color={chapter.color} metalness={.55} roughness={.32} clearcoat={.6} /></mesh>}
       {chapter.shape === "toolkit" && <mesh><octahedronGeometry args={[.9, 0]} /><meshPhysicalMaterial color={chapter.color} metalness={.48} roughness={.35} /></mesh>}
@@ -42,6 +54,18 @@ function ChapterForm({ chapter, index, progress, reducedMotion }) {
       <mesh ref={wire} scale={1.12}>
         <icosahedronGeometry args={[.92, 0]} />
         <meshBasicMaterial color="#D9C4A2" wireframe transparent opacity={.1} />
+      </mesh>
+      <mesh rotation={[Math.PI / 2.8, .2, 0]} scale={1.42}>
+        <torusGeometry args={[.78, .012, 6, 72]} />
+        <meshBasicMaterial color="#D9C4A2" transparent opacity={.24} />
+      </mesh>
+      <mesh position={[1.12, .22, .12]}>
+        <sphereGeometry args={[.045, 12, 12]} />
+        <meshBasicMaterial color="#E8D7BC" />
+      </mesh>
+      <mesh position={[-.92, -.48, .18]}>
+        <sphereGeometry args={[.028, 10, 10]} />
+        <meshBasicMaterial color="#B58A55" />
       </mesh>
     </group>
   );
