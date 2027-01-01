@@ -444,6 +444,7 @@ export default function App() {
         <div className="journey-dots">{stageOrder.map(id => <button type="button" key={id} className={activeStage === id ? "is-active" : ""} onClick={() => goToStage(id)} aria-label={`Go to ${stageLabels[id]}`} aria-current={activeStage === id ? "step" : undefined}><span /></button>)}</div>
         <button type="button" className="journey-next" disabled={activeStage === "connect"} onClick={() => goToStage(stageOrder[Math.min(stageOrder.length-1, stageOrder.indexOf(activeStage)+1)])}>Continue <ArrowRight size={16} /></button>
       </div>
+      </main>
     </>
   );
 }
