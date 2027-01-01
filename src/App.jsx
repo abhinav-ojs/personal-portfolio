@@ -334,9 +334,14 @@ export default function App() {
         <div className="capability-grid">
           {capabilities.map((item, index) => {
             const Icon = item.icon;
-            return <Reveal key={item.index} delay={index * 0.08} className={`capability capability-${index + 1}`}>
-              <div className="capability-top"><Icon size={25} weight="light" /></div>
-              <h3>{item.title}</h3><p>{item.text}</p><span className="capability-line" />
+            const expanded = expandedCapability === item.index;
+            return <Reveal key={item.index} delay={index * 0.08} className={`capability capability-${index + 1} ${expanded ? "is-expanded" : ""}`}>
+              <button type="button" className="capability-trigger" aria-expanded={expanded} onClick={() => setExpandedCapability(expanded ? null : item.index)}>
+                <div className="capability-top"><Icon size={25} weight="light" /><span>{expanded ? "CLOSE" : "EXPLORE"} <ArrowUpRight size={13} /></span></div>
+                <h3>{item.title}</h3><p>{item.text}</p>
+                {expanded && <div className="capability-detail">{item.detail}</div>}
+                <span className="capability-line" />
+              </button>
             </Reveal>;
           })}
         </div>
