@@ -132,6 +132,7 @@ function Scene({ progress, reducedMotion, isMobile, selectedProject }) {
   const desiredPosition = useRef(new THREE.Vector3());
   const desiredLook = useRef(new THREE.Vector3());
   const projectTarget = useRef(new THREE.Vector3());
+  const projectCameraPosition = useRef(new THREE.Vector3());
   const focusProgress = useRef(progress);
   const cameraReady = useRef(false);
 
@@ -161,14 +162,14 @@ function Scene({ progress, reducedMotion, isMobile, selectedProject }) {
     const project = PROJECT_POSITIONS[THREE.MathUtils.clamp(selectedProject, 0, PROJECT_POSITIONS.length - 1)];
     projectTarget.current.set(project[0], project[1], project[2]);
     const projectCameraOffset = isMobile ? 3.9 : 4.8;
-    const projectCameraPosition = new THREE.Vector3(
+    projectCameraPosition.current.set(
       project[0] * (isMobile ? .72 : .82),
       project[1] * (isMobile ? .55 : .68),
       project[2] + projectCameraOffset
     );
     const framing = isMobile ? .58 : .76;
     desiredLook.current.lerp(projectTarget.current, workFocus * framing);
-    desiredPosition.current.lerp(projectCameraPosition, workFocus * (isMobile ? .34 : .42));
+    desiredPosition.current.lerp(projectCameraPosition.current, workFocus * (isMobile ? .34 : .42));
 
     const easing = Math.min(1, delta * (reducedMotion ? 18 : 3.2));
     cameraPosition.current.lerp(desiredPosition.current, easing);
