@@ -1957,3 +1957,50 @@ html { scroll-behavior: smooth; }
 
 /* THE CURRENT — continuous scroll-driven 3D journey */
 .journey-canvas{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#191315;opacity:.48}.journey-canvas canvas{display:block;width:100%;height:100%;pointer-events:none}@media(max-width:767px){.journey-canvas{opacity:.34}.journey-canvas canvas{filter:saturate(.78)}}@media(prefers-reduced-motion:reduce){.journey-canvas{opacity:.25}}
+
+
+/* Chapter-aware spatial composition: the active HTML chapter and 3D camera share one focus state. */
+#main-content[data-active-stage] .journey-panel {
+  --chapter-glow: rgba(121,61,69,.035);
+  position:relative;
+}
+#main-content[data-active-stage] .journey-panel::after {
+  content:"";
+  display:block;
+  position:absolute;
+  z-index:-1;
+  inset:0 -8vw;
+  pointer-events:none;
+  opacity:0;
+  background:
+    radial-gradient(ellipse at 68% 38%,var(--chapter-glow),transparent 58%),
+    linear-gradient(90deg,transparent,rgba(217,196,162,.012) 52%,transparent);
+  transition:opacity .8s ease;
+}
+#main-content[data-active-stage="intro"] .journey-intro::after,
+#main-content[data-active-stage="about"] .journey-about::after,
+#main-content[data-active-stage="capabilities"] .journey-capabilities::after,
+#main-content[data-active-stage="work"] .journey-work::after,
+#main-content[data-active-stage="connect"] .journey-connect::after { opacity:1; }
+#main-content[data-active-stage="intro"] .journey-intro { --chapter-glow:rgba(121,61,69,.12); }
+#main-content[data-active-stage="about"] .journey-about { --chapter-glow:rgba(181,138,85,.09); }
+#main-content[data-active-stage="capabilities"] .journey-capabilities { --chapter-glow:rgba(84,44,54,.13); }
+#main-content[data-active-stage="work"] .journey-work { --chapter-glow:rgba(121,61,69,.14); }
+#main-content[data-active-stage="connect"] .journey-connect { --chapter-glow:rgba(181,138,85,.11); }
+#main-content[data-active-stage="work"] .project-card {
+  border-color:rgba(217,196,162,.3);
+  box-shadow:0 26px 90px rgba(0,0,0,.24),0 0 55px rgba(121,61,69,.08);
+}
+#main-content[data-active-stage="work"] .project-media {
+  box-shadow:inset 0 0 0 1px rgba(217,196,162,.12),inset 0 0 70px rgba(121,61,69,.1);
+}
+#main-content[data-active-stage="connect"] .principles-inner,
+#main-content[data-active-stage="connect"] .contact-layout {
+  text-shadow:0 1px 24px rgba(0,0,0,.22);
+}
+@media (max-width:760px) {
+  #main-content[data-active-stage] .journey-panel::after { inset:0 -18px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #main-content[data-active-stage] .journey-panel::after { transition:none; }
+}
