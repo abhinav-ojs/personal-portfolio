@@ -294,7 +294,7 @@ class SceneErrorBoundary extends Component {
 export default function JourneyCanvas({ selectedProject = 0 }) {
   const [progress, setProgress] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
-  const [isMobile, setIsMobile] = useState(() => window.matchMedia?.("(max-width: 767px)").matches ?? false);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia?.("(max-width: 900px)").matches ?? false);
   const [paused, setPaused] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -347,7 +347,7 @@ export default function JourneyCanvas({ selectedProject = 0 }) {
   }, []);
 
   useEffect(() => {
-    const media = window.matchMedia("(max-width: 767px)");
+    const media = window.matchMedia("(max-width: 900px)");
     const update = () => setIsMobile(media.matches);
     media.addEventListener?.("change", update);
     return () => media.removeEventListener?.("change", update);
@@ -360,9 +360,9 @@ export default function JourneyCanvas({ selectedProject = 0 }) {
   }, []);
 
   if (failed) return null;
-  return <div className="journey-canvas" aria-hidden="true" data-journey-progress={progress.toFixed(3)}>
+  return <div className="journey-canvas" aria-hidden="true" data-journey-progress={progress.toFixed(3)} data-viewport={isMobile ? "compact" : "wide"}>
     <SceneErrorBoundary onFailure={() => setFailed(true)}>
-      <Canvas dpr={[1, 1.25]} camera={{ position: [0, 0, 8.2], fov: isMobile ? 51 : 46, near: .1, far: 45 }} gl={{ alpha: false, antialias: true, powerPreference: "low-power" }} fallback={null} frameloop={paused ? "never" : "always"}>
+      <Canvas dpr={[1, 1.25]} camera={{ position: [0, 0, 8.2], fov: isMobile ? 54 : 46, near: .1, far: 45 }} gl={{ alpha: false, antialias: !isMobile, powerPreference: "low-power" }} fallback={null} frameloop={paused ? "never" : "always"}>
         <Suspense fallback={null}><Scene progress={progress} reducedMotion={reducedMotion} isMobile={isMobile} selectedProject={selectedProject} /></Suspense>
       </Canvas>
     </SceneErrorBoundary>
