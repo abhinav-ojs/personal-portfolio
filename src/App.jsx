@@ -155,7 +155,7 @@ const skillGroups = [
 ];
 
 
-function Reveal({ children, delay = 0, className = "", id }) {
+function Reveal({ children, delay = 0, className = "", id, ...props }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
