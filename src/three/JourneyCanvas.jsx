@@ -79,7 +79,7 @@ const PROJECT_POSITIONS = [
 
 function ProjectNode({ position, index, selectedIndex, reducedMotion, nodes }) {
   const group = useRef();
-  const selected = index === selectedIndex;
+  const wireMaterial = useRef();
   useFrame((_, delta) => {
     if (!group.current) return;
     const active = index === selectedIndex;
@@ -90,8 +90,7 @@ function ProjectNode({ position, index, selectedIndex, reducedMotion, nodes }) {
       group.current.rotation.y += delta * (active ? .2 : .055);
       group.current.rotation.x += delta * (active ? .07 : .018);
     }
-    const material = group.current.userData.material;
-    if (material) material.opacity = THREE.MathUtils.damp(material.opacity, active ? .96 : .34, 5, delta);
+    if (wireMaterial.current) wireMaterial.current.opacity = THREE.MathUtils.damp(wireMaterial.current.opacity, active ? .96 : .34, 5, delta);
   });
   return (
     <group ref={group} position={position}>
@@ -108,7 +107,7 @@ function ProjectNode({ position, index, selectedIndex, reducedMotion, nodes }) {
       <mesh scale={1.16}>
         <icosahedronGeometry args={[1, 1]} />
         <meshBasicMaterial
-          ref={material => { if (group.current && material) group.current.userData.material = material; }}
+          ref={wireMaterial}
           color="#D9C4A2"
           wireframe
           transparent
