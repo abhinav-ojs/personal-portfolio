@@ -2004,3 +2004,55 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion:reduce) {
   #main-content[data-active-stage] .journey-panel::after { transition:none; }
 }
+
+
+/* Milestone 16 — explicit, touch-friendly project stepping */
+.project-stepper {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin:-5px 2px 22px;
+}
+.project-stepper button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:9px 15px;
+  border:1px solid rgba(217,196,162,.28);
+  border-radius:999px;
+  color:var(--champagne);
+  background:rgba(43,32,35,.58);
+  font-size:12px;
+  cursor:pointer;
+  transition:background .25s ease,border-color .25s ease,transform .25s ease;
+}
+.project-stepper button:hover:not(:disabled) {
+  transform:translateY(-2px);
+  border-color:rgba(217,196,162,.62);
+  background:rgba(121,61,69,.34);
+}
+.project-stepper button:disabled {
+  opacity:.35;
+  cursor:not-allowed;
+}
+.project-stepper > span {
+  color:rgba(240,231,220,.52);
+  font:10px var(--mono);
+  letter-spacing:.12em;
+  text-align:center;
+}
+.project-constellation button:focus-visible,
+.project-stepper button:focus-visible {
+  outline:2px solid var(--champagne);
+  outline-offset:3px;
+}
+@media(max-width:760px) {
+  .project-stepper { gap:8px;margin-bottom:18px; }
+  .project-stepper button { min-height:40px;padding:8px 11px;font-size:11px; }
+  .project-stepper > span { font-size:9px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .project-stepper button { transition:none; }
+}
