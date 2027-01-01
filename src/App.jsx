@@ -221,7 +221,8 @@ export default function App() {
   const [activeStage, setActiveStage] = useState("intro");
   const stageOrder = ["intro", "about", "capabilities", "work", "connect"];
   const stageLabels = { intro: "Introduction", about: "About", capabilities: "Capabilities", work: "Selected work", connect: "Experience & contact" };
-  const goToStage = id => { setActiveStage(id); setMenuOpen(false); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };\n  useEffect(() => { const panel = document.querySelector(".journey-panel.is-active"); if (panel) panel.scrollTop = 0; }, [activeStage]);
+  const goToStage = id => { setActiveStage(id); setMenuOpen(false); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  useEffect(() => { const panel = document.querySelector(".journey-panel.is-active"); if (panel) panel.scrollTop = 0; }, [activeStage]);
   const closeMenu = () => setMenuOpen(false);
   useEffect(() => {
     if (!menuOpen) return;
