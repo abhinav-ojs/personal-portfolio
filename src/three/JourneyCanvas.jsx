@@ -133,25 +133,46 @@ function Scene({ progress, reducedMotion, isMobile, selectedProject }) {
   const desiredLook = useRef(new THREE.Vector3());
   const projectTarget = useRef(new THREE.Vector3());
   const focusProgress = useRef(progress);
+  const cameraReady = useRef(false);
 
   useFrame(({ camera }, delta) => {
-    // Smooth small input fluctuations without turning scroll into discrete chapter jumps.
+    // Seed the smoothing buffers from the real route position on the first frame.
+    // This prevents the camera travelling in from the origin on initial mount.
+    if (!cameraReady.current) {
+      route.getPointAt(progress, cameraPosition.current);
+      route.getPointAt(Math.min(1, progress + (isMobile ? .105 : .12)), lookPosition.current);
+      camera.position.copy(cameraPosition.current);
+      camera.lookAt(lookPosition.current);
+      focusProgress.current = progress;
+      cameraReady.current = true;
+    }
+
+    // Scroll remains the single source of truth. The camera eases along the same
+    // reversible route in both directions, including when a chapter is resized.
     focusProgress.current += (progress - focusProgress.current) * Math.min(1, delta * (reducedMotion ? 18 : 7));
     const p = THREE.MathUtils.clamp(focusProgress.current, 0, 1);
     route.getPointAt(p, desiredPosition.current);
     route.getPointAt(Math.min(1, p + (isMobile ? .105 : .12)), desiredLook.current);
 
-    // Within the Work chapter, the selected project becomes the camera's visual
-    // destination. Outside that chapter the camera returns smoothly to the main route.
+    // In the Work chapter, frame the selected project as a destination in the
+    // same environment. Blend both camera position and look target so the marker
+    // is genuinely approached rather than merely changing the direction of view.
     const workFocus = THREE.MathUtils.smoothstep(1 - Math.abs(p - .75) / (isMobile ? .2 : .17), 0, 1);
     const project = PROJECT_POSITIONS[THREE.MathUtils.clamp(selectedProject, 0, PROJECT_POSITIONS.length - 1)];
     projectTarget.current.set(project[0], project[1], project[2]);
-    const framing = isMobile ? .48 : .72;
+    const projectCameraOffset = isMobile ? 3.9 : 4.8;
+    const projectCameraPosition = new THREE.Vector3(
+      project[0] * (isMobile ? .72 : .82),
+      project[1] * (isMobile ? .55 : .68),
+      project[2] + projectCameraOffset
+    );
+    const framing = isMobile ? .58 : .76;
     desiredLook.current.lerp(projectTarget.current, workFocus * framing);
-    desiredPosition.current.x += (project[0] * (isMobile ? .08 : .14)) * workFocus;
+    desiredPosition.current.lerp(projectCameraPosition, workFocus * (isMobile ? .34 : .42));
 
-    cameraPosition.current.lerp(desiredPosition.current, Math.min(1, delta * (reducedMotion ? 18 : 3.2)));
-    lookPosition.current.lerp(desiredLook.current, Math.min(1, delta * (reducedMotion ? 18 : 3.2)));
+    const easing = Math.min(1, delta * (reducedMotion ? 18 : 3.2));
+    cameraPosition.current.lerp(desiredPosition.current, easing);
+    lookPosition.current.lerp(desiredLook.current, easing);
     camera.position.copy(cameraPosition.current);
     camera.lookAt(lookPosition.current);
   });
