@@ -224,6 +224,7 @@ export default function App() {
   const [activeStage, setActiveStage] = useState("intro");
   const [expandedCapability, setExpandedCapability] = useState(null);
   const [activeProject, setActiveProject] = useState("01");
+  const [journeyProgress, setJourneyProgress] = useState(0);
 
   const stageOrder = ["intro", "about", "capabilities", "work", "connect"];
   const stageLabels = { intro: "Introduction", about: "About", capabilities: "Capabilities", work: "Selected work", connect: "Experience & contact" };
@@ -236,6 +237,27 @@ export default function App() {
     }, { rootMargin: '-24% 0px -48% 0px', threshold: [0.05,0.2,0.45] });
     nodes.forEach(node => observer.observe(node));
     return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    let frame = 0;
+    const updateProgress = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        setJourneyProgress(Math.round(Math.min(1, Math.max(0, window.scrollY / maxScroll)) * 100));
+      });
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    const observer = new ResizeObserver(updateProgress);
+    observer.observe(document.documentElement);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+      observer.disconnect();
+    };
   }, []);
   const closeMenu = () => setMenuOpen(false);
   useEffect(() => {
@@ -268,8 +290,8 @@ export default function App() {
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <div className="grain-layer" />
-      <div className="spatial-progress" aria-hidden="true"><span style={{ transform: `scaleY(${(stageOrder.indexOf(activeStage) + 1) / stageOrder.length})` }} /></div>
-      <div className="journey-stage-status" aria-live="polite"><span>{stageLabels[activeStage]}</span><span>{String(stageOrder.indexOf(activeStage)+1).padStart(2,"0")} / 05</span></div>
+      <div className="spatial-progress" role="progressbar" aria-label="Journey reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow={journeyProgress}><span style={{ transform: `scaleY(${journeyProgress / 100})` }} /></div>
+      <div className="journey-stage-status" aria-live="polite" aria-atomic="true"><span>{stageLabels[activeStage]}</span><span>{String(stageOrder.indexOf(activeStage)+1).padStart(2,"0")} / 05</span><span className="journey-percent">{journeyProgress}%</span></div>
 
       <div className="journey-panel journey-intro" id="stage-intro">
       <section className="hero section-shell" id="home">
