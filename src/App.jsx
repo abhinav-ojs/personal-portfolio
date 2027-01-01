@@ -133,10 +133,10 @@ const projects = [
 ];
 
 const capabilities = [
-  { icon: Brain, index: "01", title: "Applied AI", text: "Working with AI systems through training, evaluation, experimentation and practical application." },
-  { icon: Code, index: "02", title: "Solution engineering", text: "Developing Python applications, integrating APIs and translating requirements into working software." },
-  { icon: FlowArrow, index: "03", title: "Workflow design", text: "Connecting tools and structuring processes to make repetitive or fragmented work more manageable." },
-  { icon: Sparkle, index: "04", title: "AI-augmented creation", text: "Using AI as a collaborative layer for research, planning, development, design and quality review." }
+  { icon: Brain, index: "01", title: "Applied AI", text: "Working with AI systems through training, evaluation, experimentation and practical application.", detail: "From model-response assessment and SFT workflows to practical AI application design, with a focus on reliability and useful outcomes." },
+  { icon: Code, index: "02", title: "Solution engineering", text: "Developing Python applications, integrating APIs and translating requirements into working software.", detail: "Breaking requirements into components, connecting API-backed services and shaping prototypes into understandable application workflows." },
+  { icon: FlowArrow, index: "03", title: "Workflow design", text: "Connecting tools and structuring processes to make repetitive or fragmented work more manageable.", detail: "Designing practical flows across email, automation platforms and structured data destinations to reduce manual hand-offs." },
+  { icon: Sparkle, index: "04", title: "AI-augmented creation", text: "Using AI as a collaborative layer for research, planning, development, design and quality review.", detail: "Combining human direction with AI-assisted exploration, implementation and review while retaining responsibility for decisions and results." }
 ];
 
 const experience = [
@@ -219,6 +219,8 @@ export default function App() {
   useEffect(() => { document.getElementById("boot-fallback")?.remove(); }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeStage, setActiveStage] = useState("intro");
+  const [expandedCapability, setExpandedCapability] = useState(null);
+  const [activeProject, setActiveProject] = useState("01");
   const stageOrder = ["intro", "about", "capabilities", "work", "connect"];
   const stageLabels = { intro: "Introduction", about: "About", capabilities: "Capabilities", work: "Selected work", connect: "Experience & contact" };
   const goToStage = id => { setActiveStage(id); setMenuOpen(false); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
@@ -272,6 +274,15 @@ export default function App() {
         <Reveal delay={0.18} className="hero-art-wrap" onPointerMove={event => { if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) { const rect = event.currentTarget.getBoundingClientRect(); const x = (event.clientX - rect.left) / rect.width - .5; const y = (event.clientY - rect.top) / rect.height - .5; event.currentTarget.style.setProperty("--pointer-x", String(x)); event.currentTarget.style.setProperty("--pointer-y", String(y)); } }} onPointerLeave={event => { event.currentTarget.style.setProperty("--pointer-x", "0"); event.currentTarget.style.setProperty("--pointer-y", "0"); }}><div className="hero-portrait-scene"><div className="portrait-orbit portrait-orbit-one" /><div className="portrait-orbit portrait-orbit-two" /><div className="portrait-glow" /><div className="portrait-image-shell"><div className="portrait-fallback" aria-hidden="true"><span>A.</span><small>PORTRAIT UNAVAILABLE</small></div><img className="hero-portrait" src={`${import.meta.env.BASE_URL}assets/portrait.webp`} alt="Portrait of Abhinav Anand Singh" fetchPriority="high" onError={event => event.currentTarget.closest(".portrait-image-shell")?.classList.add("portrait-missing")} /></div></div></Reveal>
         <div className="scroll-cue"><button type="button" onClick={() => goToStage("about")}>Continue the journey <ArrowDown size={14} /></button></div>
       </section>
+      <div className="journey-portals section-shell" aria-label="Choose where to explore">
+        <div className="portal-intro"><span>ENTER THE SPACE</span><p>Choose a direction. Each one opens a different part of my work.</p></div>
+        <div className="portal-grid">
+          <button type="button" className="portal-card portal-about" onClick={() => goToStage("about")}><span className="portal-orbit"><Sparkle size={20} /></span><b>My story</b><small>Background & direction</small><ArrowUpRight size={17} /></button>
+          <button type="button" className="portal-card portal-capabilities" onClick={() => goToStage("capabilities")}><span className="portal-orbit"><Brain size={20} /></span><b>Capabilities</b><small>How I solve problems</small><ArrowUpRight size={17} /></button>
+          <button type="button" className="portal-card portal-work" onClick={() => goToStage("work")}><span className="portal-orbit"><Code size={20} /></span><b>Selected work</b><small>Projects & evidence</small><ArrowUpRight size={17} /></button>
+          <button type="button" className="portal-card portal-connect" onClick={() => goToStage("connect")}><span className="portal-orbit"><ArrowUpRight size={20} /></span><b>Connect</b><small>Experience & contact</small><ArrowUpRight size={17} /></button>
+        </div>
+      </div>
       </div>
 
       <div className={`journey-panel journey-about ${activeStage === "about" ? "is-active" : ""}`} aria-hidden={activeStage !== "about"}>
@@ -342,8 +353,13 @@ export default function App() {
           <button type="button" onClick={() => goToStage("connect")}>Professional experience <ArrowUpRight size={13} /></button>
           <a href={`${import.meta.env.BASE_URL}assets/Abhinav-Anand-Singh-Resume.pdf`} download="Abhinav-Anand-Singh-Resume.pdf">Download resume <ArrowUpRight size={13} /></a>
         </nav>
-        <div className="project-grid">
-          {projects.map((project, index) => <Reveal key={project.number} id={`project-${project.number}`} delay={(index % 2) * 0.09} className={project.featured ? "project-card project-featured" : "project-card"}>
+        <div className="project-constellation" aria-label="Choose a project to explore">
+          {projects.map(project => <button type="button" key={project.number} className={activeProject === project.number ? "is-active" : ""} onClick={() => setActiveProject(project.number)} aria-pressed={activeProject === project.number}>
+            <span className="constellation-node" /><span className="constellation-name">{project.title}</span><small>{project.status}</small>
+          </button>)}
+        </div>
+        <div className="project-grid project-grid-single">
+          {projects.filter(project => project.number === activeProject).map(project => <Reveal key={project.number} id={`project-${project.number}`} className={project.featured ? "project-card project-featured" : "project-card"}>
             <div className="project-media"><ProjectVisual type={project.visual} /></div>
             <div className="project-info">
               <div className="project-meta"><span>{project.category}</span><span className="project-status">{project.status}</span></div>
@@ -382,6 +398,7 @@ export default function App() {
             </div>
           </Reveal>)}
         </div>
+        <div className="project-explore-hint"><span>SELECT A NODE TO EXPLORE ANOTHER PROJECT</span><span>{projects.findIndex(project => project.number === activeProject)+1} / {projects.length}</span></div>
       </section>
 
       <section className="ai-section section-shell" id="ai-practice">
