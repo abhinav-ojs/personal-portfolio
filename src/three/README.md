@@ -107,3 +107,14 @@ The React Three Fiber environment is a continuous spatial journey, not a looping
 ## Milestone 18 verification
 - Replaced nearest-chapter camera targeting with continuous interpolation between adjacent chapter installations.
 - Source-level implementation updated. Visual continuity, camera comfort, and mobile composition still require browser QA; no visual test result is claimed.
+
+
+## Responsive spatial experience
+- The compact-scene breakpoint now covers viewports up to 900px, so tablet-sized layouts receive the wider camera field of view and compact spatial framing rather than inheriting the desktop camera.
+- Compact viewports use a wider 54-degree camera field of view and disable antialiasing to reduce GPU cost on less powerful devices. Desktop retains the 46-degree field of view and antialiasing.
+- The 3D layer is more restrained on tablet and mobile so it remains atmospheric behind semantic content. Tablet layout rules also constrain the content shell and project-card columns, and tighten the header navigation spacing.
+- Existing small-screen layout rules remain in place for the narrow mobile breakpoint.
+
+## Milestone 19 verification
+- Implemented compact viewport camera and renderer settings plus tablet-specific content and canvas styling.
+- No device emulation, browser visual QA, GPU profiling or real-device test has been run. The breakpoint and rendering changes require visual confirmation at phone, tablet and desktop widths before merge.
