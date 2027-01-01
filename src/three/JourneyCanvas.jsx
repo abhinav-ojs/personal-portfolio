@@ -10,25 +10,6 @@ const CHAPTERS = [
   { id: "destination", z: -22.3, x: -.2, y: .25, color: "#B58A55" }
 ];
 
-function usePageProgress() {
-  const [progress, setProgress] = useState(0);
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        setProgress(Math.min(1, Math.max(0, window.scrollY / max)));
-      });
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
-  }, []);
-  return progress;
-}
-
 function ChapterForm({ chapter, index, progress, reducedMotion, paused }) {
   const group = useRef();
   const wire = useRef();
@@ -69,13 +50,13 @@ function CurrentRibbon({ reducedMotion, paused }) {
   return <mesh ref={ribbon} geometry={geometry} material={material} />;
 }
 
-function Scene({ progress, reducedMotion, paused }) {
+function Scene({ progress, reducedMotion, paused, isMobile }) {
   const cameraTarget = useRef(new THREE.Vector3(0, 0, 8.2));
   const lookTarget = useRef(new THREE.Vector3(0, 0, .4));
   useFrame(({ camera }, delta) => {
     const z = 8.2 - progress * 27;
-    cameraTarget.current.lerp(new THREE.Vector3(Math.sin(progress * Math.PI * 4) * .62, Math.sin(progress * Math.PI * 5) * .22, z), Math.min(1, delta * 1.65));
-    lookTarget.current.lerp(new THREE.Vector3(Math.sin(progress * Math.PI * 4) * .25, 0, z - 7.8), Math.min(1, delta * 1.65));
+    cameraTarget.current.lerp(new THREE.Vector3(Math.sin(progress * Math.PI * 4) * (isMobile ? .28 : .62), Math.sin(progress * Math.PI * 5) * (isMobile ? .12 : .22), z), Math.min(1, delta * 1.65));
+    lookTarget.current.lerp(new THREE.Vector3(Math.sin(progress * Math.PI * 4) * (isMobile ? .12 : .25), 0, z - (isMobile ? 8.6 : 7.8)), Math.min(1, delta * 1.65));
     camera.position.copy(cameraTarget.current);
     camera.lookAt(lookTarget.current);
   });
@@ -114,8 +95,8 @@ export default function JourneyCanvas() {
   if (failed) return null;
   return <div className="journey-canvas" aria-hidden="true">
     <SceneErrorBoundary onFailure={() => setFailed(true)}>
-      <Canvas dpr={[1, 1.35]} camera={{ position: [0, 0, 8.2], fov: 43, near: .1, far: 55 }} gl={{ alpha: false, antialias: true, powerPreference: "low-power" }} fallback={null}>
-        <Suspense fallback={null}><Scene progress={progress} reducedMotion={reducedMotion} paused={paused} /></Suspense>
+      <Canvas dpr={[1, 1.35]} camera={{ position: [0, 0, 8.2], fov: isMobile ? 49 : 43, near: .1, far: 55 }} gl={{ alpha: false, antialias: true, powerPreference: "low-power" }} fallback={null}>
+        <Suspense fallback={null}><Scene progress={progress} reducedMotion={reducedMotion} paused={paused} isMobile={isMobile} /></Suspense>
       </Canvas>
     </SceneErrorBoundary>
   </div>;
