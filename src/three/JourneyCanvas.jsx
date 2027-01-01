@@ -2,76 +2,103 @@ import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-const CHAPTERS = [
-  { id: "source", z: 2.5, x: -1.35, y: .15, color: "#793D45" },
-  { id: "mind", z: -3.7, x: 1.15, y: -.2, color: "#B58A55" },
-  { id: "toolkit", z: -9.9, x: -1.15, y: .25, color: "#542C36" },
-  { id: "work", z: -16.1, x: 1.2, y: -.1, color: "#793D45" },
-  { id: "destination", z: -22.3, x: -.2, y: .25, color: "#B58A55" }
+// The camera follows the entire document scroll, not a five-state navigation index.
+// These points form one continuous route through the chapter installations.
+const CAMERA_ROUTE = [
+  new THREE.Vector3(0, 0, 8.2),
+  new THREE.Vector3(-0.38, 0.08, 2.2),
+  new THREE.Vector3(0.38, -0.06, -4.1),
+  new THREE.Vector3(-0.34, 0.08, -10.3),
+  new THREE.Vector3(0.34, -0.04, -16.5),
+  new THREE.Vector3(0, 0, -22.5)
 ];
 
-function ChapterForm({ chapter, index, progress, reducedMotion, paused }) {
+const CHAPTERS = [
+  { id: "source", z: 2.5, x: -1.35, y: .15, color: "#793D45", shape: "source" },
+  { id: "mind", z: -3.7, x: 1.15, y: -.2, color: "#B58A55", shape: "mind" },
+  { id: "toolkit", z: -9.9, x: -1.15, y: .25, color: "#542C36", shape: "toolkit" },
+  { id: "work", z: -16.1, x: 1.2, y: -.1, color: "#793D45", shape: "work" },
+  { id: "destination", z: -22.3, x: -.2, y: .25, color: "#B58A55", shape: "destination" }
+];
+
+function ChapterForm({ chapter, index, progress, reducedMotion }) {
   const group = useRef();
   const wire = useRef();
-  const targetScale = useRef(new THREE.Vector3(1, 1, 1));
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (!group.current) return;
-    const focus = Math.max(0, 1 - Math.abs(progress * 4 - index) / 1.05);
-    const scale = .72 + focus * .34;
-    targetScale.current.set(scale, scale, scale);
-    group.current.scale.lerp(targetScale.current, Math.min(1, delta * 2));
-    if (!reducedMotion && !paused) group.current.rotation.y += delta * (.045 + focus * .055);
-    group.current.rotation.x = Math.sin(index * 1.7) * .12 + focus * .08;
-    if (wire.current) wire.current.material.opacity = .13 + focus * .2;
+    const focus = Math.max(0, 1 - Math.abs(progress * 5 - index) / 1.15);
+    const scale = .38 + focus * .18;
+    group.current.scale.lerp(new THREE.Vector3(scale, scale, scale), Math.min(1, delta * 2.2));
+    if (!reducedMotion) group.current.rotation.y += delta * .025;
+    if (wire.current) wire.current.material.opacity = .07 + focus * .09;
   });
-  return <group ref={group} position={[chapter.x, chapter.y, chapter.z]}>
-    {index === 0 && <mesh><dodecahedronGeometry args={[.86, 1]} /><meshPhysicalMaterial color={chapter.color} metalness={.52} roughness={.25} clearcoat={.9} /></mesh>}
-    {index === 1 && <mesh><torusKnotGeometry args={[.62, .16, 150, 12, 2, 5]} /><meshPhysicalMaterial color={chapter.color} metalness={.76} roughness={.24} clearcoat={1} /></mesh>}
-    {index === 2 && <mesh><octahedronGeometry args={[.9, 1]} /><meshPhysicalMaterial color={chapter.color} metalness={.68} roughness={.22} transmission={.08} thickness={.6} /></mesh>}
-    {index === 3 && <mesh><icosahedronGeometry args={[.82, 2]} /><meshPhysicalMaterial color={chapter.color} metalness={.64} roughness={.3} clearcoat={.8} /></mesh>}
-    {index === 4 && <mesh><torusGeometry args={[.72, .2, 24, 96]} /><meshPhysicalMaterial color={chapter.color} metalness={.78} roughness={.2} clearcoat={1} /></mesh>}
-    <mesh ref={wire} scale={1.22}>
-      {index === 1 ? <torusKnotGeometry args={[.62, .16, 100, 8, 2, 5]} /> : <icosahedronGeometry args={[.9, 1]} />}
-      <meshBasicMaterial color="#D9C4A2" wireframe transparent opacity={.2} />
-    </mesh>
-    <mesh rotation={[Math.PI / 2.7, .3, .2]}><torusGeometry args={[1.25, .009, 8, 120]} /><meshStandardMaterial color="#D9C4A2" metalness={.9} roughness={.3} transparent opacity={.5} /></mesh>
-  </group>;
+  return (
+    <group ref={group} position={[chapter.x, chapter.y, chapter.z]}>
+      {chapter.shape === "source" && <mesh><dodecahedronGeometry args={[1, 0]} /><meshPhysicalMaterial color={chapter.color} metalness={.45} roughness={.34} clearcoat={.55} /></mesh>}
+      {chapter.shape === "mind" && <mesh><torusKnotGeometry args={[.72, .12, 100, 8, 2, 5]} /><meshPhysicalMaterial color={chapter.color} metalness={.55} roughness={.32} clearcoat={.6} /></mesh>}
+      {chapter.shape === "toolkit" && <mesh><octahedronGeometry args={[.9, 0]} /><meshPhysicalMaterial color={chapter.color} metalness={.48} roughness={.35} /></mesh>}
+      {chapter.shape === "work" && <mesh><icosahedronGeometry args={[.9, 0]} /><meshPhysicalMaterial color={chapter.color} metalness={.48} roughness={.35} /></mesh>}
+      {chapter.shape === "destination" && <mesh><torusGeometry args={[.72, .09, 12, 64]} /><meshPhysicalMaterial color={chapter.color} metalness={.58} roughness={.3} /></mesh>}
+      <mesh ref={wire} scale={1.12}>
+        <icosahedronGeometry args={[.92, 0]} />
+        <meshBasicMaterial color="#D9C4A2" wireframe transparent opacity={.1} />
+      </mesh>
+    </group>
+  );
 }
 
-function CurrentRibbon({ reducedMotion, paused }) {
-  const curve = useMemo(() => new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-4.6, -1.7, 5), new THREE.Vector3(-2.6, 1.1, 1), new THREE.Vector3(1.4, -.9, -2),
-    new THREE.Vector3(3.2, 1.2, -5), new THREE.Vector3(-2.8, -.8, -8), new THREE.Vector3(-3.2, 1.2, -12),
-    new THREE.Vector3(2.8, -.8, -15), new THREE.Vector3(3.1, 1.1, -19), new THREE.Vector3(-1.2, -.4, -24), new THREE.Vector3(1.8, 1.1, -27)
-  ], false, "catmullrom", .42), []);
-  const geometry = useMemo(() => new THREE.TubeGeometry(curve, 240, .035, 8, false), [curve]);
-  const material = useMemo(() => new THREE.MeshStandardMaterial({ color: "#D9C4A2", metalness: .8, roughness: .26, emissive: "#6B4430", emissiveIntensity: .3, transparent: true, opacity: .7 }), []);
-  const ribbon = useRef();
-  useFrame((state) => { if (ribbon.current && !reducedMotion && !paused) ribbon.current.rotation.z = Math.sin(state.clock.elapsedTime * .1) * .018; });
-  useEffect(() => () => { geometry.dispose(); material.dispose(); }, [geometry, material]);
-  return <mesh ref={ribbon} geometry={geometry} material={material} />;
+function CurrentPath() {
+  const geometry = useMemo(() => {
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-2.2, -1.25, 7),
+      new THREE.Vector3(-1.8, -.65, 4),
+      new THREE.Vector3(-1.1, .45, 1),
+      new THREE.Vector3(.2, .7, -2),
+      new THREE.Vector3(1.6, -.35, -5),
+      new THREE.Vector3(.9, -.7, -8),
+      new THREE.Vector3(-1.5, .45, -11),
+      new THREE.Vector3(-1.7, .7, -14),
+      new THREE.Vector3(1.55, -.45, -17),
+      new THREE.Vector3(1.4, -.2, -20),
+      new THREE.Vector3(-.2, .5, -24)
+    ], false, "catmullrom", .38);
+    return new THREE.TubeGeometry(curve, 220, .012, 6, false);
+  }, []);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  return <mesh geometry={geometry}>
+    <meshBasicMaterial color="#D9C4A2" transparent opacity={.3} />
+  </mesh>;
 }
 
-function Scene({ progress, reducedMotion, paused, isMobile }) {
-  const cameraTarget = useRef(new THREE.Vector3(0, 0, 8.2));
-  const lookTarget = useRef(new THREE.Vector3(0, 0, .4));
-  const nextCamera = useRef(new THREE.Vector3());
-  const nextLook = useRef(new THREE.Vector3());
+function Scene({ progress, reducedMotion, isMobile }) {
+  const route = useMemo(() => new THREE.CatmullRomCurve3(CAMERA_ROUTE, false, "catmullrom", .35), []);
+  const cameraPosition = useRef(new THREE.Vector3());
+  const lookPosition = useRef(new THREE.Vector3());
+  const desiredPosition = useRef(new THREE.Vector3());
+  const desiredLook = useRef(new THREE.Vector3());
+  const focusProgress = useRef(progress);
+
   useFrame(({ camera }, delta) => {
-    const z = 8.2 - progress * 27;
-    nextCamera.current.set(Math.sin(progress * Math.PI * 4) * (isMobile ? .28 : .62), Math.sin(progress * Math.PI * 5) * (isMobile ? .12 : .22), z);
-    nextLook.current.set(Math.sin(progress * Math.PI * 4) * (isMobile ? .12 : .25), 0, z - (isMobile ? 8.6 : 7.8));
-    cameraTarget.current.lerp(nextCamera.current, Math.min(1, delta * 1.65));
-    lookTarget.current.lerp(nextLook.current, Math.min(1, delta * 1.65));
-    camera.position.copy(cameraTarget.current);
-    camera.lookAt(lookTarget.current);
+    // Smooth small input fluctuations without turning scroll into discrete chapter jumps.
+    focusProgress.current += (progress - focusProgress.current) * Math.min(1, delta * (reducedMotion ? 18 : 7));
+    const p = THREE.MathUtils.clamp(focusProgress.current, 0, 1);
+    route.getPointAt(p, desiredPosition.current);
+    route.getPointAt(Math.min(1, p + (isMobile ? .105 : .12)), desiredLook.current);
+    cameraPosition.current.lerp(desiredPosition.current, Math.min(1, delta * (reducedMotion ? 18 : 3.2)));
+    lookPosition.current.lerp(desiredLook.current, Math.min(1, delta * (reducedMotion ? 18 : 3.2)));
+    camera.position.copy(cameraPosition.current);
+    camera.lookAt(lookPosition.current);
   });
+
   return <>
-    <color attach="background" args={["#191315"]} /><fog attach="fog" args={["#191315", 13, 36]} />
-    <ambientLight intensity={.72} /><pointLight position={[4, 5, 4]} intensity={24} color="#D9C4A2" distance={22} />
-    <pointLight position={[-5, -2, -8]} intensity={17} color="#793D45" distance={22} /><directionalLight position={[-3, 5, 4]} intensity={1.25} color="#F0E7DC" />
-    <CurrentRibbon reducedMotion={reducedMotion} paused={paused} />
-    {CHAPTERS.map((chapter, index) => <ChapterForm key={chapter.id} chapter={chapter} index={index} progress={progress} reducedMotion={reducedMotion} paused={paused} />)}
+    <color attach="background" args={["#191315"]} />
+    <fog attach="fog" args={["#191315", 11, 31]} />
+    <ambientLight intensity={.58} />
+    <pointLight position={[3, 4, 3]} intensity={9} color="#D9C4A2" distance={17} />
+    <pointLight position={[-4, -1, -8]} intensity={6} color="#793D45" distance={16} />
+    <directionalLight position={[-3, 5, 4]} intensity={.7} color="#F0E7DC" />
+    <CurrentPath />
+    {CHAPTERS.map((chapter, index) => <ChapterForm key={chapter.id} chapter={chapter} index={index} progress={progress} reducedMotion={reducedMotion} />)}
   </>;
 }
 
@@ -82,12 +109,34 @@ class SceneErrorBoundary extends Component {
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-export default function JourneyCanvas({ stageIndex = 0 }) {
-  const progress = Math.min(1, Math.max(0, Number(stageIndex) / 4 || 0));
+export default function JourneyCanvas() {
+  const [progress, setProgress] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
   const [isMobile, setIsMobile] = useState(() => window.matchMedia?.("(max-width: 767px)").matches ?? false);
   const [paused, setPaused] = useState(false);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let frame = 0;
+    const measure = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        setProgress(THREE.MathUtils.clamp(window.scrollY / maxScroll, 0, 1));
+      });
+    };
+    measure();
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure, { passive: true });
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.documentElement);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+      observer.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -110,10 +159,10 @@ export default function JourneyCanvas({ stageIndex = 0 }) {
   }, []);
 
   if (failed) return null;
-  return <div className="journey-canvas" aria-hidden="true">
+  return <div className="journey-canvas" aria-hidden="true" data-journey-progress={progress.toFixed(3)}>
     <SceneErrorBoundary onFailure={() => setFailed(true)}>
-      <Canvas dpr={[1, 1.35]} camera={{ position: [0, 0, 8.2], fov: isMobile ? 49 : 43, near: .1, far: 55 }} gl={{ alpha: false, antialias: true, powerPreference: "low-power" }} fallback={null}>
-        <Suspense fallback={null}><Scene progress={progress} reducedMotion={reducedMotion} paused={paused} isMobile={isMobile} /></Suspense>
+      <Canvas dpr={[1, 1.25]} camera={{ position: [0, 0, 8.2], fov: isMobile ? 51 : 46, near: .1, far: 45 }} gl={{ alpha: false, antialias: true, powerPreference: "low-power" }} fallback={null} frameloop={paused ? "never" : "always"}>
+        <Suspense fallback={null}><Scene progress={progress} reducedMotion={reducedMotion} isMobile={isMobile} /></Suspense>
       </Canvas>
     </SceneErrorBoundary>
   </div>;
