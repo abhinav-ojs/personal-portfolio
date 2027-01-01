@@ -222,18 +222,28 @@ function Scene({ progress, reducedMotion, isMobile, selectedProject }) {
     // matching content enters view, then releases it back to the shared route.
     // This is deliberately a composition cue, not a hard scene transition.
     const chapterCoordinate = p * (CHAPTERS.length - 1);
-    const chapterIndex = THREE.MathUtils.clamp(Math.round(chapterCoordinate), 0, CHAPTERS.length - 1);
-    const chapter = CHAPTERS[chapterIndex];
+    const chapterIndex = Math.min(CHAPTERS.length - 2, Math.floor(chapterCoordinate));
+    const chapterBlend = THREE.MathUtils.smoothstep(chapterCoordinate - chapterIndex, 0, 1);
+    const chapterA = CHAPTERS[chapterIndex];
+    const chapterB = CHAPTERS[chapterIndex + 1];
+
+    // Interpolate between the two neighbouring chapter installations. This
+    // makes the camera composition travel through the actual chapter sequence
+    // instead of switching its target to the nearest installation at midpoints.
+    chapterTarget.current.set(
+      THREE.MathUtils.lerp(chapterA.x, chapterB.x, chapterBlend),
+      THREE.MathUtils.lerp(chapterA.y, chapterB.y, chapterBlend),
+      THREE.MathUtils.lerp(chapterA.z, chapterB.z, chapterBlend)
+    );
+    chapterCameraPosition.current.set(
+      chapterTarget.current.x * (isMobile ? .18 : .28),
+      chapterTarget.current.y * .18,
+      chapterTarget.current.z + (isMobile ? 5.1 : 5.8)
+    );
     const chapterFocus = THREE.MathUtils.smoothstep(
-      1 - Math.abs(chapterCoordinate - chapterIndex) / .82,
+      1 - Math.abs(chapterCoordinate - Math.round(chapterCoordinate)) / 1.18,
       0,
       1
-    );
-    chapterTarget.current.set(chapter.x, chapter.y, chapter.z);
-    chapterCameraPosition.current.set(
-      chapter.x * (isMobile ? .18 : .28),
-      chapter.y * .18,
-      chapter.z + (isMobile ? 5.1 : 5.8)
     );
     desiredLook.current.lerp(chapterTarget.current, chapterFocus * (isMobile ? .16 : .22));
     desiredPosition.current.lerp(chapterCameraPosition.current, chapterFocus * (isMobile ? .12 : .17));
