@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import JourneyCanvas from "./three/JourneyCanvas.jsx";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowDown, ArrowUpRight, Sparkle, Brain, Code, FlowArrow,
@@ -263,6 +264,7 @@ export default function App() {
         </button>
       </header>
       <main id="main-content" tabIndex="-1">
+      <JourneyCanvas />
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <div className="grain-layer" />
