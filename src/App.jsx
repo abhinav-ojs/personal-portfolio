@@ -291,7 +291,7 @@ export default function App() {
       <div className="ambient ambient-two" />
       <div className="grain-layer" />
       <div className="spatial-progress" role="progressbar" aria-label="Journey reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow={journeyProgress}><span style={{ transform: `scaleY(${journeyProgress / 100})` }} /></div>
-      <div className="journey-stage-status" aria-live="polite" aria-atomic="true"><span>{stageLabels[activeStage]}</span><span>{String(stageOrder.indexOf(activeStage)+1).padStart(2,"0")} / 05</span><span className="journey-percent">{journeyProgress}%</span></div>
+      <div className="journey-stage-status"><span aria-live="polite" aria-atomic="true">{stageLabels[activeStage]}</span><span>{String(stageOrder.indexOf(activeStage)+1).padStart(2,"0")} / 05</span><span className="journey-percent">{journeyProgress}%</span></div>
 
       <div className="journey-panel journey-intro" id="stage-intro">
       <section className="hero section-shell" id="home">
