@@ -220,7 +220,7 @@ export default function App() {
   const [activeStage, setActiveStage] = useState("intro");
   const stageOrder = ["intro", "about", "capabilities", "work", "connect"];
   const stageLabels = { intro: "Introduction", about: "About", capabilities: "Capabilities", work: "Selected work", connect: "Experience & contact" };
-  const goToStage = id => { setActiveStage(id); setMenuOpen(false); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  const goToStage = id => { setActiveStage(id); setMenuOpen(false); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };\n  useEffect(() => { const panel = document.querySelector(".journey-panel.is-active"); if (panel) panel.scrollTop = 0; }, [activeStage]);
   const closeMenu = () => setMenuOpen(false);
   useEffect(() => {
     if (!menuOpen) return;
@@ -267,7 +267,7 @@ export default function App() {
             </div>
           </Reveal>
         </div>
-        <Reveal delay={0.18} className="hero-art-wrap"><div className="hero-portrait-scene"><div className="portrait-orbit portrait-orbit-one" /><div className="portrait-orbit portrait-orbit-two" /><div className="portrait-glow" /><div className="portrait-image-shell"><div className="portrait-fallback" aria-hidden="true"><span>A.</span><small>PORTRAIT UNAVAILABLE</small></div><img className="hero-portrait" src={`${import.meta.env.BASE_URL}assets/portrait.webp`} alt="Portrait of Abhinav Anand Singh" fetchPriority="high" onError={event => event.currentTarget.closest(".portrait-image-shell")?.classList.add("portrait-missing")} /></div></div></Reveal>
+        <Reveal delay={0.18} className="hero-art-wrap" onPointerMove={event => { if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) { const rect = event.currentTarget.getBoundingClientRect(); const x = (event.clientX - rect.left) / rect.width - .5; const y = (event.clientY - rect.top) / rect.height - .5; event.currentTarget.style.setProperty("--pointer-x", String(x)); event.currentTarget.style.setProperty("--pointer-y", String(y)); } }} onPointerLeave={event => { event.currentTarget.style.setProperty("--pointer-x", "0"); event.currentTarget.style.setProperty("--pointer-y", "0"); }}><div className="hero-portrait-scene"><div className="portrait-orbit portrait-orbit-one" /><div className="portrait-orbit portrait-orbit-two" /><div className="portrait-glow" /><div className="portrait-image-shell"><div className="portrait-fallback" aria-hidden="true"><span>A.</span><small>PORTRAIT UNAVAILABLE</small></div><img className="hero-portrait" src={`${import.meta.env.BASE_URL}assets/portrait.webp`} alt="Portrait of Abhinav Anand Singh" fetchPriority="high" onError={event => event.currentTarget.closest(".portrait-image-shell")?.classList.add("portrait-missing")} /></div></div></Reveal>
         <div className="scroll-cue"><button type="button" onClick={() => goToStage("about")}>Continue the journey <ArrowDown size={14} /></button></div>
       </section>
       </div>
