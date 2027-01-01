@@ -1,6 +1,14 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+
+const CHAPTERS = [
+  { id: "source", z: 2.5, x: -1.35, y: .15, color: "#793D45" },
+  { id: "mind", z: -3.7, x: 1.15, y: -.2, color: "#B58A55" },
+  { id: "toolkit", z: -9.9, x: -1.15, y: .25, color: "#542C36" },
+  { id: "work", z: -16.1, x: 1.2, y: -.1, color: "#793D45" },
+  { id: "destination", z: -22.3, x: -.2, y: .25, color: "#B58A55" }
+];
 
 function usePageProgress() {
   const [progress, setProgress] = useState(0);
@@ -21,104 +29,76 @@ function usePageProgress() {
   return progress;
 }
 
-function CurrentRibbon({ progress, reducedMotion }) {
-  const curve = useMemo(() => new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-5.5, -1.9, -3), new THREE.Vector3(-3.2, 1.1, -1.5),
-    new THREE.Vector3(-.8, -.9, 0), new THREE.Vector3(1.8, 1.35, -1.4),
-    new THREE.Vector3(4.6, -.7, -3), new THREE.Vector3(2.8, -1.7, -5),
-    new THREE.Vector3(-.6, .7, -6), new THREE.Vector3(-4.2, -.6, -8),
-    new THREE.Vector3(-1.2, 1.6, -10), new THREE.Vector3(3.8, -.8, -12)
-  ], false, "catmullrom", .42), []);
-  const geometry = useMemo(() => new THREE.TubeGeometry(curve, 180, .045, 8, false), [curve]);
-  const material = useMemo(() => new THREE.MeshStandardMaterial({ color: "#D9C4A2", metalness: .78, roughness: .28, emissive: "#6B4430", emissiveIntensity: .38, transparent: true, opacity: .72 }), []);
-  const ref = useRef();
-  useFrame((state) => {
-    if (!ref.current || reducedMotion) return;
-    ref.current.rotation.z = Math.sin(state.clock.elapsedTime * .12) * .025 + progress * .12;
-  });
-  useEffect(() => () => { geometry.dispose(); material.dispose(); }, [geometry, material]);
-  return <mesh ref={ref} geometry={geometry} material={material} />;
-}
-
-function Sculpture({ progress, reducedMotion }) {
+function ChapterForm({ chapter, index, progress, reducedMotion, paused }) {
   const group = useRef();
-  const rings = useRef();
+  const wire = useRef();
   useFrame((state, delta) => {
-    if (!group.current || !rings.current) return;
-    const target = progress * Math.PI * 1.6;
-    group.current.rotation.y += (target - group.current.rotation.y) * Math.min(1, delta * 1.6);
-    if (!reducedMotion) {
-      rings.current.rotation.x += delta * .055;
-      rings.current.rotation.z -= delta * .035;
-    }
+    if (!group.current) return;
+    const focus = Math.max(0, 1 - Math.abs(progress * 4 - index) / 1.05);
+    const scale = .72 + focus * .34;
+    group.current.scale.lerp(new THREE.Vector3(scale, scale, scale), Math.min(1, delta * 2));
+    if (!reducedMotion && !paused) group.current.rotation.y += delta * (.045 + focus * .055);
+    group.current.rotation.x = Math.sin(index * 1.7) * .12 + focus * .08;
+    if (wire.current) wire.current.material.opacity = .13 + focus * .2;
   });
-  return <group ref={group} position={[0, 0, -2]}>
-    <mesh>
-      <icosahedronGeometry args={[1.18, 2]} />
-      <meshPhysicalMaterial color="#542C36" metalness={.55} roughness={.24} clearcoat={.9} clearcoatRoughness={.18} />
+  return <group ref={group} position={[chapter.x, chapter.y, chapter.z]}>
+    {index === 0 && <mesh><dodecahedronGeometry args={[.86, 1]} /><meshPhysicalMaterial color={chapter.color} metalness={.52} roughness={.25} clearcoat={.9} /></mesh>}
+    {index === 1 && <mesh><torusKnotGeometry args={[.62, .16, 150, 12, 2, 5]} /><meshPhysicalMaterial color={chapter.color} metalness={.76} roughness={.24} clearcoat={1} /></mesh>}
+    {index === 2 && <mesh><octahedronGeometry args={[.9, 1]} /><meshPhysicalMaterial color={chapter.color} metalness={.68} roughness={.22} transmission={.08} thickness={.6} /></mesh>}
+    {index === 3 && <mesh><icosahedronGeometry args={[.82, 2]} /><meshPhysicalMaterial color={chapter.color} metalness={.64} roughness={.3} clearcoat={.8} /></mesh>}
+    {index === 4 && <mesh><torusGeometry args={[.72, .2, 24, 96]} /><meshPhysicalMaterial color={chapter.color} metalness={.78} roughness={.2} clearcoat={1} /></mesh>}
+    <mesh ref={wire} scale={1.22}>
+      {index === 1 ? <torusKnotGeometry args={[.62, .16, 100, 8, 2, 5]} /> : <icosahedronGeometry args={[.9, 1]} />}
+      <meshBasicMaterial color="#D9C4A2" wireframe transparent opacity={.2} />
     </mesh>
-    <mesh scale={1.28}>
-      <icosahedronGeometry args={[1, 1]} />
-      <meshBasicMaterial color="#D9C4A2" wireframe transparent opacity={.19} />
-    </mesh>
-    <group ref={rings}>
-      <mesh rotation={[Math.PI / 2.8, .2, .3]}>
-        <torusGeometry args={[1.65, .012, 8, 160]} />
-        <meshStandardMaterial color="#B58A55" metalness={.9} roughness={.3} />
-      </mesh>
-      <mesh rotation={[.6, 1.1, -.5]}>
-        <torusGeometry args={[1.92, .008, 8, 160]} />
-        <meshStandardMaterial color="#D9C4A2" metalness={.8} roughness={.36} transparent opacity={.62} />
-      </mesh>
-    </group>
+    <mesh rotation={[Math.PI / 2.7, .3, .2]}><torusGeometry args={[1.25, .009, 8, 120]} /><meshStandardMaterial color="#D9C4A2" metalness={.9} roughness={.3} transparent opacity={.5} /></mesh>
   </group>;
 }
 
-function FloatingFragments({ progress, reducedMotion }) {
-  const refs = useRef([]);
-  const items = useMemo(() => Array.from({ length: 22 }, (_, i) => ({
-    position: [Math.sin(i * 2.4) * (2.3 + (i % 3) * .55), Math.cos(i * 1.7) * 2.1, -1 - (i % 8) * 1.55],
-    scale: .025 + (i % 4) * .012
-  })), []);
-  useFrame((state) => {
-    if (reducedMotion) return;
-    refs.current.forEach((mesh, i) => {
-      if (!mesh) return;
-      mesh.position.y = items[i].position[1] + Math.sin(state.clock.elapsedTime * .35 + i) * .11;
-      mesh.rotation.x = state.clock.elapsedTime * .08 + i;
-    });
-  });
-  return <group>{items.map((item, i) => <mesh key={i} ref={node => refs.current[i] = node} position={item.position} scale={item.scale}>
-    <octahedronGeometry args={[1, 0]} />
-    <meshStandardMaterial color="#D9C4A2" emissive="#B58A55" emissiveIntensity={.28} metalness={.7} roughness={.32} />
-  </mesh>)}</group>;
+function CurrentRibbon({ reducedMotion, paused }) {
+  const curve = useMemo(() => new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-4.6, -1.7, 5), new THREE.Vector3(-2.6, 1.1, 1), new THREE.Vector3(1.4, -.9, -2),
+    new THREE.Vector3(3.2, 1.2, -5), new THREE.Vector3(-2.8, -.8, -8), new THREE.Vector3(-3.2, 1.2, -12),
+    new THREE.Vector3(2.8, -.8, -15), new THREE.Vector3(3.1, 1.1, -19), new THREE.Vector3(-1.2, -.4, -24), new THREE.Vector3(1.8, 1.1, -27)
+  ], false, "catmullrom", .42), []);
+  const geometry = useMemo(() => new THREE.TubeGeometry(curve, 240, .035, 8, false), [curve]);
+  const material = useMemo(() => new THREE.MeshStandardMaterial({ color: "#D9C4A2", metalness: .8, roughness: .26, emissive: "#6B4430", emissiveIntensity: .3, transparent: true, opacity: .7 }), []);
+  const ribbon = useRef();
+  useFrame((state) => { if (ribbon.current && !reducedMotion && !paused) ribbon.current.rotation.z = Math.sin(state.clock.elapsedTime * .1) * .018; });
+  useEffect(() => () => { geometry.dispose(); material.dispose(); }, [geometry, material]);
+  return <mesh ref={ribbon} geometry={geometry} material={material} />;
 }
 
-function Scene({ progress, reducedMotion }) {
-  const cameraTarget = useRef(new THREE.Vector3(0, 0, 9));
+function Scene({ progress, reducedMotion, paused }) {
+  const cameraTarget = useRef(new THREE.Vector3(0, 0, 8.2));
+  const lookTarget = useRef(new THREE.Vector3(0, 0, .4));
   useFrame(({ camera }, delta) => {
-    const p = progress;
-    const target = new THREE.Vector3(Math.sin(p * Math.PI * 2) * .55, Math.sin(p * Math.PI * 3) * .18, 9 - p * 2.5);
-    cameraTarget.current.lerp(target, Math.min(1, delta * 1.25));
+    const z = 8.2 - progress * 27;
+    cameraTarget.current.lerp(new THREE.Vector3(Math.sin(progress * Math.PI * 4) * .62, Math.sin(progress * Math.PI * 5) * .22, z), Math.min(1, delta * 1.65));
+    lookTarget.current.lerp(new THREE.Vector3(Math.sin(progress * Math.PI * 4) * .25, 0, z - 7.8), Math.min(1, delta * 1.65));
     camera.position.copy(cameraTarget.current);
-    camera.lookAt(Math.sin(p * Math.PI * 2) * .25, 0, -2.6 - p * 3);
+    camera.lookAt(lookTarget.current);
   });
   return <>
-    <color attach="background" args={["#191315"]} />
-    <fog attach="fog" args={["#191315", 10, 25]} />
-    <ambientLight intensity={.7} />
-    <pointLight position={[4, 4, 3]} intensity={28} color="#D9C4A2" distance={18} />
-    <pointLight position={[-5, -2, -4]} intensity={18} color="#793D45" distance={16} />
-    <directionalLight position={[-3, 5, 4]} intensity={1.4} color="#F0E7DC" />
-    <CurrentRibbon progress={progress} reducedMotion={reducedMotion} />
-    <Sculpture progress={progress} reducedMotion={reducedMotion} />
-    <FloatingFragments progress={progress} reducedMotion={reducedMotion} />
+    <color attach="background" args={["#191315"]} /><fog attach="fog" args={["#191315", 13, 36]} />
+    <ambientLight intensity={.72} /><pointLight position={[4, 5, 4]} intensity={24} color="#D9C4A2" distance={22} />
+    <pointLight position={[-5, -2, -8]} intensity={17} color="#793D45" distance={22} /><directionalLight position={[-3, 5, 4]} intensity={1.25} color="#F0E7DC" />
+    <CurrentRibbon reducedMotion={reducedMotion} paused={paused} />
+    {CHAPTERS.map((chapter, index) => <ChapterForm key={chapter.id} chapter={chapter} index={index} progress={progress} reducedMotion={reducedMotion} paused={paused} />)}
   </>;
+}
+
+class SceneErrorBoundary extends Component {
+  constructor(props) { super(props); this.state = { failed: false }; }
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error) { this.props.onFailure?.(error); }
+  render() { return this.state.failed ? null : this.props.children; }
 }
 
 export default function JourneyCanvas() {
   const progress = usePageProgress();
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
+  const [paused, setPaused] = useState(false);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -126,16 +106,17 @@ export default function JourneyCanvas() {
     media.addEventListener?.("change", update);
     return () => media.removeEventListener?.("change", update);
   }, []);
+  useEffect(() => {
+    const update = () => setPaused(document.hidden);
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
   if (failed) return null;
   return <div className="journey-canvas" aria-hidden="true">
-    <Canvas
-      dpr={[1, 1.5]}
-      camera={{ position: [0, 0, 9], fov: 42, near: .1, far: 40 }}
-      gl={{ alpha: false, antialias: true, powerPreference: "low-power" }}
-      onCreated={({ gl }) => { gl.setClearColor("#191315", 1); }}
-      fallback={<span />}
-    >
-      <Suspense fallback={null}><Scene progress={progress} reducedMotion={reducedMotion} /></Suspense>
-    </Canvas>
+    <SceneErrorBoundary onFailure={() => setFailed(true)}>
+      <Canvas dpr={[1, 1.35]} camera={{ position: [0, 0, 8.2], fov: 43, near: .1, far: 55 }} gl={{ alpha: false, antialias: true, powerPreference: "low-power" }} fallback={null}>
+        <Suspense fallback={null}><Scene progress={progress} reducedMotion={reducedMotion} paused={paused} /></Suspense>
+      </Canvas>
+    </SceneErrorBoundary>
   </div>;
 }
