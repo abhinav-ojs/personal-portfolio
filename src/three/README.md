@@ -96,3 +96,14 @@ The React Three Fiber environment is a continuous spatial journey, not a looping
 ## Milestone 17 verification
 - Implemented continuous scroll-based progress and chapter-aware orientation.
 - Browser visual review and assistive-technology testing remain outstanding; no visual or accessibility test result is claimed.
+
+
+## Spatial-content synchronization
+- Chapter camera framing now interpolates between the two neighbouring chapter installations using the same normalized scroll progress that is mapped from the five document anchors.
+- The camera's chapter look target and offset are blended together; the target no longer snaps to the nearest chapter installation at chapter midpoints.
+- The existing chapter forms continue to scale and change emphasis from that same continuous progress value, so camera framing and installation emphasis follow one shared timeline.
+- The Work-project approach remains layered over the Work chapter, and reduced-motion camera easing remains supported.
+
+## Milestone 18 verification
+- Replaced nearest-chapter camera targeting with continuous interpolation between adjacent chapter installations.
+- Source-level implementation updated. Visual continuity, camera comfort, and mobile composition still require browser QA; no visual test result is claimed.
