@@ -113,6 +113,7 @@ function Scene({ progress, reducedMotion, isMobile, selectedProject }) {
   const lookPosition = useRef(new THREE.Vector3());
   const desiredPosition = useRef(new THREE.Vector3());
   const desiredLook = useRef(new THREE.Vector3());
+  const projectTarget = useRef(new THREE.Vector3());
   const focusProgress = useRef(progress);
 
   useFrame(({ camera }, delta) => {
@@ -121,6 +122,16 @@ function Scene({ progress, reducedMotion, isMobile, selectedProject }) {
     const p = THREE.MathUtils.clamp(focusProgress.current, 0, 1);
     route.getPointAt(p, desiredPosition.current);
     route.getPointAt(Math.min(1, p + (isMobile ? .105 : .12)), desiredLook.current);
+
+    // Within the Work chapter, the selected project becomes the camera's visual
+    // destination. Outside that chapter the camera returns smoothly to the main route.
+    const workFocus = THREE.MathUtils.smoothstep(1 - Math.abs(p - .75) / (isMobile ? .2 : .17), 0, 1);
+    const project = PROJECT_POSITIONS[THREE.MathUtils.clamp(selectedProject, 0, PROJECT_POSITIONS.length - 1)];
+    projectTarget.current.set(project[0], project[1], project[2]);
+    const framing = isMobile ? .48 : .72;
+    desiredLook.current.lerp(projectTarget.current, workFocus * framing);
+    desiredPosition.current.x += (project[0] * (isMobile ? .08 : .14)) * workFocus;
+
     cameraPosition.current.lerp(desiredPosition.current, Math.min(1, delta * (reducedMotion ? 18 : 3.2)));
     lookPosition.current.lerp(desiredLook.current, Math.min(1, delta * (reducedMotion ? 18 : 3.2)));
     camera.position.copy(cameraPosition.current);
