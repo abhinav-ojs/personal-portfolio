@@ -72,3 +72,15 @@ The React Three Fiber environment is a continuous spatial journey, not a looping
 - The project constellation has six differentiated spatial identities and a continuous connecting trace.
 - Selection still maps by project index to the camera focus and semantic case study.
 - Build/CI and browser visual QA remain required; no visual or performance result is claimed without those checks.
+
+
+## Interaction and spatial navigation
+- Project selection is available through the six-item semantic project navigation and explicit Previous/Next project controls. The stepper exposes the current position and disables navigation at the first and last projects rather than wrapping unexpectedly.
+- The project selector uses native buttons with descriptive accessible names and pressed state; the stepper is also native button navigation and remains usable with keyboard and touch.
+- The spatial focus ring and core now travel smoothly between selected project anchors instead of teleporting to the new marker. The camera and marker emphasis continue to ease toward the new selection.
+- Focus-visible outlines and touch-sized stepper controls make the project navigation discoverable without hover.
+
+## Milestone 16 verification
+- Added explicit previous/next project navigation and accessible project selector labels.
+- Added smooth spatial focus-ring movement between project anchors.
+- Browser keyboard/touch QA and build/CI verification remain outstanding. No interaction testing result is claimed without running the site.
