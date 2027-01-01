@@ -1,22 +1,26 @@
-# The Current — 3D layer
+# The Current — 3D journey
 
-A persistent React Three Fiber canvas sits behind the semantic portfolio. It is decorative: navigation, text, project content, and essential interactions remain in the DOM.
+The React Three Fiber environment is a continuous spatial journey, not a looping decorative animation behind five unrelated page states.
 
-## Scene structure
-- One continuous champagne ribbon links five sculptural installations: Source, Mind, Toolkit, Work, and Destination.
-- The camera journey follows the portfolio's five active navigation stages (Intro, About, Capabilities, Work, Connect), rather than assuming that the page sections have equal scroll heights.
-- Each chapter form subtly scales into focus as the camera approaches it.
-- The palette uses obsidian, burgundy, champagne, and restrained metallic highlights.
+## Camera and scroll model
+- Native document scroll progress (0–1) continuously drives camera travel along a Catmull–Rom route.
+- Scrolling down advances through the environment; scrolling up reverses the same route.
+- The camera eases toward the current scroll position and looks ahead along the route, avoiding discrete five-stage camera jumps.
+- Navigation remains ordinary semantic HTML. Its existing scroll-to-section behaviour naturally moves the camera because camera progress is derived from document scroll.
+- A single spatial route passes the Source, Mind, Toolkit, Work, and Destination installations.
+
+## Visual direction
+- Obsidian, burgundy, and restrained champagne accents.
+- Smaller chapter forms and a fine current line; the environment must remain subordinate to portfolio content.
+- Canvas is pointer-transparent and marked decorative; HTML remains readable and interactive.
 
 ## Resilience and motion
-- The canvas is pointer-transparent and marked as decorative for assistive technology.
-- The scene respects `prefers-reduced-motion`; ambient rotation stops when reduced motion is requested.
-- Animation pauses while the document is hidden.
-- A React error boundary removes a failed 3D layer without removing the semantic portfolio underneath.
-- The existing HTML/CSS portfolio remains the content and interaction fallback.
-- Desktop/mobile camera framing responds to the viewport breakpoint; render density is capped.
+- Respects `prefers-reduced-motion` by removing ambient object rotation and shortening camera easing.
+- Pauses the renderer while the document is hidden.
+- A React error boundary removes a failed 3D layer without removing the semantic portfolio.
+- Desktop/mobile framing and render density are adjusted for smaller devices.
 
 ## Verification status
-- GitHub Actions `npm install` and `npm run build` passed for the latest implementation commit.
-- Browser-based desktop/mobile visual QA, WebGL failure testing, and real-device performance measurements remain outstanding.
-- Do not treat the 3D layer as deployment-ready until those checks are complete.
+- The implementation now uses continuous document-scroll progress rather than active-stage indices.
+- Production build must pass for this revision.
+- Browser visual QA, WebGL failure testing, and real-device performance measurements remain outstanding. Do not merge or deploy until those checks are completed.
