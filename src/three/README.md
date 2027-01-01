@@ -37,3 +37,14 @@ The React Three Fiber environment is a continuous spatial journey, not a looping
 - The implementation now uses continuous document-scroll progress rather than active-stage indices.
 - Production build must pass for this revision.
 - Browser visual QA, WebGL failure testing, and real-device performance measurements remain outstanding. Do not merge or deploy until those checks are completed.
+
+
+## Spatial chapter integration
+- Chapter focus now follows the same five normalized document anchors used by the camera route: 0, 0.25, 0.5, 0.75, and 1. The previous focus calculation used a five-step multiplier against a four-interval route, causing the installation emphasis to drift from the HTML chapters.
+- Each installation now has a restrained volumetric halo, champagne orbital trace and two small satellite points. These elements are grouped with the chapter's signature form rather than being independent background decoration.
+- The focused chapter grows gradually and gains wireframe/halo intensity; adjacent chapters remain visible as the environment recedes. The transition is continuous and reversible because focus is derived from scroll progress, not a one-way stage trigger.
+- Reduced-motion mode retains the spatial composition but removes ambient object rotation.
+
+## Milestone 13 verification
+- Source-level alignment between chapter focus and the five document anchors is implemented.
+- Browser rendering and camera-to-installation alignment still require visual QA at desktop and mobile sizes. This milestone does not claim that semantic HTML is rendered as 3D geometry; the HTML remains accessible content, while the spatial installation now responds to the same chapter progression.
