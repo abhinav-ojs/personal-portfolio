@@ -60,3 +60,15 @@ The React Three Fiber environment is a continuous spatial journey, not a looping
 - Chapter camera framing is now linked to the same normalized scroll progress used by the five document chapters.
 - Project-specific camera framing remains active within the Work chapter.
 - Browser visual QA is still required to confirm that the installations sit in useful visual relation to the actual content at desktop and mobile breakpoints. No claim is made that HTML is physically embedded in the WebGL scene.
+
+
+## Project presentation as a spatial experience
+- The six project anchors now have distinct sculptural silhouettes rather than repeating the same wireframe icosahedron: faceted solid, torus knot, cube, octahedron, wireframe icosahedron and torus.
+- A fine champagne spline connects the six anchors into one project constellation, reinforcing that the selected case study is part of a shared work chapter rather than an isolated scene.
+- The selected anchor receives stronger scale, wireframe emphasis, orbital framing and a focus ring. The camera approach remains tied to the same selected index as the semantic project selector in `App.jsx`.
+- Project names, descriptions, status, evidence and case-study interactions remain in accessible HTML. The 3D forms are spatial signposts, not replacements for project content.
+
+## Milestone 15 verification
+- The project constellation has six differentiated spatial identities and a continuous connecting trace.
+- Selection still maps by project index to the camera focus and semantic case study.
+- Build/CI and browser visual QA remain required; no visual or performance result is claimed without those checks.
